@@ -1,4 +1,5 @@
 import { readFile, writeFile } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 
 const base = new URL("../public/brand/", import.meta.url);
@@ -51,5 +52,5 @@ for (const [name, [markup, width]] of Object.entries(assets)) {
   await sharp(Buffer.from(markup))
     .resize({ width })
     .png()
-    .toFile(new URL(`${name}.png`, base).pathname.replaceAll("%20", " "));
+    .toFile(fileURLToPath(new URL(`${name}.png`, base)));
 }

@@ -22,3 +22,7 @@ Revert the faulty commit on `main` and let the workflow redeploy. For immediate 
 - [Cloudflare Pages Direct Upload with CI](https://developers.cloudflare.com/pages/how-to/use-direct-upload-with-continuous-integration/)
 - [Cloudflare domain redirect examples](https://developers.cloudflare.com/rules/url-forwarding/single-redirects/examples/redirect-to-new-domain/)
 - [GitHub Pages custom domains](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site)
+
+## GitHub access
+
+Organization-wide two-factor authentication enforcement was off at initial review. Have owners enable strong two-factor authentication on their own accounts, and confirm member and collaborator readiness before enforcing it across the organization. Keep write access limited to maintainers. Once the repository is initialized, consider a reviewed rule for `main` that requires the validation job. Grant the production environment access only to the deployment identity and scope Cloudflare credentials to the intended account.

@@ -1,8 +1,10 @@
 ---
 import Base from "../layouts/Base.astro";
-import { site, values, work } from "../site";
+import { published } from "../editorial";
+import { resourceTopics, site, values } from "../site";
+const [latest] = await published("journal");
 const intro =
-  "OpenDoers is a community-driven initiative helping everyday people, local businesses, and community organizations explore how AI can solve real problems and improve everyday life.";
+  "OpenDoers is an independent Bay Area initiative helping people, small businesses, and communities explore practical ways to use AI in everyday life.";
 ---
 
 <Base title={site.tagline} description={intro}>
@@ -17,8 +19,8 @@ const intro =
       </h1>
       <p class="lead">{intro}</p>
       <div class="actions">
-        <a class="button" href="/about/">
-          Explore our mission <span aria-hidden="true">↗</span>
+        <a class="button" href="/resources/">
+          Find an AI task to try <span aria-hidden="true">↗</span>
         </a>
         <a class="textlink" href="/get-involved/">
           Get involved <span aria-hidden="true">→</span>
@@ -139,8 +141,9 @@ const intro =
           is whether it helps with something you actually need to do.
         </p>
         <p>
-          Practical knowledge, real experience, and a place to learn with others
-          can turn a new tool into something you use with confidence.
+          People who use AI in everyday life can help decide which problems are
+          worth solving. Their experience can show where the tools help and
+          where they fall short.
         </p>
       </div>
     </div>
@@ -182,25 +185,21 @@ const intro =
   <section class="work">
     <div class="wrap section split">
       <div>
-        <p class="eyebrow">Our work</p>
-        <h2>
-          Real people.
-          <br />
-          Real problems.
-          <br />
-          Real impact.
-        </h2>
+        <p class="eyebrow">Practical AI</p>
+        <h2>What would you like to do?</h2>
         <p>
-          We’re at the beginning. These are areas we’d like to explore with Bay
-          Area communities.
+          Start with a task you already do. We’re exploring these areas with the
+          everyday needs of Bay Area communities in mind.
         </p>
         <a class="textlink" href="/projects/">
-          Explore the project portfolio →
+          Explore open problems and projects →
         </a>
       </div>
       <ul class="work-list">
-        {work.map((item) => (
-          <li>{item}</li>
+        {resourceTopics.map(({ id, title }) => (
+          <li>
+            <a href={`/resources/#${id}`}>{title}</a>
+          </li>
         ))}
       </ul>
     </div>
@@ -215,7 +214,13 @@ const intro =
         We’ll share observations, experiments, and lessons from putting AI to
         work in everyday life.
       </p>
-      <p class="quiet">The first entry is still in preparation.</p>
+      {latest ? (
+        <p>
+          <a href={`/journal/${latest.id}/`}>{latest.data.title}</a>
+        </p>
+      ) : (
+        <p class="quiet">The first entry is still in preparation.</p>
+      )}
       <a class="textlink" href="/journal/">
         Visit the journal →
       </a>
@@ -247,12 +252,12 @@ const intro =
     <div class="wrap section">
       <h2>There’s a place to start.</h2>
       <p>
-        You can start with a question, an idea, or something you’d like to make
-        easier.
+        If you’re curious enough to learn, willing to try something, and ready
+        to share what you find, you can be a Doer.
       </p>
       <div class="actions">
         <a class="button" href="/get-involved/#explore">
-          I want to explore AI ↗
+          Share a problem ↗
         </a>
         <a class="textlink" href="/get-involved/#contribute">
           I want to contribute →

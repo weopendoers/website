@@ -4,7 +4,13 @@
 
 Both apex domains delegate to Cloudflare nameservers. Cloudflare Pages fits the existing DNS configuration and offers HTTPS plus a separate redirect for the secondary domain. GitHub Pages is a viable fallback but requires custom-domain setup and a separate HTTPS redirect service for the .com domain. Keep both zones at their current nameservers.
 
-## Launch after owner approval
+## Current production releases
+
+The live site uses the Cloudflare Pages Direct Upload project `opendoers` and the `main` production branch. GitHub Actions validates the build. The production deploy job is gated, so upload the verified `dist/` from the intended source revision through the Cloudflare Pages dashboard while that job is disabled.
+
+Record the source commit, build result, Cloudflare deployment status, and live verification. For canonical URLs, redirects, and indexing verification, use the [SEO and Search Console runbook](search-console.md).
+
+## Initial setup and gated automation
 
 1. Create a Cloudflare Pages **Direct Upload** project called `opendoers` with production branch `main`. Use a scoped Pages editing credential and store it as `CLOUDFLARE_API_TOKEN` in the GitHub `production` environment. Add `CLOUDFLARE_ACCOUNT_ID` as an environment variable. The GitHub workflow passes only the static build output and does not expose credentials to PRs.
 2. Under the Pages project’s Custom domains, add `weopendoers.org`. Let Cloudflare create the apex CNAME to `opendoers.pages.dev` after reviewing existing apex records. Wait for the domain and certificate to become active. Preserve all unrelated DNS records including MX, TXT, SPF, DKIM, and DMARC.
@@ -18,7 +24,7 @@ Cloudflare Email Routing forwards the inbound address `hello@weopendoers.org` to
 
 ## Rollback
 
-Revert the faulty commit on `main` and let the workflow redeploy. For immediate recovery, use the Cloudflare Pages production deployment history to roll back to a known-good deployment, then reconcile Git. If a DNS or redirect change caused the issue, restore the previously recorded web records or rule and recheck both hosts.
+Use the Cloudflare Pages production deployment history to roll back to a known-good deployment, verify it live, then reconcile Git. A Git revert updates production only when the deployment job is enabled and succeeds. If a DNS or redirect change caused the issue, restore the previously recorded web records or rule and recheck both hosts.
 
 ## Official references
 

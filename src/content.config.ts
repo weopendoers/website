@@ -1,6 +1,7 @@
 import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
+import { resourceTopics } from "./site";
 
 const common = z.object({
   title: z.string(),
@@ -10,6 +11,7 @@ const common = z.object({
   seoTitle: z.string().optional(),
   seoDescription: z.string().optional(),
   shareImage: z.string().optional(),
+  shareImageAlt: z.string().optional(),
 });
 const projects = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/projects" }),
@@ -58,6 +60,7 @@ const resources = defineCollection({
     ]),
     audience: z.array(z.string()),
     useCase: z.string(),
+    topic: z.enum(resourceTopics.map(({ id }) => id)).optional(),
   }),
 });
 export const collections = { projects, journal, resources };

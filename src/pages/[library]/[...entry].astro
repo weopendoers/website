@@ -36,6 +36,8 @@ const date = new Intl.DateTimeFormat("en-US", {
   title={data.seoTitle ?? data.title}
   description={data.seoDescription ?? data.summary}
   image={data.shareImage}
+  imageAlt={data.shareImageAlt}
+  type={entry.collection === "journal" ? "article" : "website"}
 >
   <article class="wrap inner">
     <p class="eyebrow">

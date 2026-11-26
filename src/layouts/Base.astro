@@ -6,26 +6,37 @@ interface Props {
   title: string;
   description: string;
   image?: string;
+  imageAlt?: string;
+  type?: "website" | "article";
   noindex?: boolean;
 }
 const {
   title,
   description,
   image = "/brand/social.png",
+  imageAlt,
+  type = "website",
   noindex = false,
 } = Astro.props;
 const home = Astro.url.pathname === "/";
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const imageURL = new URL(image, Astro.site);
 const fullTitle = home ? `${site.name} | ${title}` : `${title} | ${site.name}`;
+const homeURL = new URL("/", Astro.site);
+const organizationId = new URL("#organization", homeURL).href;
+const defaultImage = image === "/brand/social.png";
+const socialImageAlt =
+  imageAlt ?? (defaultImage ? `${site.name}. ${site.tagline}` : undefined);
 const organization = {
-  "@context": "https://schema.org",
   "@type": "Organization",
+  "@id": organizationId,
   name: site.name,
-  url: Astro.site?.href,
+  url: homeURL.href,
+  alternateName: site.alternateName,
   description: site.mission,
   logo: new URL("/brand/avatar.png", Astro.site).href,
-  sameAs: [site.github],
+  sameAs: site.socials.map(({ url }) => url),
+  ...(site.contact.verified && { email: site.contact.email }),
   ...(site.founder.approved && {
     founder: {
       "@type": "Person",
@@ -33,6 +44,21 @@ const organization = {
       url: site.founder.website,
     },
   }),
+};
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": new URL("#website", homeURL).href,
+      name: site.name,
+      alternateName: site.alternateName,
+      url: homeURL.href,
+      inLanguage: site.language,
+      publisher: { "@id": organizationId },
+    },
+    organization,
+  ],
 };
 ---
 
@@ -47,15 +73,40 @@ const organization = {
     {!noindex && <link rel="canonical" href={canonical} />}
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={site.name} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={imageURL} />
+    {defaultImage && (
+      <>
+        <meta property="og:image:type" content="image/png" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+      </>
+    )}
+    {socialImageAlt && (
+      <meta property="og:image:alt" content={socialImageAlt} />
+    )}
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" type="image/svg+xml" href="/brand/icon.svg" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageURL} />
+    {socialImageAlt && (
+      <meta name="twitter:image:alt" content={socialImageAlt} />
+    )}
+    <link rel="icon" type="image/png" sizes="64x64" href="/brand/favicon.png" />
+    {!noindex && (
+      <link
+        rel="alternate"
+        type="application/rss+xml"
+        title="OpenDoers Journal"
+        href="/journal/rss.xml"
+      />
+    )}
     {home && (
       <script
         type="application/ld+json"
-        set:html={JSON.stringify(organization)}
+        set:html={JSON.stringify(structuredData).replaceAll("<", "\\u003c")}
       />
     )}
   </head>
@@ -75,9 +126,7 @@ const organization = {
           {navigation.map(([label, href]) => (
             <a
               href={href}
-              aria-current={
-                Astro.url.pathname.startsWith(href) ? "page" : undefined
-              }
+              aria-current={Astro.url.pathname === href ? "page" : undefined}
             >
               {label}
             </a>
@@ -101,9 +150,10 @@ const organization = {
           <a href="/about/">About</a>
           <a href="/contact/">Contact</a>
           <a href="/privacy/">Privacy</a>
-          <a href={site.github}>GitHub ↗</a>
           {site.socials.map(({ label, url }) => (
-            <a href={url}>{label}</a>
+            <a href={url}>
+              {label} <span aria-hidden="true">↗</span>
+            </a>
           ))}
         </nav>
         {site.contact.verified && (

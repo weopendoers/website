@@ -1,7 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import { pages } from "../editorial";
-import { site, values } from "../site";
+import { github, site, values } from "../site";
 export const getStaticPaths = () =>
   Object.entries(pages).map(([page, content]) => ({
     params: { page },
@@ -11,7 +11,10 @@ const { page } = Astro.params;
 const { content } = Astro.props;
 ---
 
-<Base title={content.title} description={content.intro}>
+<Base
+  title={content.title}
+  description={"description" in content ? content.description : content.intro}
+>
   <section class="wrap inner">
     <h1>{content.heading}</h1>
     <p class="lead">{content.intro}</p>
@@ -28,7 +31,8 @@ const { content } = Astro.props;
             needs and looking for practical ways to save time, expand
             opportunities, and make daily tasks easier. An open approach means
             sharing what worked, what failed, and enough detail for others to
-            try it.
+            try it. <a href="/projects/">See the problems we plan to explore</a>
+            .
           </p>
           <h2>Our vision</h2>
           <p>{site.vision}</p>
@@ -67,40 +71,74 @@ const { content } = Astro.props;
       )}
       {page === "get-involved" && (
         <>
-          <h2 id="explore">I want to explore AI</h2>
+          <h2 id="explore">I have a problem</h2>
           <p>
-            If you’re an individual, small business, community center, or local
-            organization, write down one task you’d like to make easier.
-            Describe what a useful result would look like and what you’d need to
-            keep private.
+            Tell us about one task you’d like to make easier and what a useful
+            result would look like. A short description is enough to start. Keep
+            private documents and personal details out of the message.
           </p>
           <p>
-            <a href="/resources/">Browse the resource library</a>
+            <a href="/contact/">Share a problem with OpenDoers</a>
           </p>
-          <h2 id="contribute">I want to contribute</h2>
+          <h2 id="learn">I want to learn</h2>
           <p>
-            AI practitioners, researchers, developers, and educators can help by
-            explaining a workflow clearly, reviewing a guide, or documenting an
-            experiment so another person can reproduce it.
+            Pick an everyday task and check whether AI gives you an answer you
+            can verify. <a href="/resources/">Find a task to try</a>.
+          </p>
+          <h2 id="contribute">I want to help</h2>
+          <p>
+            We welcome people who can explain a workflow, review instructions,
+            document an experiment, or help us understand a community need. Tell
+            us what you’d like to contribute as participation arrangements take
+            shape.
           </p>
           <p>
-            Participation arrangements are still developing.{" "}
-            <a href={site.github}>Follow the work on GitHub</a>.
+            <a href="/contact/">Get in touch about contributing</a> or
+            <a href={github}>explore the public work on GitHub</a>.
+          </p>
+          <h2 id="follow">I want to stay connected</h2>
+          <p>
+            <a href="/journal/">Read the Journal</a> or
+            <a href="/journal/rss.xml">follow it with RSS</a> for updates as we
+            publish them.
           </p>
         </>
       )}
-      {page === "contact" &&
-        (site.contact.verified ? (
+      {page === "contact" && (
+        <>
+          {site.contact.verified && (
+            <p>
+              Email{" "}
+              <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>.
+            </p>
+          )}
+          <h2>What you can contact us about</h2>
+          <ul>
+            <li>
+              An everyday task you’d like to make easier or a story you’d like
+              to share.
+            </li>
+            <li>
+              A possible partnership with a local business, library, community
+              center, or other organization.
+            </li>
+            <li>
+              Contributing a guide, reviewing a workflow, or helping with
+              technical work.
+            </li>
+            <li>Questions about OpenDoers, including media inquiries.</li>
+          </ul>
           <p>
-            Email{" "}
-            <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>.
+            A short description is enough. Please leave out sensitive
+            information and see our{" "}
+            <a href="/privacy/">privacy and consent practices</a> before sharing
+            someone else’s story.
           </p>
-        ) : (
           <p>
-            We’re setting up a public email address. For project updates, visit{" "}
-            <a href={site.github}>OpenDoers on GitHub</a>.
+            <a href="/get-involved/">Explore ways to get involved</a>
           </p>
-        ))}
+        </>
+      )}
       {page === "privacy" && (
         <>
           <h2>This website</h2>
@@ -119,13 +157,22 @@ const { content } = Astro.props;
           <h2>Community participation</h2>
           <p>
             We seek informed permission before publishing identifiable
-            photographs, recordings, or case studies. Community interactions are
-            not automatically collected for AI training. Public examples should
-            use synthetic or consented material and omit private inputs and
-            identifiers.
+            photographs, recordings, or case studies. You can take part without
+            agreeing to be featured or to have your information used for AI
+            training. Public examples use synthetic or consented material and
+            leave out private inputs and unnecessary identifiers.
           </p>
+          <h2>Community principles</h2>
+          <ul>
+            <li>Start with what people need to do.</li>
+            <li>Ask for consent before publishing identifiable material.</li>
+            <li>Check results and share what did and didn’t work.</li>
+            <li>
+              Choose tools independently and share methods people can reuse.
+            </li>
+          </ul>
           <p>
-            <a href="/contact/">Contact information</a>
+            <a href="/contact/">Contact us with privacy questions</a>
           </p>
         </>
       )}

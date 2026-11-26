@@ -13,12 +13,13 @@ npm ci
 npm run dev
 ```
 
-Use `npm run build` followed by `npm run preview` to review the production build. Run `npm run check`, `npm run lint`, `npm run format:check`, and `npm test` before opening a pull request. The smoke tests read the built files, so build first.
+Use `npm run build` followed by `npm run preview` to review the production build. Before opening a pull request, run `npm run format:check`, `npm run lint`, `npm run check`, `npm run build`, and `npm test` in that order. The smoke tests read the built files.
 
 ## Maintain the site
 
 - Review the [editorial guide](docs/editorial.md) for journal, project, and resource content.
 - Review the [deployment runbook](docs/deployment.md) for CI, hosting, DNS, and rollback.
+- Review the [SEO audit and Search Console guide](docs/search-console.md) for discovery, indexing, and branded search monitoring.
 - Update the site configuration in `src/site.ts`. Add a social URL only after verifying the account. The inbox and founder section have explicit publication flags.
 - Edit SVG sources in `public/brand` and `scripts/export-brand.mjs`. Run `node scripts/export-brand.mjs` to regenerate PNGs and derived SVGs.
 

@@ -1,13 +1,15 @@
+export const github = "https://github.com/weopendoers";
+
 export const site = {
   name: "OpenDoers",
+  alternateName: "WeOpenDoers",
   language: "en",
   tagline: "Making AI work for everyone.",
   mission: "Helping everyone use and benefit from AI in their everyday lives.",
   vision:
     "A world where everyone can actively participate in the AI era and share in its benefits.",
-  github: "https://github.com/weopendoers",
   contact: { email: "hello@weopendoers.org", verified: true },
-  socials: [] as { label: string; url: string }[],
+  socials: [{ label: "GitHub", url: github }],
   founder: {
     name: "Zhengxiang Wang",
     website: "https://www.zhengxiang-wang.me/",
@@ -48,3 +50,30 @@ export const work = [
   "AI literacy and practical learning",
   "Reusable AI tools and workflows",
 ];
+
+export const resourceTopics = [
+  {
+    id: "everyday-life",
+    title: "Everyday life",
+    description:
+      "Try making a checklist from a public notice or planning a routine task.",
+  },
+  {
+    id: "small-business",
+    title: "Small business",
+    description:
+      "Try drafting a customer FAQ using information you already make public.",
+  },
+  {
+    id: "learning",
+    title: "Learning",
+    description:
+      "Try asking for a different explanation of a concept and checking it against a trusted source.",
+  },
+  {
+    id: "community",
+    title: "Community",
+    description:
+      "Try turning a public event announcement into a short checklist for attendees.",
+  },
+] as const;

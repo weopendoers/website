@@ -1,14 +1,61 @@
 ---
 import Base from "../../layouts/Base.astro";
 import { library, published, type Library } from "../../editorial";
+import { resourceTopics, work } from "../../site";
 export const getStaticPaths = async () =>
   Promise.all(
     (Object.keys(library) as Library[]).map(async (name) => ({
       params: { library: name },
-      props: { copy: library[name], entries: await published(name) },
+      props: { name, copy: library[name], entries: await published(name) },
     })),
   );
-const { copy, entries } = Astro.props;
+const { name, copy, entries } = Astro.props;
+const EntryHeading = name === "journal" ? "h2" : "h3";
+const otherResources =
+  name === "resources"
+    ? entries.filter(({ data }) => !("topic" in data) || !data.topic)
+    : [];
+const groups =
+  name === "projects"
+    ? [
+        {
+          title: "Open problems",
+          id: "open-problems",
+          description:
+            "These are areas we plan to explore. Share a specific problem if you’d like to help shape the work.",
+          entries: entries.filter(
+            ({ data }) => "status" in data && data.status !== "completed",
+          ),
+        },
+        {
+          title: "Completed projects",
+          id: "completed-projects",
+          description: "",
+          entries: entries.filter(
+            ({ data }) => "status" in data && data.status === "completed",
+          ),
+        },
+      ]
+    : name === "resources"
+      ? [
+          ...resourceTopics.map((topic) => ({
+            ...topic,
+            entries: entries.filter(
+              ({ data }) => "topic" in data && data.topic === topic.id,
+            ),
+          })),
+          ...(otherResources.length > 0
+            ? [
+                {
+                  title: "More resources",
+                  id: "more-resources",
+                  description: "",
+                  entries: otherResources,
+                },
+              ]
+            : []),
+        ]
+      : [{ title: "", id: "", description: "", entries }];
 ---
 
 <Base title={copy.title} description={copy.intro}>
@@ -16,34 +63,69 @@ const { copy, entries } = Astro.props;
     <p class="eyebrow">{copy.title}</p>
     <h1>{copy.heading}</h1>
     <p class="lead">{copy.intro}</p>
-    {entries.length ? (
-      <ul class="entry-list">
-        {entries.map(({ id, data }) => (
-          <li>
-            <h2>
-              <a href={`./${id}/`}>{data.title}</a>
-            </h2>
-            <p>{data.summary}</p>
-            {"audience" in data && <p>{data.audience.join(" · ")}</p>}
-            {"useCase" in data && (
-              <p>
-                {data.kind} · {data.useCase}
-              </p>
-            )}
-          </li>
-        ))}
-      </ul>
-    ) : (
-      <div class="entry-list">
-        <p>{copy.empty}</p>
-        {copy.ideas.length > 0 && (
+    {name === "resources" && (
+      <>
+        <nav aria-label="Resource topics">
           <ul class="work-list">
-            {copy.ideas.map((idea) => (
-              <li>{idea}</li>
+            {resourceTopics.map(({ id, title }) => (
+              <li>
+                <a href={`#${id}`}>{title}</a>
+              </li>
             ))}
           </ul>
+        </nav>
+        {entries.length === 0 && <p>{copy.empty}</p>}
+      </>
+    )}
+    {groups.map((group) => (
+      <div class="entry-list">
+        {group.title && <h2 id={group.id}>{group.title}</h2>}
+        {group.description && <p>{group.description}</p>}
+        {group.id === "open-problems" && (
+          <>
+            <ul class="work-list">
+              {work.map((idea) => (
+                <li>{idea}</li>
+              ))}
+            </ul>
+            <p>
+              <a href="/get-involved/#explore">Share a problem</a>
+            </p>
+          </>
+        )}
+        {group.entries.length > 0 ? (
+          <ul>
+            {group.entries.map(({ id, data }) => (
+              <li>
+                <EntryHeading>
+                  <a href={`/${name}/${id}/`}>{data.title}</a>
+                </EntryHeading>
+                <p>{data.summary}</p>
+                {"audience" in data && <p>{data.audience.join(" · ")}</p>}
+                {"useCase" in data && (
+                  <p>
+                    {data.kind} · {data.useCase}
+                  </p>
+                )}
+              </li>
+            ))}
+          </ul>
+        ) : (
+          (group.id === "completed-projects" || name === "journal") && (
+            <p>{copy.empty}</p>
+          )
         )}
       </div>
+    ))}
+    {name === "journal" && (
+      <p>
+        <a href="/journal/rss.xml">Follow the Journal with RSS</a>
+      </p>
+    )}
+    {name === "resources" && (
+      <p>
+        <a href="/get-involved/#explore">Tell us what you’d like help with</a>
+      </p>
     )}
   </section>
 </Base>

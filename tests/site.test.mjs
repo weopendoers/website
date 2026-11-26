@@ -1,49 +1,185 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { access, readFile } from "node:fs/promises";
+import { access, readdir, readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 
 const root = resolve("dist");
-const pages = [
-  "",
-  "about/",
-  "projects/",
-  "journal/",
-  "resources/",
-  "get-involved/",
-  "contact/",
-  "privacy/",
+const origin = "https://weopendoers.org";
+const primaryPages = [
+  "/",
+  "/about/",
+  "/projects/",
+  "/journal/",
+  "/resources/",
+  "/get-involved/",
+  "/contact/",
+  "/privacy/",
 ];
 
-test("all primary routes have English content, unique titles and production canonical URLs", async () => {
+const routes = (await readdir(root, { recursive: true }))
+  .filter((file) => file.endsWith("/index.html") || file === "index.html")
+  .map((file) => "/" + file.slice(0, -"index.html".length));
+const pages = new Map(
+  await Promise.all(
+    routes.map(async (route) => [
+      route,
+      await readFile(resolve(root, "." + route, "index.html"), "utf8"),
+    ]),
+  ),
+);
+
+test("published pages are indexable and have distinct, consistent search and sharing metadata", () => {
+  for (const route of primaryPages) assert.ok(pages.has(route), route);
   const titles = new Set();
-  for (const page of pages) {
-    const html = await readFile(resolve(root, page, "index.html"), "utf8");
+  const descriptions = new Set();
+  for (const [route, html] of pages) {
+    const url = origin + route;
     assert.match(html, /<html lang="en"/);
     assert.match(html, /<main id="main"/);
-    assert.ok(html.includes(`https://weopendoers.org/${page}"`));
-    const contactLinks =
-      html.match(/href="mailto:hello@weopendoers\.org"/g) ?? [];
-    assert.equal(contactLinks.length, page === "contact/" ? 2 : 1);
-    assert.doesNotMatch(html, /mailto:[^"]+@gmail\.com/);
-    const title = html.match(/<title>(.*?)<\/title>/)?.[1];
-    assert.ok(title && !titles.has(title), title);
+    assert.equal([...html.matchAll(/<h1(?:\s|>)/g)].length, 1, route);
+    assert.doesNotMatch(html, /<meta name="robots" content="[^"]*noindex/i);
+    assert.deepEqual(
+      [...html.matchAll(/<link rel="canonical" href="([^"]+)"/g)].map(
+        ([, href]) => href,
+      ),
+      [url],
+    );
+
+    const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
+    const description = html.match(
+      /<meta name="description" content="([^"]+)"/,
+    )?.[1];
+    assert.ok(title?.includes("OpenDoers") && !titles.has(title), route);
+    assert.ok(description && !descriptions.has(description), route);
     titles.add(title);
-    for (const [, path] of html.matchAll(/(?:href|src)="(\/[^"#]*)/g)) {
-      if (!path.startsWith("//")) await access(resolve(root, "." + path));
+    descriptions.add(description);
+    for (const [attribute, key, value] of [
+      ["property", "og:title", title],
+      ["property", "og:description", description],
+      ["property", "og:url", url],
+      ["property", "og:site_name", "OpenDoers"],
+      ["name", "twitter:card", "summary_large_image"],
+      ["name", "twitter:title", title],
+      ["name", "twitter:description", description],
+    ]) {
+      assert.ok(
+        html.includes(`<meta ${attribute}="${key}" content="${value}"`),
+        `${route} ${key}`,
+      );
     }
+    const shareImage = html.match(
+      /<meta property="og:image" content="([^"]+)"/,
+    )?.[1];
+    assert.ok(shareImage && new URL(shareImage).protocol === "https:", route);
+    assert.ok(
+      html.includes(`<meta name="twitter:image" content="${shareImage}"`),
+    );
+    assert.match(html, /href="mailto:hello@weopendoers\.org"/);
+    assert.doesNotMatch(html, /mailto:[^"]+@gmail\.com/);
   }
 });
 
-test("unapproved founder essay stays out of the sitemap and site", async () => {
+test("the homepage identifies the website, publisher, and square favicon", async () => {
+  const home = pages.get("/");
+  const scripts = [
+    ...home.matchAll(/<script type="application\/ld\+json">(.+?)<\/script>/gs),
+  ];
+  assert.equal(scripts.length, 1);
+  const graph = JSON.parse(scripts[0][1]);
+  assert.equal(graph["@context"], "https://schema.org");
+  const [website, organization] = graph["@graph"];
+  assert.equal(website["@type"], "WebSite");
+  assert.equal(organization["@type"], "Organization");
+  for (const entity of [website, organization]) {
+    assert.equal(entity.name, "OpenDoers");
+    assert.equal(entity.alternateName, "WeOpenDoers");
+    assert.equal(entity.url, origin + "/");
+  }
+  assert.equal(website.publisher["@id"], organization["@id"]);
+  assert.equal(organization.email, "hello@weopendoers.org");
+  assert.ok(organization.sameAs.includes("https://github.com/weopendoers"));
+  for (const profile of organization.sameAs)
+    assert.ok(home.includes(`href="${profile}"`));
+  assert.equal(organization.logo, origin + "/brand/avatar.png");
+  await access(resolve(root, "brand/avatar.png"));
+  assert.match(
+    home,
+    /<link rel="icon" type="image\/png" sizes="64x64" href="\/brand\/favicon\.png"/,
+  );
+  const favicon = await readFile(resolve(root, "brand/favicon.png"));
+  assert.equal(favicon.subarray(1, 4).toString(), "PNG");
+  assert.equal(favicon.readUInt32BE(16), 64);
+  assert.equal(favicon.readUInt32BE(20), 64);
+});
+
+test("public pages are linked from the homepage and internal links resolve", async () => {
+  const reachable = new Set(["/"]);
+  const visited = new Set();
+  for (const route of reachable) {
+    const html = pages.get(route);
+    visited.add(route);
+    for (const [, attribute, raw] of html.matchAll(/\b(href|src)="([^"]+)"/g)) {
+      const target = new URL(raw, origin + route);
+      if (target.origin !== origin) continue;
+      const { pathname, hash } = target;
+      if (attribute === "href" && pages.has(pathname)) {
+        reachable.add(pathname);
+        if (hash) {
+          assert.ok(
+            pages
+              .get(pathname)
+              .includes(`id="${decodeURIComponent(hash.slice(1))}"`),
+            raw,
+          );
+        }
+      } else {
+        await access(resolve(root, "." + decodeURIComponent(pathname)));
+      }
+    }
+  }
+  assert.deepEqual([...visited].sort(), [...pages.keys()].sort());
+});
+
+test("the sitemap lists every published page and drafts stay out of the build, sitemap, and RSS feed", async () => {
+  const sitemap = await readFile(resolve(root, "sitemap.xml"), "utf8");
+  assert.match(
+    sitemap,
+    /xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9"/,
+  );
+  const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(
+    ([, url]) => url.replaceAll("&amp;", "&"),
+  );
+  assert.deepEqual(
+    locations.sort(),
+    routes.map((route) => origin + route).sort(),
+  );
+
+  const robots = await readFile(resolve(root, "robots.txt"), "utf8");
+  assert.match(
+    robots,
+    /^User-agent: \*\nAllow: \/\nSitemap: https:\/\/weopendoers\.org\/sitemap\.xml\n$/,
+  );
+  const feed = await readFile(resolve(root, "journal/rss.xml"), "utf8");
+  const journalRoutes = routes.filter(
+    (route) => route.startsWith("/journal/") && route !== "/journal/",
+  );
+  const items = [...feed.matchAll(/<guid>([^<]+)<\/guid>/g)].map(([, url]) =>
+    url.replaceAll("&amp;", "&"),
+  );
+  assert.deepEqual(
+    items.sort(),
+    journalRoutes.map((route) => origin + route).sort(),
+  );
+  assert.match(
+    pages.get("/journal/"),
+    /<link rel="alternate" type="application\/rss\+xml"[^>]+href="\/journal\/rss\.xml"/,
+  );
+
   await assert.rejects(
     access(resolve(root, "journal/why-im-starting-opendoers")),
   );
-  const sitemap = await readFile(resolve(root, "sitemap.xml"), "utf8");
-  assert.doesNotMatch(sitemap, /why-im-starting-opendoers/);
-  assert.equal((sitemap.match(/<loc>/g) ?? []).length, pages.length);
-  assert.match(
-    await readFile(resolve(root, "404.html"), "utf8"),
-    /content="noindex"/,
-  );
+  assert.doesNotMatch(sitemap + feed, /why-im-starting-opendoers/);
+  const notFound = await readFile(resolve(root, "404.html"), "utf8");
+  assert.match(notFound, /<meta name="robots" content="noindex"/);
+  assert.doesNotMatch(notFound, /rel="canonical"/);
 });

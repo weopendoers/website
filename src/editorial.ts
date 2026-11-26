@@ -1,14 +1,13 @@
 import { getCollection } from "astro:content";
-import { site, work } from "./site";
+import { site } from "./site";
 export const library = {
   projects: {
     title: "Projects",
     heading: "Projects in the field",
     intro:
-      "A portfolio of practical AI work with people, small businesses, and community organizations.",
+      "Explore the everyday problems OpenDoers plans to investigate and the practical AI workflows we publish as the work takes shape.",
     empty:
       "Our first projects are still taking shape. Published case studies will show the problem, the method, the results, and enough detail for someone else to try it.",
-    ideas: work,
   },
   journal: {
     title: "Journal",
@@ -16,16 +15,14 @@ export const library = {
     intro:
       "Observations, experiments, and lessons from bringing AI into everyday life.",
     empty: "The first journal entry is in preparation.",
-    ideas: [],
   },
   resources: {
     title: "Resources",
     heading: "A practical resource library",
     intro:
-      "Find free guides, prompts, tutorials, reusable workflows, open-source tools, and learning materials by audience and use case.",
+      "Explore practical AI tasks for everyday life, small business, learning, and community work.",
     empty:
       "The library is taking shape. Resources will say who they’re for, what you need, and how to check your results.",
-    ideas: [],
   },
 } as const;
 export type Library = keyof typeof library;
@@ -38,6 +35,8 @@ export const pages = {
     title: "About",
     heading: "Why OpenDoers exists",
     intro: site.mission,
+    description:
+      "Learn why OpenDoers started in the San Francisco Bay Area and how this independent initiative approaches practical AI, community work, and sharing.",
   },
   "get-involved": {
     title: "Get Involved",
@@ -50,6 +49,8 @@ export const pages = {
     heading: "Contact OpenDoers",
     intro:
       "OpenDoers is an independent community initiative based in the San Francisco Bay Area.",
+    description:
+      "Contact OpenDoers to share an everyday problem, propose a Bay Area community partnership, or ask about contributing to our work.",
   },
   privacy: {
     title: "Privacy",

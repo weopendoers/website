@@ -17,7 +17,7 @@ Use `npm run build` followed by `npm run preview` to review the production build
 
 ## Maintain the site
 
-- Review the [editorial guide](docs/editorial.md) for journal, project, and resource content.
+- Review the [editorial guide](docs/editorial.md) for journal, project, and resource content. Use the [pilot runbook](docs/pilots.md) to document fieldwork and reproducible results.
 - Review the [deployment runbook](docs/deployment.md) for CI, hosting, DNS, and rollback.
 - Review the [SEO audit and Search Console guide](docs/search-console.md) for discovery, indexing, and branded search monitoring.
 - Update the site configuration in `src/site.ts`. Add a social URL only after verifying the account. The inbox and founder section have explicit publication flags.

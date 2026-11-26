@@ -17,7 +17,6 @@ Use `npm run build` followed by `npm run preview` to review the production build
 
 ## Maintain the site
 
-- Read [AGENTS.md](AGENTS.md) for architecture, brand, reproducibility, and publishing rules.
 - Review the [editorial guide](docs/editorial.md) for journal, project, and resource content.
 - Review the [deployment runbook](docs/deployment.md) for CI, hosting, DNS, and rollback.
 - Update the site configuration in `src/site.ts`. Add a social URL only after verifying the account. The inbox and founder section have explicit publication flags.

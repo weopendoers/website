@@ -1,0 +1,49 @@
+---
+import Base from "../../layouts/Base.astro";
+import { library, published, type Library } from "../../editorial";
+export const getStaticPaths = async () =>
+  Promise.all(
+    (Object.keys(library) as Library[]).map(async (name) => ({
+      params: { library: name },
+      props: { copy: library[name], entries: await published(name) },
+    })),
+  );
+const { copy, entries } = Astro.props;
+---
+
+<Base title={copy.title} description={copy.intro}>
+  <section class="wrap inner">
+    <p class="eyebrow">{copy.title}</p>
+    <h1>{copy.heading}</h1>
+    <p class="lead">{copy.intro}</p>
+    {entries.length ? (
+      <ul class="entry-list">
+        {entries.map(({ id, data }) => (
+          <li>
+            <h2>
+              <a href={`./${id}/`}>{data.title}</a>
+            </h2>
+            <p>{data.summary}</p>
+            {"audience" in data && <p>{data.audience.join(" · ")}</p>}
+            {"useCase" in data && (
+              <p>
+                {data.kind} · {data.useCase}
+              </p>
+            )}
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <div class="entry-list">
+        <p>{copy.empty}</p>
+        {copy.ideas.length > 0 && (
+          <ul class="work-list">
+            {copy.ideas.map((idea) => (
+              <li>{idea}</li>
+            ))}
+          </ul>
+        )}
+      </div>
+    )}
+  </section>
+</Base>

@@ -1,0 +1,131 @@
+---
+import { render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import { library, published, type Library } from "../../editorial";
+export const getStaticPaths = async () =>
+  (
+    await Promise.all(
+      (Object.keys(library) as Library[]).map(async (name) =>
+        (await published(name)).map((entry) => ({
+          params: { library: name, entry: entry.id },
+          props: { name, entry },
+        })),
+      ),
+    )
+  ).flat();
+const { name, entry } = Astro.props;
+const { Content } = await render(entry);
+const { data } = entry;
+const minutes = Math.max(
+  1,
+  Math.ceil((entry.body ?? "").trim().split(/\s+/).length / 220),
+);
+const related =
+  entry.collection === "journal"
+    ? (await published("journal")).filter(({ id }) =>
+        entry.data.related.includes(id),
+      )
+    : [];
+const date = new Intl.DateTimeFormat("en-US", {
+  dateStyle: "long",
+  timeZone: "UTC",
+}).format(data.date);
+---
+
+<Base
+  title={data.seoTitle ?? data.title}
+  description={data.seoDescription ?? data.summary}
+  image={data.shareImage}
+>
+  <article class="wrap inner">
+    <p class="eyebrow">
+      <a href={`/${name}/`}>{library[name].title}</a>
+    </p>
+    <h1>{data.title}</h1>
+    <p class="lead">{data.summary}</p>
+    <div class="prose">
+      <p class="quiet">
+        <time datetime={data.date.toISOString()}>{date}</time>
+        {entry.collection === "journal" &&
+          ` · ${entry.data.author} · ${minutes} min read`}
+      </p>
+      {entry.collection === "journal" && entry.data.cover && (
+        <img
+          class="content-image"
+          src={entry.data.cover.src}
+          alt={entry.data.cover.alt}
+        />
+      )}
+      {entry.collection === "journal" && entry.data.tags.length > 0 && (
+        <p>{entry.data.tags.join(" · ")}</p>
+      )}
+      {entry.collection === "projects" && (
+        <>
+          <p>
+            {entry.data.status} · {entry.data.audience.join(", ")}
+          </p>
+          {Object.entries({
+            Background: entry.data.background,
+            Problem: entry.data.problem,
+            "AI approach": entry.data.aiApproach,
+            Implementation: entry.data.implementation,
+            Outcomes: entry.data.outcomes,
+            "Lessons learned": entry.data.lessonsLearned,
+            Privacy: entry.data.privacy,
+          }).map(([heading, copy]) => (
+            <>
+              <h2>{heading}</h2>
+              <p>{copy}</p>
+            </>
+          ))}
+          {entry.data.publicCode.length > 0 && (
+            <>
+              <h2>Public source code</h2>
+              <ul>
+                {entry.data.publicCode.map((url) => (
+                  <li>
+                    <a href={url}>{url}</a>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+          {entry.data.resources.length > 0 && (
+            <>
+              <h2>Related resources</h2>
+              <ul>
+                {entry.data.resources.map((url) => (
+                  <li>
+                    <a href={url}>{url}</a>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+          {entry.data.photos.map(({ src, alt }) => (
+            <img class="content-image" src={src} alt={alt} />
+          ))}
+        </>
+      )}
+      {entry.collection === "resources" && (
+        <p>
+          {entry.data.kind} · {entry.data.useCase} ·{" "}
+          {entry.data.audience.join(", ")}
+        </p>
+      )}
+      <Content />
+      {related.length > 0 && (
+        <>
+          <h2>Related articles</h2>
+          <ul>
+            {related.map(({ id, data: article }) => (
+              <li>
+                <a href={`/journal/${id}/`}>{article.title}</a>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+    </div>
+  </article>
+</Base>

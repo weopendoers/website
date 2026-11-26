@@ -1,0 +1,109 @@
+---
+import "@fontsource-variable/dm-sans";
+import "@fontsource-variable/fraunces";
+import "../styles/site.css";
+import { navigation, site } from "../site";
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  noindex?: boolean;
+}
+const {
+  title,
+  description,
+  image = "/brand/social.png",
+  noindex = false,
+} = Astro.props;
+const home = Astro.url.pathname === "/";
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const imageURL = new URL(image, Astro.site);
+const fullTitle = home ? `${site.name} | ${title}` : `${title} | ${site.name}`;
+const organization = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: site.name,
+  url: Astro.site?.href,
+  description: site.mission,
+  logo: new URL("/brand/avatar.png", Astro.site).href,
+  sameAs: [site.github],
+};
+---
+
+<!doctype html>
+<html lang={site.language}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    {!noindex && <link rel="canonical" href={canonical} />}
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={imageURL} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="/brand/icon.svg" />
+    {home && (
+      <script
+        type="application/ld+json"
+        set:html={JSON.stringify(organization)}
+      />
+    )}
+  </head>
+  <body>
+    <a class="skip" href="#main">
+      Skip to content
+    </a>
+    <header class="masthead">
+      <div class="wrap top">
+        <a class="wordmark" href="/" aria-label="OpenDoers home">
+          <img src="/brand/icon.svg" alt="" width="39" height="27" />
+          <span>
+            <b>Open</b>Doers
+          </span>
+        </a>
+        <nav aria-label="Main navigation">
+          {navigation.map(([label, href]) => (
+            <a
+              href={href}
+              aria-current={
+                Astro.url.pathname.startsWith(href) ? "page" : undefined
+              }
+            >
+              {label}
+            </a>
+          ))}
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer>
+      <div class="wrap foot">
+        <div>
+          <a class="wordmark" href="/">
+            <img src="/brand/icon.svg" alt="" width="35" height="24" />
+            <span>OpenDoers</span>
+          </a>
+          <p>{site.tagline}</p>
+        </div>
+        <nav aria-label="Footer navigation">
+          <a href="/about/">About</a>
+          <a href="/contact/">Contact</a>
+          <a href="/privacy/">Privacy</a>
+          <a href={site.github}>GitHub ↗</a>
+          {site.socials.map(({ label, url }) => (
+            <a href={url}>{label}</a>
+          ))}
+        </nav>
+        {site.contact.verified && (
+          <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
+        )}
+      </div>
+    </footer>
+  </body>
+</html>

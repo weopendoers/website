@@ -1,0 +1,120 @@
+---
+import Base from "../layouts/Base.astro";
+import { pages } from "../editorial";
+import { site, values } from "../site";
+export const getStaticPaths = () =>
+  Object.entries(pages).map(([page, content]) => ({
+    params: { page },
+    props: { content },
+  }));
+const { page } = Astro.params;
+const { content } = Astro.props;
+---
+
+<Base title={content.title} description={content.intro}>
+  <section class="wrap inner">
+    <h1>{content.heading}</h1>
+    <p class="lead">{content.intro}</p>
+    <div class="prose">
+      {page === "about" && (
+        <>
+          <p>
+            Access to AI is only the beginning. Meaningful adoption starts with
+            what people need to accomplish, where a tool might help, and how
+            they can judge its output for themselves.
+          </p>
+          <p>
+            We’re starting in the San Francisco Bay Area, listening for everyday
+            needs and looking for practical ways to save time, expand
+            opportunities, and make daily tasks easier. An open approach means
+            sharing what worked, what failed, and enough detail for others to
+            try it.
+          </p>
+          <h2>Our vision</h2>
+          <p>{site.vision}</p>
+          <h2>Learn. Do. Share.</h2>
+          <ul>
+            {values.map(([label, detail]) => (
+              <li>
+                <strong>{label}</strong> — {detail}
+              </li>
+            ))}
+          </ul>
+          {site.founder?.approved && (
+            <>
+              <h2>Founder</h2>
+              <p>
+                <strong>{site.founder.name}</strong>
+              </p>
+              <p>{site.founder.biography}</p>
+            </>
+          )}
+        </>
+      )}
+      {page === "get-involved" && (
+        <>
+          <h2 id="explore">I want to explore AI</h2>
+          <p>
+            If you’re an individual, small business, community center, or local
+            organization, write down one task you’d like to make easier.
+            Describe what a useful result would look like and what you’d need to
+            keep private.
+          </p>
+          <p>
+            <a href="/resources/">Browse the resource library</a>
+          </p>
+          <h2 id="contribute">I want to contribute</h2>
+          <p>
+            AI practitioners, researchers, developers, and educators can help by
+            explaining a workflow clearly, reviewing a guide, or documenting an
+            experiment so another person can reproduce it.
+          </p>
+          <p>
+            Participation arrangements are still developing.{" "}
+            <a href={site.github}>Follow the work on GitHub</a>.
+          </p>
+        </>
+      )}
+      {page === "contact" &&
+        (site.contact.verified ? (
+          <p>
+            Email{" "}
+            <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>.
+          </p>
+        ) : (
+          <p>
+            We’re setting up a public email address. For project updates, visit{" "}
+            <a href={site.github}>OpenDoers on GitHub</a>.
+          </p>
+        ))}
+      {page === "privacy" && (
+        <>
+          <h2>This website</h2>
+          <p>
+            This site serves static pages and includes no account, contact form,
+            analytics, advertising trackers, or site-set cookies. The hosting
+            provider may process ordinary request information to deliver and
+            secure the site.
+          </p>
+          <h2>External services</h2>
+          <p>
+            Links to GitHub or other sites open services with their own privacy
+            policies. If you choose to contact us, please omit sensitive
+            information.
+          </p>
+          <h2>Community participation</h2>
+          <p>
+            We seek informed permission before publishing identifiable
+            photographs, recordings, or case studies. Community interactions are
+            not automatically collected for AI training. Public examples should
+            use synthetic or consented material and omit private inputs and
+            identifiers.
+          </p>
+          <p>
+            <a href="/contact/">Contact information</a>
+          </p>
+        </>
+      )}
+    </div>
+  </section>
+</Base>

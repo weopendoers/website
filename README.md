@@ -1,0 +1,30 @@
+# OpenDoers website
+
+Making AI work for everyone.
+
+This is the English-language site for OpenDoers, an independent, community-driven AI initiative starting in the San Francisco Bay Area.
+
+## Run locally
+
+Use Node 24 and npm.
+
+```sh
+npm ci
+npm run dev
+```
+
+Use `npm run build` followed by `npm run preview` to review the production build. Run `npm run check`, `npm run lint`, `npm run format:check`, and `npm test` before opening a pull request. The smoke tests read the built files, so build first.
+
+## Maintain the site
+
+- Read [AGENTS.md](AGENTS.md) for architecture, brand, reproducibility, and publishing rules.
+- Review the [editorial guide](docs/editorial.md) for journal, project, and resource content.
+- Review the [deployment runbook](docs/deployment.md) for CI, hosting, DNS, and rollback.
+- Update the site configuration in `src/site.ts`. Add a social URL only after verifying the account. The inbox and founder section have explicit publication flags.
+- Edit SVG sources in `public/brand` and `scripts/export-brand.mjs`. Run `node scripts/export-brand.mjs` to regenerate PNGs and derived SVGs.
+
+The organization’s public profile belongs in `weopendoers/.github` under `profile/README.md`. This repository contains website source and deployment configuration.
+
+## Contributing
+
+Open a small pull request with a clear description and validation evidence. Include the reason for each change and screenshots when the layout changes. Keep drafts in draft state and private material outside the repository. An open-source code license is pending owner approval.

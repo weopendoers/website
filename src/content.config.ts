@@ -1,0 +1,63 @@
+import { defineCollection } from "astro:content";
+import { glob } from "astro/loaders";
+import { z } from "astro/zod";
+
+const common = z.object({
+  title: z.string(),
+  summary: z.string(),
+  date: z.coerce.date(),
+  draft: z.boolean().default(true),
+  seoTitle: z.string().optional(),
+  seoDescription: z.string().optional(),
+  shareImage: z.string().optional(),
+});
+const projects = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/projects" }),
+  schema: common.extend({
+    status: z.enum(["proposed", "in-progress", "completed"]),
+    audience: z.array(z.string()),
+    background: z.string(),
+    problem: z.string(),
+    aiApproach: z.string(),
+    implementation: z.string(),
+    outcomes: z.string(),
+    lessonsLearned: z.string(),
+    privacy: z.string(),
+    resources: z.array(z.url()).default([]),
+    publicCode: z.array(z.url()).default([]),
+    photos: z
+      .array(
+        z.object({
+          src: z.string(),
+          alt: z.string(),
+          publicationConsent: z.literal(true),
+        }),
+      )
+      .default([]),
+  }),
+});
+const journal = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/journal" }),
+  schema: common.extend({
+    author: z.string(),
+    tags: z.array(z.string()).default([]),
+    related: z.array(z.string()).default([]),
+    cover: z.object({ src: z.string(), alt: z.string() }).optional(),
+  }),
+});
+const resources = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/resources" }),
+  schema: common.extend({
+    kind: z.enum([
+      "guide",
+      "prompt",
+      "tutorial",
+      "workflow",
+      "tool",
+      "learning material",
+    ]),
+    audience: z.array(z.string()),
+    useCase: z.string(),
+  }),
+});
+export const collections = { projects, journal, resources };

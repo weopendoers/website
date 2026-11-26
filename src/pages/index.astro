@@ -1,0 +1,241 @@
+---
+import Base from "../layouts/Base.astro";
+import { site, values, work } from "../site";
+const intro =
+  "OpenDoers is a community-driven initiative helping everyday people, local businesses, and community organizations explore how AI can solve real problems and improve everyday life.";
+---
+
+<Base title={site.tagline} description={intro}>
+  <section class="hero wrap">
+    <div>
+      <p class="eyebrow">
+        <span class="dot"></span> An initiative rooted in the San Francisco Bay
+        Area
+      </p>
+      <h1>
+        Making AI work <em>for everyone.</em>
+      </h1>
+      <p class="lead">{intro}</p>
+      <div class="actions">
+        <a class="button" href="/about/">
+          Explore our mission <span aria-hidden="true">↗</span>
+        </a>
+        <a class="textlink" href="/get-involved/">
+          Get involved <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+    <figure class="hero-art">
+      <svg
+        viewBox="0 0 520 440"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+      >
+        <defs>
+          <pattern
+            id="grid"
+            width="24"
+            height="24"
+            patternUnits="userSpaceOnUse"
+          >
+            <path
+              d="M24 0H0v24"
+              fill="none"
+              stroke="#aac4ad"
+              stroke-opacity=".54"
+            />
+          </pattern>
+        </defs>
+        <path fill="url(#grid)" d="M0 0h520v440H0z" />
+        <circle
+          cx="260"
+          cy="217"
+          r="175"
+          fill="none"
+          stroke="#82a48b"
+          stroke-dasharray="3 7"
+        />
+        <path
+          d="M33 341C99 336 99 135 189 135S273 337 359 337s78-119 131-135"
+          fill="none"
+          stroke="#176642"
+          stroke-width="3"
+        />
+        <path
+          d="M48 102c59 2 88 218 181 218 83 0 89-221 172-221 39 0 58 34 85 32"
+          fill="none"
+          stroke="#a96131"
+          stroke-width="3"
+        />
+        <path
+          d="M39 246c109 0 108-78 191-78s96 74 246 74"
+          fill="none"
+          stroke="#326c68"
+          stroke-width="2"
+          stroke-dasharray="5 6"
+        />
+        <circle
+          cx="94"
+          cy="281"
+          r="33"
+          fill="#f5ce93"
+          stroke="#6c461b"
+          stroke-width="2"
+        />
+        <path d="M82 285h24m-12-12v24" stroke="#6c461b" stroke-width="2" />
+        <circle
+          cx="410"
+          cy="100"
+          r="27"
+          fill="#faf6ed"
+          stroke="#a96131"
+          stroke-width="2"
+        />
+        <path d="M399 101h22m-11-11v22" stroke="#a96131" stroke-width="2" />
+        <circle
+          cx="351"
+          cy="333"
+          r="38"
+          fill="#b6d5bf"
+          stroke="#176642"
+          stroke-width="2"
+        />
+        <circle
+          cx="351"
+          cy="333"
+          r="13"
+          fill="none"
+          stroke="#176642"
+          stroke-width="2"
+        />
+        <circle
+          cx="260"
+          cy="218"
+          r="82"
+          fill="#f7f8f4"
+          stroke="#176642"
+          stroke-width="2"
+        />
+        <image href="/brand/icon.svg" x="205" y="181" width="110" height="76" />
+        <circle cx="49" cy="102" r="5" fill="#a96131" />
+        <circle cx="474" cy="242" r="5" fill="#326c68" />
+      </svg>
+      <figcaption>People, ideas, and practical action</figcaption>
+    </figure>
+  </section>
+  <section class="belief">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Our belief</p>
+        <h2>
+          Access is a start.
+          <br />
+          Practice makes it useful.
+        </h2>
+      </div>
+      <div>
+        <p>
+          AI should be within reach of anyone who wants to use it. What matters
+          is whether it helps with something you actually need to do.
+        </p>
+        <p>
+          Practical knowledge, real experience, and a place to learn with others
+          can turn a new tool into something you use with confidence.
+        </p>
+      </div>
+    </div>
+  </section>
+  <section class="wrap section">
+    <p class="eyebrow">How we work</p>
+    <h2>Learn. Do. Share.</h2>
+    <div class="values">
+      {values.map(([name, detail], index) => (
+        <div>
+          <svg
+            viewBox="0 0 50 50"
+            width="45"
+            height="45"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            aria-hidden="true"
+          >
+            {index === 0 ? (
+              <path d="M7 11c8-3 14-1 18 5 4-6 10-8 18-5v24c-8-3-14-1-18 5-4-6-10-8-18-5zM25 16v24" />
+            ) : index === 1 ? (
+              <path d="M10 34l25-25m-13 0h13v13M10 16v24h24" />
+            ) : (
+              <>
+                <path d="M15 24l20-12M15 26l20 12" />
+                <circle cx="10" cy="25" r="6" />
+                <circle cx="38" cy="10" r="6" />
+                <circle cx="38" cy="40" r="6" />
+              </>
+            )}
+          </svg>
+          <h3>{name}</h3>
+          <p>{detail}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+  <section class="work">
+    <div class="wrap section split">
+      <div>
+        <p class="eyebrow">Our work</p>
+        <h2>
+          Real people.
+          <br />
+          Real problems.
+          <br />
+          Real impact.
+        </h2>
+        <p>
+          We’re at the beginning. These are areas we’d like to explore with Bay
+          Area communities.
+        </p>
+        <a class="textlink" href="/projects/">
+          Explore the project portfolio →
+        </a>
+      </div>
+      <ul class="work-list">
+        {work.map((item) => (
+          <li>{item}</li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <section class="wrap section split">
+    <div>
+      <p class="eyebrow">Field journal</p>
+      <h2>Notes from the work.</h2>
+    </div>
+    <div>
+      <p>
+        We’ll share observations, experiments, and lessons from putting AI to
+        work in everyday life.
+      </p>
+      <p class="quiet">The first entry is still in preparation.</p>
+      <a class="textlink" href="/journal/">
+        Visit the journal →
+      </a>
+    </div>
+  </section>
+  <section class="participate">
+    <div class="wrap section">
+      <h2>There’s a place to start.</h2>
+      <p>
+        You can start with a question, an idea, or something you’d like to make
+        easier.
+      </p>
+      <div class="actions">
+        <a class="button" href="/get-involved/#explore">
+          I want to explore AI ↗
+        </a>
+        <a class="textlink" href="/get-involved/#contribute">
+          I want to contribute →
+        </a>
+      </div>
+    </div>
+  </section>
+</Base>

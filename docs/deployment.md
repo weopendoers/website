@@ -8,9 +8,13 @@ Both apex domains delegate to Cloudflare nameservers. Cloudflare Pages fits the 
 
 1. Create a Cloudflare Pages **Direct Upload** project called `opendoers` with production branch `main`. Use a scoped Pages editing credential and store it as `CLOUDFLARE_API_TOKEN` in the GitHub `production` environment. Add `CLOUDFLARE_ACCOUNT_ID` as an environment variable. The GitHub workflow passes only the static build output and does not expose credentials to PRs.
 2. Under the Pages project’s Custom domains, add `weopendoers.org`. Let Cloudflare create the apex CNAME to `opendoers.pages.dev` after reviewing existing apex records. Wait for the domain and certificate to become active. Preserve all unrelated DNS records including MX, TXT, SPF, DKIM, and DMARC.
-3. In the `.com` zone, ensure the apex has a proxied DNS record. If it has no serving origin and is reserved solely for redirection, use a proxied placeholder A record at `@` pointing to `192.0.2.1`. Create a Single Redirect for host `weopendoers.com` with status 301, target expression `concat("https://weopendoers.org", http.request.uri.path)`, and **Preserve query string** enabled. Review any existing records before changing them.
+3. In the `.com` zone, create a Single Redirect for host `weopendoers.com` with status 301, target expression `concat("https://weopendoers.org", http.request.uri.path)`, and **Preserve query string** enabled. Once the rule is active and the primary domain serves HTTPS, add the proxied apex CNAME from `weopendoers.com` to `weopendoers.org`. Review existing records before making changes.
 4. Set repository variable `OPENDOERS_PRODUCTION_ENABLED` to `true`. Dispatch the workflow once on `main`, then subsequent merges into `main` will deploy automatically. Pull requests run checks and upload a reviewable build artifact.
 5. Confirm the homepage, a nested URL, the canonical tag, sitemap, HTTPS certificate, and the .com redirect including the path and query. Check `http://` requests and enable Cloudflare’s Always Use HTTPS if necessary.
+
+## Email routing
+
+Cloudflare Email Routing forwards the inbound address `hello@weopendoers.org` to an owner-verified inbox. The private destination belongs in Cloudflare settings. Confirm delivery with a test before publishing the alias on the website. Inbound forwarding provides no outbound mailbox.
 
 ## Rollback
 

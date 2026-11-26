@@ -27,4 +27,8 @@ The organization’s public profile belongs in `weopendoers/.github` under `prof
 
 ## Contributing
 
-Open a small pull request with a clear description and validation evidence. Include the reason for each change and screenshots when the layout changes. Keep drafts in draft state and private material outside the repository. An open-source code license is pending owner approval.
+Open a small pull request with a clear description and validation evidence. Include the reason for each change and screenshots when the layout changes. Keep drafts in draft state and private material outside the repository.
+
+## License
+
+Website code and technical documentation are licensed under the [MIT License](LICENSE). The OpenDoers marks and artwork in `public/brand`, original editorial content, and participant materials are outside this grant. Third-party dependencies retain their own licenses.

@@ -22,7 +22,10 @@ test("all primary routes have English content, unique titles and production cano
     assert.match(html, /<html lang="en"/);
     assert.match(html, /<main id="main"/);
     assert.ok(html.includes(`https://weopendoers.org/${page}"`));
-    assert.doesNotMatch(html, /hello@weopendoers\.org/);
+    const contactLinks =
+      html.match(/href="mailto:hello@weopendoers\.org"/g) ?? [];
+    assert.equal(contactLinks.length, page === "contact/" ? 2 : 1);
+    assert.doesNotMatch(html, /mailto:[^"]+@gmail\.com/);
     const title = html.match(/<title>(.*?)<\/title>/)?.[1];
     assert.ok(title && !titles.has(title), title);
     titles.add(title);

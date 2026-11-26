@@ -26,6 +26,13 @@ const organization = {
   description: site.mission,
   logo: new URL("/brand/avatar.png", Astro.site).href,
   sameAs: [site.github],
+  ...(site.founder.approved && {
+    founder: {
+      "@type": "Person",
+      name: site.founder.name,
+      url: site.founder.website,
+    },
+  }),
 };
 ---
 

@@ -298,3 +298,7 @@ footer {
   max-width: 100%;
   height: auto;
 }
+
+.founder-note {
+  border-block-start: var(--rule);
+}

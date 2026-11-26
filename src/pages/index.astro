@@ -221,6 +221,20 @@ const intro =
       </a>
     </div>
   </section>
+  {site.founder.approved && (
+    <section class="wrap section split founder-note" aria-labelledby="founder">
+      <div>
+        <p class="eyebrow">Founder</p>
+        <h2 id="founder">{site.founder.name}</h2>
+      </div>
+      <div>
+        <p>{site.founder.summary}</p>
+        <a class="textlink" href="/about/#founder">
+          Meet the founder →
+        </a>
+      </div>
+    </section>
+  )}
   <section class="participate">
     <div class="wrap section">
       <h2>There’s a place to start.</h2>

@@ -40,14 +40,19 @@ const { content } = Astro.props;
               </li>
             ))}
           </ul>
-          {site.founder?.approved && (
-            <>
-              <h2>Founder</h2>
+          {site.founder.approved && (
+            <section aria-labelledby="founder">
+              <h2 id="founder">Founder</h2>
+              <h3>{site.founder.name}</h3>
+              {site.founder.biography.map((paragraph) => (
+                <p>{paragraph}</p>
+              ))}
               <p>
-                <strong>{site.founder.name}</strong>
+                <a href={site.founder.website}>
+                  Zhengxiang Wang’s research and professional background
+                </a>
               </p>
-              <p>{site.founder.biography}</p>
-            </>
+            </section>
           )}
         </>
       )}

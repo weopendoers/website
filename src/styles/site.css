@@ -302,3 +302,38 @@ footer {
 .founder-note {
   border-block-start: var(--rule);
 }
+
+.founder-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+.founder-heading h2 {
+  margin: 0;
+}
+.founder-heading img {
+  flex: none;
+  width: clamp(3.25rem, 7vw, 5rem);
+  height: auto;
+}
+.founder-profile {
+  display: grid;
+  grid-template-columns: minmax(7rem, 11rem) minmax(0, 1fr);
+  gap: clamp(1.25rem, 4vw, 2rem);
+  align-items: start;
+}
+.founder-profile img {
+  max-width: 100%;
+  height: auto;
+}
+.founder-profile h3 {
+  margin-top: 0;
+}
+@media (max-width: 34rem) {
+  .founder-profile {
+    grid-template-columns: 1fr;
+  }
+  .founder-profile img {
+    width: 9rem;
+  }
+}

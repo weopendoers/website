@@ -11,6 +11,12 @@ export const site = {
   founder: {
     name: "Zhengxiang Wang",
     website: "https://www.zhengxiang-wang.me/",
+    portrait: {
+      src: "/images/zhengxiang-wang.webp",
+      alt: "Zhengxiang Wang by the ocean",
+      width: 480,
+      height: 688,
+    },
     approved: true,
     summary:
       "Zhengxiang Wang founded OpenDoers to help people learn what AI can do, apply it to everyday problems, and share what works.",

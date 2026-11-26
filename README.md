@@ -31,4 +31,4 @@ Open a small pull request with a clear description and validation evidence. Incl
 
 ## License
 
-Website code and technical documentation are licensed under the [MIT License](LICENSE). The OpenDoers marks and artwork in `public/brand`, original editorial content, and participant materials are outside this grant. Third-party dependencies retain their own licenses.
+Website code and technical documentation are licensed under the [MIT License](LICENSE). The OpenDoers marks and artwork in `public/brand`, original editorial content, founder photography, and participant materials are outside this grant. Third-party dependencies retain their own licenses.

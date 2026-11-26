@@ -225,7 +225,15 @@ const intro =
     <section class="wrap section split founder-note" aria-labelledby="founder">
       <div>
         <p class="eyebrow">Founder</p>
-        <h2 id="founder">{site.founder.name}</h2>
+        <div class="founder-heading">
+          <img
+            {...site.founder.portrait}
+            alt=""
+            loading="lazy"
+            decoding="async"
+          />
+          <h2 id="founder">{site.founder.name}</h2>
+        </div>
       </div>
       <div>
         <p>{site.founder.summary}</p>

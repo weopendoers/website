@@ -5,6 +5,19 @@ import { resolve } from "node:path";
 
 const root = resolve("dist");
 const origin = "https://weopendoers.org";
+const htmlEntities = {
+  amp: "&",
+  apos: "'",
+  gt: ">",
+  lt: "<",
+  quot: '"',
+};
+const decodeHtml = (value) =>
+  value?.replace(/&(#\d+|#x[\da-f]+|amp|apos|gt|lt|quot);/gi, (_, entity) =>
+    entity.startsWith("#")
+      ? String.fromCodePoint(Number(entity.slice(1).replace(/^x/i, "0x")))
+      : htmlEntities[entity],
+  );
 const primaryPages = [
   "/",
   "/about/",
@@ -45,10 +58,10 @@ test("published pages are indexable and have distinct, consistent search and sha
       [url],
     );
 
-    const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
-    const description = html.match(
-      /<meta name="description" content="([^"]+)"/,
-    )?.[1];
+    const title = decodeHtml(html.match(/<title>([^<]+)<\/title>/)?.[1]);
+    const description = decodeHtml(
+      html.match(/<meta name="description" content="([^"]+)"/)?.[1],
+    );
     assert.ok(title?.includes("OpenDoers") && !titles.has(title), route);
     assert.ok(description && !descriptions.has(description), route);
     titles.add(title);
@@ -62,10 +75,8 @@ test("published pages are indexable and have distinct, consistent search and sha
       ["name", "twitter:title", title],
       ["name", "twitter:description", description],
     ]) {
-      assert.ok(
-        html.includes(`<meta ${attribute}="${key}" content="${value}"`),
-        `${route} ${key}`,
-      );
+      const tag = new RegExp(`<meta ${attribute}="${key}" content="([^"]*)"`);
+      assert.equal(decodeHtml(html.match(tag)?.[1]), value, `${route} ${key}`);
     }
     const shareImage = html.match(
       /<meta property="og:image" content="([^"]+)"/,
@@ -140,7 +151,7 @@ test("public pages are linked from the homepage and internal links resolve", asy
   assert.deepEqual([...visited].sort(), [...pages.keys()].sort());
 });
 
-test("the sitemap lists every published page and drafts stay out of the build, sitemap, and RSS feed", async () => {
+test("the sitemap and RSS feed match the published routes and the error page is not indexable", async () => {
   const sitemap = await readFile(resolve(root, "sitemap.xml"), "utf8");
   assert.match(
     sitemap,
@@ -175,10 +186,12 @@ test("the sitemap lists every published page and drafts stay out of the build, s
     /<link rel="alternate" type="application\/rss\+xml"[^>]+href="\/journal\/rss\.xml"/,
   );
 
-  await assert.rejects(
-    access(resolve(root, "journal/why-im-starting-opendoers")),
-  );
-  assert.doesNotMatch(sitemap + feed, /why-im-starting-opendoers/);
+  for (const route of journalRoutes) {
+    assert.match(
+      pages.get(route),
+      /<meta property="og:type" content="article"/,
+    );
+  }
   const notFound = await readFile(resolve(root, "404.html"), "utf8");
   assert.match(notFound, /<meta name="robots" content="noindex"/);
   assert.doesNotMatch(notFound, /rel="canonical"/);

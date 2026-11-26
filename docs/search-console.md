@@ -40,7 +40,7 @@ In one built-in browser check on November 26, 2026, Google displayed results for
 
 - Keep the .com apex 301. The live redirect from `https://weopendoers.com/about/?source=audit` returned `https://weopendoers.org/about/?source=audit`.
 - Both `www` names returned NXDOMAIN. They are optional aliases. If the project chooses to support them, add proxied DNS records in their respective Cloudflare zones, confirm edge certificates, and create exact-host 301 rules to the .org apex. Preserve the path and query string. Keep the existing apex records and email routing.
-- `https://opendoers.pages.dev/about/` returned 200 with a .org canonical. To consolidate this duplicate hostname, create an account-level Cloudflare Bulk Redirect from `opendoers.pages.dev` to `https://weopendoers.org`. Use 301, subpath matching, preserved path suffix, and preserved query string. Keep **Include subdomains** off if preview hosts should continue to work. After activation, check the home and a query-bearing nested URL, then confirm the custom domain and any intended preview still work. [Cloudflare Pages redirect guide](https://developers.cloudflare.com/pages/how-to/redirect-to-custom-domain/)
+- Cloudflare Bulk Redirect rule **OpenDoers Pages canonical hostname** is active. The `opendoers_pages_canonical` list sends the production Pages hostname to the .org apex with 301 and preserves paths and queries. Deployment subdomains are excluded. To roll back a routing change, disable the rule and verify the Pages hostname and the custom domain. [Cloudflare Pages redirect guide](https://developers.cloudflare.com/pages/how-to/redirect-to-custom-domain/)
 
 ## Repeat the deployment checks
 

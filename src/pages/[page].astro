@@ -60,11 +60,12 @@ const { content } = Astro.props;
                 <time datetime="2026-11">November 2026</time>
                 <h3>Our home on the web</h3>
                 <p>
-                  The website goes live, followed by our
+                  The website goes live, followed by our{" "}
                   <a href="/blogs/why-im-starting-opendoers/">
                     first blog post
                   </a>
-                  and <a href="/resources/">four practical guides</a>.
+                  {" and "}
+                  <a href="/resources/">four practical guides</a>.
                 </p>
               </li>
             </ol>
@@ -125,7 +126,8 @@ const { content } = Astro.props;
             shape.
           </p>
           <p>
-            <a href="/contact/">Get in touch about contributing</a> or
+            <a href="/contact/">Get in touch about contributing</a>
+            {" or "}
             <a href={github} {...externalLinkAttributes(github)}>
               explore the public work on GitHub
             </a>
@@ -159,7 +161,8 @@ const { content } = Astro.props;
           </dl>
           <h2 id="follow">I want to stay connected</h2>
           <p>
-            <a href="/blogs/">Read the blogs</a> or
+            <a href="/blogs/">Read the blogs</a>
+            {" or "}
             <a href="/blogs/rss.xml">follow it with RSS</a> for updates as we
             publish them.
           </p>
@@ -241,7 +244,8 @@ const { content } = Astro.props;
           </p>
           <p>
             <a href="/2027/#campaign-assets">Download 2027 campaign artwork</a>
-            or <a href="/contact/">contact us with questions about reuse</a>.
+            {" or "}
+            <a href="/contact/">contact us with questions about reuse</a>.
           </p>
         </>
       )}

@@ -278,3 +278,15 @@ test("the 2027 artwork is downloadable at the intended dimensions", async () => 
     /<canvas id="resolution-canvas" width="2400" height="2400"/,
   );
 });
+
+test("inline links retain spaces between words in rendered prose", () => {
+  for (const [route, html] of pages) {
+    for (const [block] of html.matchAll(/<(p|dd)\b[^>]*>.*?<\/\1>/gs)) {
+      assert.doesNotMatch(
+        block,
+        /[\p{L}\p{N}]<a\b|<\/a>[\p{L}\p{N}]|<\/a><a\b/u,
+        route,
+      );
+    }
+  }
+});

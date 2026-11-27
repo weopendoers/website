@@ -161,9 +161,11 @@ const date = new Intl.DateTimeFormat("en-US", {
       <Content />
       <p class="actions screen-only">
         {playbook && (
-          <a class="button" href={`/print/${entry.id}.pdf`} download>
-            Download Playbook PDF
-          </a>
+          <>
+            <a class="button" href={`/print/${entry.id}.pdf`} download>
+              Download Playbook PDF
+            </a>{" "}
+          </>
         )}
         <a
           href={sharingImage}

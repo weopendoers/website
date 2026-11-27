@@ -248,23 +248,40 @@ footer {
 }
 .inner {
   min-height: 60vh;
-  padding-block: var(--space);
+  padding-block: clamp(2.15rem, 4.8vw, 4.75rem);
 }
 .inner h1 {
-  max-width: 15ch;
+  max-width: 21ch;
+  font-size: clamp(2.2rem, 1.65rem + 2.25vw, 3.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  margin-bottom: 0.46em;
+}
+.inner h2 {
+  font-size: clamp(1.6rem, 1.33rem + 1.2vw, 2.45rem);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+.inner .eyebrow {
+  margin-bottom: 0.75rem;
+}
+.inner .lead {
+  max-width: 55ch;
+  margin-bottom: 1.3rem;
+  font-size: clamp(1.05rem, 1rem + 0.3vw, 1.18rem);
 }
 .prose {
   max-width: 67ch;
   font-size: 1.09rem;
 }
 .prose h2 {
-  font-size: clamp(1.8rem, 4vw, 2.75rem);
-  margin-block: 1.25em 0.45em;
+  font-size: clamp(1.4rem, 1.16rem + 1.05vw, 2rem);
+  margin-block: 1.35em 0.55em;
 }
 .entry-list {
   max-width: 65ch;
-  margin-top: 2rem;
-  padding-block: 1.5rem;
+  margin-top: 1.55rem;
+  padding-block: 1.3rem;
   border-block: var(--rule);
 }
 .entry-list + .entry-list {
@@ -273,6 +290,52 @@ footer {
 }
 .entry-list h2[id] {
   scroll-margin-block-start: 1rem;
+}
+.entry-list > h2 {
+  margin-bottom: 0.55rem;
+}
+.entry-list > :last-child,
+.entry-item > :last-child {
+  margin-bottom: 0;
+}
+.entry-items,
+.topic-links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.entry-item + .entry-item {
+  border-block-start: var(--rule);
+  margin-block-start: 1rem;
+  padding-block-start: 1rem;
+}
+.entry-item .entry-title {
+  margin: 0 0 0.4rem;
+  font-size: clamp(1.19rem, 1.08rem + 0.55vw, 1.52rem);
+  line-height: 1.24;
+  letter-spacing: -0.015em;
+  text-wrap: pretty;
+}
+.entry-item p {
+  margin-bottom: 0.4rem;
+}
+.feed-link {
+  margin-top: 1rem;
+}
+.topic-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.topic-links a {
+  display: block;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--line);
+  color: var(--green);
+  min-height: 2.15rem;
+}
+.topic-links a:hover {
+  background: var(--soft);
 }
 @media (max-width: 48rem) {
   .hero,
@@ -287,6 +350,11 @@ footer {
   .top {
     align-items: flex-start;
     flex-direction: column;
+    gap: 0.65rem;
+  }
+  .top nav {
+    column-gap: clamp(0.45rem, 1.8vw, 0.68rem);
+    row-gap: 0.1rem;
   }
   .values {
     grid-template-columns: 1fr;
@@ -380,7 +448,7 @@ footer {
 .annual-question > :last-child {
   margin-bottom: 0;
 }
-.journal-summary {
+.blogs-summary {
   display: block;
   margin-block-start: 0.35rem;
 }
@@ -420,9 +488,9 @@ button.button {
 .tool-panel .quiet {
   margin: 0.7rem 0 0;
 }
-.discovery-result h2,
-.field-note h2 {
-  font-size: clamp(1.65rem, 3.4vw, 2.65rem);
+.inner .discovery-result h2,
+.inner .field-note h2 {
+  font-size: clamp(1.28rem, 1.15rem + 0.65vw, 1.68rem);
 }
 .search-pages {
   max-width: 65ch;
@@ -462,15 +530,29 @@ button.button {
   font-weight: 760;
 }
 .playbook-cover {
-  padding: clamp(1.25rem, 5vw, 4rem);
-  margin-block-end: 2rem;
+  max-width: 65rem;
+  padding: clamp(1.2rem, 3.45vw, 2.8rem);
+  margin-block-end: 1.6rem;
   border-block-start: 4px solid #f5ce93;
 }
-.playbook-cover h1,
-.annual h1 {
-  font-size: clamp(2.55rem, 5.75vw, 6rem);
-  max-width: 18ch;
+.inner .playbook-cover h1 {
+  font-size: clamp(2rem, 1.6rem + 1.6vw, 3.2rem);
+  max-width: 23ch;
   overflow-wrap: anywhere;
+}
+.annual-intro h1 {
+  font-size: clamp(2.65rem, 1.9rem + 2.65vw, 4.45rem);
+  max-width: 20ch;
+  line-height: 1.08;
+}
+.annual-intro .section {
+  padding-block: clamp(2.7rem, 5vw, 5rem);
+}
+.annual-intro .lead {
+  font-size: clamp(1rem, 0.95rem + 0.42vw, 1.23rem);
+}
+.annual-intro .annual-question p {
+  font-size: clamp(1.3rem, 1.08rem + 1.05vw, 2rem);
 }
 .playbook-facts {
   display: grid;
@@ -506,7 +588,8 @@ button.button {
   .print-document {
     padding: 0;
   }
-  .print-document h1 {
+  .print-document h1,
+  .inner .playbook-cover h1 {
     max-width: none;
     font-size: 27pt;
   }

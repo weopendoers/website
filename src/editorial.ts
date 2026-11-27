@@ -10,12 +10,12 @@ export const library = {
     empty:
       "Our first projects are still taking shape. Published case studies will show the problem, the method, the results, and enough detail for someone else to try it.",
   },
-  journal: {
-    title: "Journal",
-    heading: "Field journal",
+  blogs: {
+    title: "Blogs",
+    heading: "Blogs",
     intro:
       "Observations, experiments, and lessons from bringing AI into everyday life.",
-    empty: "The first journal entry is in preparation.",
+    empty: "The first blog post is in preparation.",
   },
   resources: {
     title: "Resources",

@@ -4,6 +4,7 @@ summary: Zhengxiang Wang on helping people in the Bay Area find practical ways t
 date: 2026-11-26
 draft: false
 author: Zhengxiang Wang
+feedId: https://weopendoers.org/journal/why-im-starting-opendoers/
 ---
 
 A good place to start with AI is something you already do. Maybe you answer the same customer question several times a week. Maybe you organize a community event and need to turn a long announcement into something people can use. In either case, it helps to start with what a useful result would look like. Then you can try a tool and see whether the result is worth the effort.

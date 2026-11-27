@@ -1,7 +1,7 @@
 import type { APIRoute } from "astro";
 import sharp from "sharp";
 import { publicPages } from "../../editorial";
-import { shareImageFor } from "../../social";
+import { shareImageFor, shareImageSize } from "../../social";
 import { site } from "../../site";
 import { escapeXml } from "../../xml";
 
@@ -27,12 +27,12 @@ export const GET: APIRoute = async ({ props }) => {
   }
   const display = lines.slice(0, 4);
   if (lines.length > display.length) display[3] += "…";
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${shareImageSize.width}" height="${shareImageSize.height}" viewBox="0 0 1200 630">
     <rect width="1200" height="630" fill="#173d29"/>
     <path d="M875 0v630M0 516h1200" stroke="#759c82" opacity=".65"/>
     <circle cx="1033" cy="230" r="125" stroke="#bcd6a8" stroke-width="2" fill="none" stroke-dasharray="6 9"/>
     <path d="M904 369 Q1085 396 1148 325 M1130 325 l18 0 -6 17" stroke="#f5ce93" stroke-width="3" fill="none"/>
-    <image x="963" y="159" width="140" height="140" href="data:image/png;base64,${(await sharp("public/brand/avatar.png").resize(140).png().toBuffer()).toString("base64")}"/>
+    <image x="963" y="159" width="140" height="140" href="data:image/png;base64,${(await sharp("public/brand/avatar.svg", { density: 144 }).resize(280).png().toBuffer()).toString("base64")}"/>
     <g font-family="sans-serif">
       <text x="68" y="98" font-size="37" fill="#fff" font-weight="700">${escapeXml(site.name)}</text>
       <text x="70" y="173" font-size="23" fill="#bcd6a8" letter-spacing="3">${escapeXml(section.toUpperCase())}</text>

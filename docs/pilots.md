@@ -16,7 +16,7 @@ Keep private materials and permissions outside the public repository. A report c
 
 - Publish a **Project** with the question, approach, results, limitations, and reproduction instructions.
 - Publish a **Resource** with a small safe input, expected output, and check steps.
-- Publish a **Journal** observation if the experience taught us something others can use.
+- Publish a post in **Blogs** if the experience taught us something others can use.
 
 Record the number of pilots attempted and completed, the number of participants who agreed to follow-up, and the number who confirmed repeat use. Report the follow-up denominator and any missing responses alongside repeat-use results. Publish aggregate metrics when enough reviewed records exist to explain what the numbers represent.
 

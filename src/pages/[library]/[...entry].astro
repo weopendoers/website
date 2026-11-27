@@ -26,8 +26,8 @@ const minutes = Math.max(
   Math.ceil((entry.body ?? "").trim().split(/\s+/).length / 220),
 );
 const related =
-  entry.collection === "journal"
-    ? (await published("journal")).filter(({ id }) =>
+  entry.collection === "blogs"
+    ? (await published("blogs")).filter(({ id }) =>
         entry.data.related.includes(id),
       )
     : [];
@@ -42,7 +42,7 @@ const date = new Intl.DateTimeFormat("en-US", {
   description={data.seoDescription ?? data.summary}
   image={data.shareImage}
   imageAlt={data.shareImageAlt}
-  type={entry.collection === "journal" ? "article" : "website"}
+  type={entry.collection === "blogs" ? "article" : "website"}
 >
   <article class:list={["wrap inner", { "print-document": playbook }]}>
     <p class="eyebrow">
@@ -85,17 +85,17 @@ const date = new Intl.DateTimeFormat("en-US", {
     <div class="prose">
       <p class="quiet">
         <time datetime={data.date.toISOString()}>{date}</time>
-        {entry.collection === "journal" &&
+        {entry.collection === "blogs" &&
           ` · ${entry.data.author} · ${minutes} min read`}
       </p>
-      {entry.collection === "journal" && entry.data.cover && (
+      {entry.collection === "blogs" && entry.data.cover && (
         <img
           class="content-image"
           src={entry.data.cover.src}
           alt={entry.data.cover.alt}
         />
       )}
-      {entry.collection === "journal" && entry.data.tags.length > 0 && (
+      {entry.collection === "blogs" && entry.data.tags.length > 0 && (
         <p>{entry.data.tags.join(" · ")}</p>
       )}
       {entry.collection === "projects" && (
@@ -169,7 +169,7 @@ const date = new Intl.DateTimeFormat("en-US", {
           <ul>
             {related.map(({ id, data: article }) => (
               <li>
-                <a href={`/journal/${id}/`}>{article.title}</a>
+                <a href={`/blogs/${id}/`}>{article.title}</a>
               </li>
             ))}
           </ul>

@@ -11,7 +11,7 @@ export const getStaticPaths = async () =>
     })),
   );
 const { name, copy, entries } = Astro.props;
-const EntryHeading = name === "journal" ? "h2" : "h3";
+const EntryHeading = name === "blogs" ? "h2" : "h3";
 const otherResources =
   name === "resources"
     ? entries.filter(({ data }) => !("topic" in data) || !data.topic)
@@ -61,7 +61,7 @@ const groups =
 
 <Base title={copy.title} description={copy.intro}>
   <section class="wrap inner">
-    <p class="eyebrow">{copy.title}</p>
+    {copy.title !== copy.heading && <p class="eyebrow">{copy.title}</p>}
     <h1>{copy.heading}</h1>
     <p class="lead">{copy.intro}</p>
     {name === "projects" && (
@@ -77,7 +77,7 @@ const groups =
     {name === "resources" && (
       <>
         <nav aria-label="Resource topics">
-          <ul class="work-list">
+          <ul class="topic-links" role="list">
             {resourceTopics.map(({ id, title }) => (
               <li>
                 <a href={`#${id}`}>{title}</a>
@@ -105,10 +105,10 @@ const groups =
           </>
         )}
         {group.entries.length > 0 ? (
-          <ul>
+          <ul class="entry-items" role="list">
             {group.entries.map(({ id, data }) => (
-              <li>
-                <EntryHeading>
+              <li class="entry-item">
+                <EntryHeading class="entry-title">
                   <a href={`/${name}/${id}/`}>{data.title}</a>
                 </EntryHeading>
                 <p>{data.summary}</p>
@@ -128,15 +128,15 @@ const groups =
             ))}
           </ul>
         ) : (
-          (group.id === "completed-projects" || name === "journal") && (
+          (group.id === "completed-projects" || name === "blogs") && (
             <p>{copy.empty}</p>
           )
         )}
       </div>
     ))}
-    {name === "journal" && (
-      <p>
-        <a href="/journal/rss.xml">Follow the Journal with RSS</a>
+    {name === "blogs" && (
+      <p class="feed-link">
+        <a href="/blogs/rss.xml">Follow the blogs with RSS</a>
       </p>
     )}
     {name === "resources" && (

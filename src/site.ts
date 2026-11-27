@@ -31,7 +31,7 @@ export const site = {
 export const navigation = [
   ["About", "/about/"],
   ["Projects", "/projects/"],
-  ["Journal", "/journal/"],
+  ["Blogs", "/blogs/"],
   ["Resources", "/resources/"],
   ["Get Involved", "/get-involved/"],
 ];

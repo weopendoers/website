@@ -22,7 +22,7 @@ const primaryPages = [
   "/",
   "/about/",
   "/projects/",
-  "/journal/",
+  "/blogs/",
   "/resources/",
   "/get-involved/",
   "/contact/",
@@ -175,23 +175,30 @@ test("the sitemap and RSS feed match the published routes and the error page is 
     robots,
     /^User-agent: \*\nAllow: \/\nSitemap: https:\/\/weopendoers\.org\/sitemap\.xml\n$/,
   );
-  const feed = await readFile(resolve(root, "journal/rss.xml"), "utf8");
-  const journalRoutes = routes.filter(
-    (route) => route.startsWith("/journal/") && route !== "/journal/",
+  const feed = await readFile(resolve(root, "blogs/rss.xml"), "utf8");
+  const blogsRoutes = routes.filter(
+    (route) => route.startsWith("/blogs/") && route !== "/blogs/",
   );
-  const items = [...feed.matchAll(/<guid>([^<]+)<\/guid>/g)].map(([, url]) =>
-    url.replaceAll("&amp;", "&"),
+  const items = [...feed.matchAll(/<item>.*?<link>([^<]+)<\/link>/g)].map(
+    ([, url]) => url.replaceAll("&amp;", "&"),
   );
   assert.deepEqual(
     items.sort(),
-    journalRoutes.map((route) => origin + route).sort(),
+    blogsRoutes.map((route) => origin + route).sort(),
   );
   assert.match(
-    pages.get("/journal/"),
-    /<link rel="alternate" type="application\/rss\+xml"[^>]+href="\/journal\/rss\.xml"/,
+    pages.get("/blogs/"),
+    /<link rel="alternate" type="application\/rss\+xml"[^>]+href="\/blogs\/rss\.xml"/,
   );
 
-  for (const route of journalRoutes) {
+  assert.match(
+    feed,
+    /<guid isPermaLink="false">https:\/\/weopendoers\.org\/journal\/why-im-starting-opendoers\/<\/guid>/,
+  );
+  const redirects = await readFile(resolve(root, "_redirects"), "utf8");
+  assert.ok(redirects.includes("/journal/ /blogs/ 301"));
+  assert.ok(redirects.includes("/journal/* /blogs/:splat 301"));
+  for (const route of blogsRoutes) {
     assert.match(
       pages.get(route),
       /<meta property="og:type" content="article"/,
@@ -213,8 +220,10 @@ test("generated sharing cards are unique and printable resources link to PDF fil
       cardUrls.add(card);
       const png = await readFile(resolve(root, "." + pathname));
       assert.equal(png.subarray(1, 4).toString(), "PNG");
-      assert.equal(png.readUInt32BE(16), 1200);
-      assert.equal(png.readUInt32BE(20), 630);
+      assert.equal(png.readUInt32BE(16), 2400);
+      assert.equal(png.readUInt32BE(20), 1260);
+      assert.match(html, /<meta property="og:image:width" content="2400"/);
+      assert.match(html, /<meta property="og:image:height" content="1260"/);
     }
     if (html.includes("Download Playbook PDF") || route === "/starter-kit/") {
       const pdf = html.match(/href="(\/print\/[^"]+\.pdf)"/)?.[1];

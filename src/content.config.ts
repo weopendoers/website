@@ -39,10 +39,11 @@ const projects = defineCollection({
       .default([]),
   }),
 });
-const journal = defineCollection({
-  loader: glob({ pattern: "**/*.md", base: "./src/content/journal" }),
+const blogs = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/blogs" }),
   schema: common.extend({
     author: z.string(),
+    feedId: z.url().optional(),
     tags: z.array(z.string()).default([]),
     related: z.array(z.string()).default([]),
     cover: z.object({ src: z.string(), alt: z.string() }).optional(),
@@ -78,4 +79,4 @@ const resources = defineCollection({
       .optional(),
   }),
 });
-export const collections = { projects, journal, resources };
+export const collections = { projects, blogs, resources };

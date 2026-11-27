@@ -3,7 +3,7 @@ import Base from "../layouts/Base.astro";
 import { published } from "../editorial";
 import { examples, featurePages } from "../everyday";
 import { resourceTopics, site, values } from "../site";
-const [latest] = await published("journal");
+const [latest] = await published("blogs");
 const starter = (await published("resources")).find(
   ({ id }) => id === examples[0].slug,
 );
@@ -230,7 +230,7 @@ const intro =
   </section>
   <section class="wrap section split">
     <div>
-      <p class="eyebrow">Field journal</p>
+      <p class="eyebrow">Blogs</p>
       <h2>Notes from the work.</h2>
     </div>
     <div>
@@ -240,14 +240,14 @@ const intro =
       </p>
       {latest ? (
         <p>
-          <a href={`/journal/${latest.id}/`}>{latest.data.title}</a>
-          <span class="journal-summary">{latest.data.summary}</span>
+          <a href={`/blogs/${latest.id}/`}>{latest.data.title}</a>
+          <span class="blogs-summary">{latest.data.summary}</span>
         </p>
       ) : (
         <p class="quiet">The first entry is still in preparation.</p>
       )}
-      <a class="textlink" href="/journal/">
-        Visit the journal →
+      <a class="textlink" href="/blogs/">
+        Read the blogs →
       </a>
     </div>
   </section>

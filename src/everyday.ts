@@ -25,7 +25,7 @@ export const featurePages = {
   },
   "/search/": {
     title: "Search OpenDoers",
-    summary: "Find OpenDoers Playbooks, Journal entries, and site pages.",
+    summary: "Find OpenDoers Playbooks, blog posts, and site pages.",
     section: "Find a page",
   },
 } as const;

@@ -7,6 +7,12 @@ kind: guide
 audience: [Small businesses]
 useCase: Answer common customer questions
 topic: small-business
+playbook:
+  number: 2
+  minutes: 15
+  cost: Free-tier example
+  level: Beginner
+  evidence: proposed
 ---
 
 ## Before you start
@@ -26,3 +32,9 @@ Give the assistant the details and this instruction.
 ## Check the result
 
 Verify that the three answers preserve the days and hours, the front-counter location, and the five-day pickup period. Check that the note flags returns without inventing a policy. If you reuse the workflow, ask the person who maintains the business information to check each answer before you publish it. Review the FAQ when the underlying hours or policies change.
+
+## Limits and reuse
+
+The draft reflects the facts you provide. It can embed an obsolete policy if the source is out of date.
+
+Save the approved facts and the questions together so someone can update both.

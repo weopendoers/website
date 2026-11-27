@@ -7,6 +7,12 @@ kind: guide
 audience: [Individuals]
 useCase: Understand what to do after reading a public notice
 topic: everyday-life
+playbook:
+  number: 1
+  minutes: 10
+  cost: Free-tier example
+  level: Beginner
+  evidence: proposed
 ---
 
 ## Before you start
@@ -28,3 +34,9 @@ Paste the notice after this instruction.
 Your checklist should say to bring a bag and cash, and give Saturday from 10 a.m. to 2 p.m. at the library entrance. The exact address belongs in the questions. If the answer supplies an address or a calendar date, remove it and look for that detail at the original source.
 
 Try the same steps with a public notice you need to act on. If the task has serious consequences, confirm the instructions with the issuer before acting.
+
+## Limits and reuse
+
+A checklist can help you read the notice, but it can miss an exception or turn an ambiguous phrase into a definite instruction.
+
+Keep the source notice, the checklist, and a short list of corrections.

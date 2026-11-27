@@ -1,5 +1,6 @@
 import { getCollection } from "astro:content";
 import { site } from "./site";
+import { featurePages } from "./everyday";
 export const library = {
   projects: {
     title: "Projects",
@@ -18,9 +19,9 @@ export const library = {
   },
   resources: {
     title: "Resources",
-    heading: "A practical resource library",
+    heading: "OpenDoers Playbooks",
     intro:
-      "Explore practical AI tasks for everyday life, small business, learning, and community work.",
+      "Try practical AI workflows for everyday life, small business, learning, and community work. Each Playbook shows what to check and how much evidence we have.",
     empty:
       "The library is taking shape. Resources will say who they’re for, what you need, and how to check your results.",
   },
@@ -59,3 +60,48 @@ export const pages = {
       "How this website handles information and how OpenDoers approaches participant privacy.",
   },
 };
+
+export async function publicPages() {
+  const pagesOnSite = [
+    {
+      url: "/",
+      title: site.tagline,
+      summary: site.mission,
+      section: site.name,
+      keywords: "OpenDoers WeOpenDoers Bay Area",
+    },
+    ...Object.entries(pages).map(([slug, page]) => ({
+      url: `/${slug}/`,
+      title: page.title,
+      summary: "description" in page ? page.description : page.intro,
+      section: site.name,
+      keywords: page.heading,
+    })),
+    ...Object.entries(featurePages).map(([url, page]) => ({
+      url,
+      ...page,
+      keywords: "",
+    })),
+  ];
+  for (const collection of Object.keys(library) as Library[]) {
+    const section =
+      collection === "resources" ? "Playbooks" : library[collection].title;
+    pagesOnSite.push({
+      url: `/${collection}/`,
+      title: library[collection].title,
+      summary: library[collection].intro,
+      section,
+      keywords: library[collection].heading,
+    });
+    for (const { id, data, body } of await published(collection)) {
+      pagesOnSite.push({
+        url: `/${collection}/${id}/`,
+        title: data.title,
+        summary: data.summary,
+        section,
+        keywords: body ?? "",
+      });
+    }
+  }
+  return pagesOnSite;
+}

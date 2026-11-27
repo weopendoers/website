@@ -7,6 +7,12 @@ kind: guide
 audience: [Community organizations]
 useCase: Help attendees prepare for an event
 topic: community
+playbook:
+  number: 4
+  minutes: 15
+  cost: Free-tier example
+  level: Beginner
+  evidence: proposed
 ---
 
 ## Before you start
@@ -26,3 +32,9 @@ Paste the announcement after this instruction.
 ## Check the result
 
 The checklist should give Sunday at 9 a.m., the north gate, water, and closed-toe shoes. Gloves are provided. Rain plans belong in the questions. Compare the output with the original announcement line by line. Ask the organizer to confirm missing details before sharing the checklist.
+
+## Limits and reuse
+
+A checklist can lose context about access or last-minute changes. The public announcement remains the source people should consult.
+
+Keep the organizer’s announcement, the checked list, and answers to any open questions.

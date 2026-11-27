@@ -1,8 +1,13 @@
 ---
 import Base from "../layouts/Base.astro";
 import { published } from "../editorial";
+import { examples, featurePages } from "../everyday";
 import { resourceTopics, site, values } from "../site";
 const [latest] = await published("journal");
+const starter = (await published("resources")).find(
+  ({ id }) => id === examples[0].slug,
+);
+const annual = featurePages["/2027/"];
 const intro =
   "OpenDoers is an independent Bay Area initiative helping people, small businesses, and communities explore practical ways to use AI in everyday life.";
 ---
@@ -19,8 +24,8 @@ const intro =
       </h1>
       <p class="lead">{intro}</p>
       <div class="actions">
-        <a class="button" href="/resources/">
-          Find an AI task to try <span aria-hidden="true">↗</span>
+        <a class="button" href="/discovery/">
+          Try AI Discovery <span aria-hidden="true">↗</span>
         </a>
         <a class="textlink" href="/get-involved/">
           Get involved <span aria-hidden="true">→</span>
@@ -125,20 +130,32 @@ const intro =
       <figcaption>People, ideas, and practical action</figcaption>
     </figure>
   </section>
+  <section class="annual">
+    <div class="wrap section split">
+      <div>
+        <p class="eyebrow">An OpenDoers initiative · 2027</p>
+        <h2>{annual.title}</h2>
+        <p>One person. One real problem. One meaningful change.</p>
+        <a class="textlink" href="/2027/">
+          Explore the 2027 initiative →
+        </a>
+      </div>
+      <div class="annual-question">
+        <p>What’s one thing you hope AI can help you do better in 2027?</p>
+        <a href="/2027/#resolution">Share your AI resolution</a>
+      </div>
+    </div>
+  </section>
   <section class="belief">
     <div class="wrap split">
       <div>
         <p class="eyebrow">Our belief</p>
-        <h2>
-          Access is a start.
-          <br />
-          Practice makes it useful.
-        </h2>
+        <h2>Human problems first. AI second.</h2>
       </div>
       <div>
         <p>
-          AI should be within reach of anyone who wants to use it. What matters
-          is whether it helps with something you actually need to do.
+          OpenDoers is at an early stage. We’re starting with practical guides
+          and questions to explore with people in the San Francisco Bay Area.
         </p>
         <p>
           People who use AI in everyday life can help decide which problems are
@@ -191,8 +208,15 @@ const intro =
           Start with a task you already do. We’re exploring these areas with the
           everyday needs of Bay Area communities in mind.
         </p>
-        <a class="textlink" href="/projects/">
-          Explore open problems and projects →
+        {starter && (
+          <p>
+            <a class="textlink" href={`/resources/${starter.id}/`}>
+              Try a Playbook: {starter.data.title.toLowerCase()} →
+            </a>
+          </p>
+        )}
+        <a class="textlink" href="/field-lab/">
+          Explore the Field Lab →
         </a>
       </div>
       <ul class="work-list">
@@ -217,6 +241,7 @@ const intro =
       {latest ? (
         <p>
           <a href={`/journal/${latest.id}/`}>{latest.data.title}</a>
+          <span class="journal-summary">{latest.data.summary}</span>
         </p>
       ) : (
         <p class="quiet">The first entry is still in preparation.</p>

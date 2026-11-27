@@ -27,6 +27,11 @@ const primaryPages = [
   "/get-involved/",
   "/contact/",
   "/privacy/",
+  "/2027/",
+  "/discovery/",
+  "/field-lab/",
+  "/search/",
+  "/starter-kit/",
 ];
 
 const routes = (await readdir(root, { recursive: true }))
@@ -195,4 +200,30 @@ test("the sitemap and RSS feed match the published routes and the error page is 
   const notFound = await readFile(resolve(root, "404.html"), "utf8");
   assert.match(notFound, /<meta name="robots" content="noindex"/);
   assert.doesNotMatch(notFound, /rel="canonical"/);
+});
+
+test("generated sharing cards are unique and printable resources link to PDF files", async () => {
+  const cardUrls = new Set();
+  for (const [route, html] of pages) {
+    const card = html.match(/<meta property="og:image" content="([^"]+)"/)?.[1];
+    assert.ok(card, route);
+    const { pathname } = new URL(card);
+    if (pathname.startsWith("/share/")) {
+      assert.ok(!cardUrls.has(card), card);
+      cardUrls.add(card);
+      const png = await readFile(resolve(root, "." + pathname));
+      assert.equal(png.subarray(1, 4).toString(), "PNG");
+      assert.equal(png.readUInt32BE(16), 1200);
+      assert.equal(png.readUInt32BE(20), 630);
+    }
+    if (html.includes("Download Playbook PDF") || route === "/starter-kit/") {
+      const pdf = html.match(/href="(\/print\/[^"]+\.pdf)"/)?.[1];
+      assert.ok(pdf, route);
+      assert.match(
+        (await readFile(resolve(root, "." + pdf))).subarray(0, 8).toString(),
+        /^%PDF-/,
+      );
+    }
+  }
+  assert.ok(cardUrls.has(origin + "/share/2027.png"));
 });

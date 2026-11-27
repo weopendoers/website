@@ -1,0 +1,22 @@
+---
+import { Content } from "../content/starter-kit.md";
+import Base from "../layouts/Base.astro";
+import { featurePages } from "../everyday";
+const page = featurePages["/starter-kit/"];
+---
+
+<Base title={page.title} description={page.summary}>
+  <article class="wrap inner print-document">
+    <p class="eyebrow">Learn. Do. Share.</p>
+    <h1>{page.title}</h1>
+    <p class="lead">{page.summary}</p>
+    <p class="actions screen-only">
+      <a class="button" href="/print/starter-kit.pdf" download>
+        Download the Starter Kit PDF
+      </a>
+    </p>
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</Base>

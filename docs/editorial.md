@@ -7,3 +7,17 @@ Add an English Markdown file in the matching directory under `src/content`. Use 
 - **Resources** — Add `kind`, `audience`, and `useCase`. Set the optional `topic` to `everyday-life`, `small-business`, `learning`, or `community` to list the resource in that group. Include prerequisites, a small example, expected results, and a way to check the result in the Markdown body.
 
 Set `draft: false` only after review. Drafts stay out of the generated site, sitemap, and Journal feed. GitHub history remains visible in a public repository. Keep confidential drafts and raw participant material outside it. Review generated pages and direct links after publishing.
+
+## Publish a Playbook
+
+Give a Playbook a permanent number in `playbook.number`, an estimated time in minutes, an example cost, a difficulty level, and an evidence level. Use `proposed` for worked examples and untested approaches. Move to `tested`, `field-tested`, `replicated`, or `sustained` only when an accompanying public record explains what was checked and the limitations. See the [Field Lab](https://weopendoers.org/field-lab/) for the evidence definitions.
+
+Include a safe example, the instructions you actually tried or propose, expected results, the checks a reader can repeat, privacy considerations, and reuse notes. Keep the Playbook and the Starter Kit printable. After updating one, regenerate the PDF from its Markdown and review the export before committing.
+
+```sh
+python3 -m venv /tmp/opendoers-print
+/tmp/opendoers-print/bin/pip install -r scripts/print-requirements.txt
+/tmp/opendoers-print/bin/python scripts/export-print.py
+```
+
+Static builds generate a share card for every public route. An approved custom `shareImage` and its `shareImageAlt` take precedence. Search runs in the browser and indexes public pages and published collection entries.

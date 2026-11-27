@@ -1,19 +1,11 @@
 import type { APIRoute } from "astro";
-import { pages, library, published, type Library } from "../editorial";
+import { publicPages } from "../editorial";
 import { escapeXml } from "../xml";
+
 export const GET: APIRoute = async ({ site }) => {
-  const collections = Object.keys(library) as Library[];
-  const routes = [
-    "/",
-    ...Object.keys(pages).map((page) => `/${page}/`),
-    ...collections.map((collection) => `/${collection}/`),
-  ];
-  for (const collection of collections) {
-    for (const entry of await published(collection))
-      routes.push(`/${collection}/${entry.id}/`);
-  }
+  const pages = await publicPages();
   return new Response(
-    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${routes.map((route) => `<url><loc>${escapeXml(new URL(route, site).href)}</loc></url>`).join("")}</urlset>\n`,
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages.map(({ url }) => `<url><loc>${escapeXml(new URL(url, site).href)}</loc></url>`).join("")}</urlset>\n`,
     { headers: { "content-type": "application/xml" } },
   );
 };

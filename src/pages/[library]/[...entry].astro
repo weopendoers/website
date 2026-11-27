@@ -2,6 +2,8 @@
 import { render } from "astro:content";
 import Base from "../../layouts/Base.astro";
 import { library, published, type Library } from "../../editorial";
+import { evidence } from "../../everyday";
+import { shareImageFor } from "../../social";
 export const getStaticPaths = async () =>
   (
     await Promise.all(
@@ -16,6 +18,9 @@ export const getStaticPaths = async () =>
 const { name, entry } = Astro.props;
 const { Content } = await render(entry);
 const { data } = entry;
+const playbook =
+  entry.collection === "resources" ? entry.data.playbook : undefined;
+const number = playbook && String(playbook.number).padStart(3, "0");
 const minutes = Math.max(
   1,
   Math.ceil((entry.body ?? "").trim().split(/\s+/).length / 220),
@@ -39,12 +44,44 @@ const date = new Intl.DateTimeFormat("en-US", {
   imageAlt={data.shareImageAlt}
   type={entry.collection === "journal" ? "article" : "website"}
 >
-  <article class="wrap inner">
+  <article class:list={["wrap inner", { "print-document": playbook }]}>
     <p class="eyebrow">
       <a href={`/${name}/`}>{library[name].title}</a>
     </p>
-    <h1>{data.title}</h1>
-    <p class="lead">{data.summary}</p>
+    {playbook ? (
+      <header class="playbook-cover">
+        <p class="eyebrow">OpenDoers Playbook {number}</p>
+        <h1>{data.title}</h1>
+        <p class="lead">{data.summary}</p>
+        <dl class="playbook-facts">
+          <div>
+            <dt>Time</dt>
+            <dd>About {playbook.minutes} min</dd>
+          </div>
+          <div>
+            <dt>Cost</dt>
+            <dd>{playbook.cost}</dd>
+          </div>
+          <div>
+            <dt>Level</dt>
+            <dd>{playbook.level}</dd>
+          </div>
+          <div>
+            <dt>Evidence</dt>
+            <dd>{evidence[playbook.evidence].label}</dd>
+          </div>
+        </dl>
+        <p class="playbook-evidence">
+          {evidence[playbook.evidence].detail}{" "}
+          <a href="/field-lab/#evidence">See evidence levels</a>.
+        </p>
+      </header>
+    ) : (
+      <>
+        <h1>{data.title}</h1>
+        <p class="lead">{data.summary}</p>
+      </>
+    )}
     <div class="prose">
       <p class="quiet">
         <time datetime={data.date.toISOString()}>{date}</time>
@@ -116,6 +153,16 @@ const date = new Intl.DateTimeFormat("en-US", {
         </p>
       )}
       <Content />
+      <p class="actions screen-only">
+        {playbook && (
+          <a class="button" href={`/print/${entry.id}.pdf`} download>
+            Download Playbook PDF
+          </a>
+        )}
+        <a href={data.shareImage ?? shareImageFor(Astro.url.pathname)} download>
+          Download sharing card
+        </a>
+      </p>
       {related.length > 0 && (
         <>
           <h2>Related articles</h2>

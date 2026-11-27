@@ -1,0 +1,55 @@
+---
+import Base from "../layouts/Base.astro";
+import { publicPages } from "../editorial";
+import { featurePages } from "../everyday";
+const page = featurePages["/search/"];
+const pages = (await publicPages()).filter(({ url }) => url !== "/search/");
+---
+
+<Base title={page.title} description={page.summary}>
+  <section class="wrap inner">
+    <h1>{page.title}</h1>
+    <p class="lead">{page.summary}</p>
+    <div id="search-controls" class="tool-panel" hidden>
+      <label for="search-query">Search pages</label>
+      <input id="search-query" type="search" autocomplete="off" />
+      <p id="search-count" class="quiet" role="status"></p>
+    </div>
+    <ul id="search-pages" class="work-list search-pages">
+      {pages.map(({ url, title, summary, section, keywords }) => (
+        <li
+          data-searchable={`${title} ${summary} ${section} ${keywords}`.toLowerCase()}
+        >
+          <a href={url}>{title}</a>
+          <p>{summary}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>
+
+<script>
+  const controls = document.querySelector<HTMLElement>("#search-controls")!;
+  const query = document.querySelector<HTMLInputElement>("#search-query")!;
+  const count = document.querySelector<HTMLElement>("#search-count")!;
+  const items = Array.from(
+    document.querySelectorAll<HTMLElement>("#search-pages li"),
+  );
+  controls.hidden = false;
+
+  const filter = () => {
+    const terms = query.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+    let matches = 0;
+    for (const item of items) {
+      item.hidden = !terms.every((term) =>
+        (item.dataset.searchable ?? "").includes(term),
+      );
+      if (!item.hidden) matches++;
+    }
+    count.textContent =
+      matches === 1 ? "1 page found" : `${matches} pages found`;
+  };
+
+  query.addEventListener("input", filter);
+  filter();
+</script>

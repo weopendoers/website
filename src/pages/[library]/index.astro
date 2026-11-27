@@ -2,6 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import { library, published, type Library } from "../../editorial";
 import { resourceTopics, work } from "../../site";
+import { evidence } from "../../everyday";
 export const getStaticPaths = async () =>
   Promise.all(
     (Object.keys(library) as Library[]).map(async (name) => ({
@@ -63,6 +64,16 @@ const groups =
     <p class="eyebrow">{copy.title}</p>
     <h1>{copy.heading}</h1>
     <p class="lead">{copy.intro}</p>
+    {name === "projects" && (
+      <p>
+        <a href="/field-lab/">See proposed Field Lab questions</a>
+      </p>
+    )}
+    {name === "resources" && (
+      <p>
+        <a href="/discovery/">Find a Playbook with AI Discovery</a>
+      </p>
+    )}
     {name === "resources" && (
       <>
         <nav aria-label="Resource topics">
@@ -102,6 +113,12 @@ const groups =
                 </EntryHeading>
                 <p>{data.summary}</p>
                 {"audience" in data && <p>{data.audience.join(" · ")}</p>}
+                {"playbook" in data && data.playbook && (
+                  <p class="quiet">
+                    Playbook {String(data.playbook.number).padStart(3, "0")} ·{" "}
+                    {evidence[data.playbook.evidence].label}
+                  </p>
+                )}
                 {"useCase" in data && (
                   <p>
                     {data.kind} · {data.useCase}

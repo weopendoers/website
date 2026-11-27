@@ -344,3 +344,181 @@ footer {
     width: 9rem;
   }
 }
+
+.annual,
+.playbook-cover {
+  --cover: #173d29;
+  --cover-accent: #d1e5bc;
+  background: var(--cover);
+  color: var(--paper);
+}
+.annual .eyebrow,
+.playbook-cover .eyebrow,
+.annual a,
+.playbook-cover a {
+  color: var(--cover-accent);
+}
+.annual .button {
+  background: var(--cover-accent);
+  color: var(--cover);
+}
+.annual .button:hover {
+  background: var(--paper);
+}
+.annual-question {
+  position: relative;
+  padding: clamp(1rem, 3.25vw, 2.75rem);
+  border: 1px solid #759c82;
+  border-block-start: 3px solid #f5ce93;
+}
+.annual-question p {
+  font-size: clamp(1.4rem, 3vw, 2.4rem);
+  line-height: 1.24;
+  font-weight: 700;
+  text-wrap: balance;
+}
+.annual-question > :last-child {
+  margin-bottom: 0;
+}
+.journal-summary {
+  display: block;
+  margin-block-start: 0.35rem;
+}
+.tool-panel {
+  max-width: 39rem;
+  margin-block: 2rem;
+  padding: clamp(1rem, 3.4vw, 2rem);
+  background: var(--soft);
+  border-inline-start: 3px solid var(--green);
+}
+.tool-panel label {
+  display: block;
+  font-weight: 700;
+}
+.tool-panel input,
+.tool-panel select {
+  display: block;
+  width: 100%;
+  min-height: 2.85rem;
+  margin-block: 0.35rem 1.1rem;
+  padding: 0.55rem;
+  border: 1px solid var(--muted);
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+}
+button.button {
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 720;
+}
+:is(button, input, select):focus-visible {
+  outline: 3px solid #a34b22;
+  outline-offset: 4px;
+}
+.tool-panel .quiet {
+  margin: 0.7rem 0 0;
+}
+.discovery-result h2,
+.field-note h2 {
+  font-size: clamp(1.65rem, 3.4vw, 2.65rem);
+}
+.search-pages {
+  max-width: 65ch;
+}
+.search-pages p {
+  font-weight: 400;
+  margin: 0.3rem 0 0;
+}
+.field-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 1rem;
+  margin-block: 2rem;
+}
+.field-note {
+  background: var(--cream);
+  border-block-start: 2px solid var(--green);
+  padding: clamp(1rem, 3vw, 2rem);
+}
+.field-note .eyebrow {
+  margin-block-end: 0.7rem;
+}
+.field-note p:last-child {
+  margin-block-end: 0;
+}
+.evidence-list {
+  margin-block: 1.2rem;
+}
+.evidence-list > div {
+  padding-block: 0.6rem;
+  border-block-start: var(--rule);
+}
+.evidence-list dd {
+  margin-inline-start: 0;
+}
+.evidence-list dt {
+  font-weight: 760;
+}
+.playbook-cover {
+  padding: clamp(1.25rem, 5vw, 4rem);
+  margin-block-end: 2rem;
+  border-block-start: 4px solid #f5ce93;
+}
+.playbook-cover h1,
+.annual h1 {
+  font-size: clamp(2.55rem, 5.75vw, 6rem);
+  max-width: 18ch;
+  overflow-wrap: anywhere;
+}
+.playbook-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  gap: 1rem;
+  margin-block: 1.5rem 0.7rem;
+  border-block-start: 1px solid #759c82;
+  padding-block-start: 1rem;
+}
+.playbook-facts dt {
+  color: var(--cover-accent);
+  font-size: 0.9rem;
+}
+.playbook-facts dd {
+  margin: 0;
+  font-weight: 760;
+}
+.playbook-evidence {
+  margin: 0;
+}
+@media print {
+  .masthead,
+  footer,
+  .skip,
+  .screen-only {
+    display: none !important;
+  }
+  body,
+  .playbook-cover {
+    background: #fff;
+    color: #000;
+  }
+  .print-document {
+    padding: 0;
+  }
+  .print-document h1 {
+    max-width: none;
+    font-size: 27pt;
+  }
+  .print-document h2 {
+    break-after: avoid;
+    font-size: 16pt;
+  }
+  .playbook-cover {
+    padding: 0;
+    border: 0;
+  }
+  .playbook-cover :is(a, dt, .eyebrow) {
+    color: #333;
+  }
+}

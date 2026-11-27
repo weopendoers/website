@@ -7,6 +7,12 @@ kind: guide
 audience: [Learners]
 useCase: Understand an unfamiliar concept
 topic: learning
+playbook:
+  number: 3
+  minutes: 10
+  cost: Free-tier example
+  level: Beginner
+  evidence: proposed
 ---
 
 ## Before you start
@@ -28,3 +34,9 @@ Paste the passage after this instruction.
 The answer should describe adding the values and dividing by their count. Its new example should contain three whole numbers that sum to 15. Check the arithmetic yourself. If the explanation introduces another concept, look it up separately before adding it to your notes.
 
 To see whether the explanation helped, close the chat and work out the mean of 3, 6, and 9 on paper. The expected answer is 6.
+
+## Limits and reuse
+
+A clear explanation can still be wrong. This exercise checks one concept and one follow-up problem.
+
+Keep the source passage, checked example, and follow-up question in your notes.

@@ -1,0 +1,50 @@
+---
+import Base from "../layouts/Base.astro";
+import { evidence, featurePages, fieldQuestions } from "../everyday";
+const page = featurePages["/field-lab/"];
+---
+
+<Base title={page.title} description={page.summary}>
+  <section class="wrap inner">
+    <p class="eyebrow">OpenDoers Field Lab</p>
+    <h1>Does AI actually help?</h1>
+    <p class="lead">{page.summary}</p>
+    <p class="lead">
+      We start with one task and a comparison people can understand. The
+      questions below are proposed for future pilots.
+    </p>
+    <div class="field-list">
+      {fieldQuestions.map(({ id, number, title, plan }) => (
+        <section class="field-note" id={id}>
+          <p class="eyebrow">
+            Field question {String(number).padStart(3, "0")} · Proposed
+          </p>
+          <h2>{title}</h2>
+          <p>{plan}</p>
+        </section>
+      ))}
+    </div>
+    <div class="prose">
+      <h2>How we’ll report results</h2>
+      <p>
+        We’ll record the starting point, task, tool, costs, time, corrections,
+        and limitations. We’ll ask permission before sharing identifiable
+        material. When someone agrees to follow-up, we’ll ask whether they used
+        the method again after about 30 days.
+      </p>
+      <h2 id="evidence">Evidence levels</h2>
+      <dl class="evidence-list">
+        {Object.values(evidence).map(({ label, detail }) => (
+          <div>
+            <dt>{label}</dt>
+            <dd>{detail}</dd>
+          </div>
+        ))}
+      </dl>
+      <p>
+        <a href="/get-involved/#explore">Suggest a question</a> or{" "}
+        <a href="/starter-kit/">use the Starter Kit to plan a local session</a>.
+      </p>
+    </div>
+  </section>
+</Base>

@@ -1,6 +1,7 @@
 import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
+import { evidence } from "./everyday";
 import { resourceTopics } from "./site";
 
 const common = z.object({
@@ -61,6 +62,20 @@ const resources = defineCollection({
     audience: z.array(z.string()),
     useCase: z.string(),
     topic: z.enum(resourceTopics.map(({ id }) => id)).optional(),
+    playbook: z
+      .object({
+        number: z.number().int().positive(),
+        minutes: z.number().int().positive(),
+        cost: z.string().min(1),
+        level: z.enum(["Beginner", "Intermediate", "Advanced"]),
+        evidence: z.enum(
+          Object.keys(evidence) as [
+            keyof typeof evidence,
+            ...(keyof typeof evidence)[],
+          ],
+        ),
+      })
+      .optional(),
   }),
 });
 export const collections = { projects, journal, resources };

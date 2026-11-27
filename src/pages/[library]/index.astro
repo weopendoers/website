@@ -2,7 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import { library, published, type Library } from "../../editorial";
 import { resourceTopics, work } from "../../site";
-import { evidence } from "../../everyday";
+import { evidence, examples } from "../../everyday";
 export const getStaticPaths = async () =>
   Promise.all(
     (Object.keys(library) as Library[]).map(async (name) => ({
@@ -61,12 +61,14 @@ const groups =
 
 <Base title={copy.title} description={copy.intro}>
   <section class="wrap inner">
-    {copy.title !== copy.heading && <p class="eyebrow">{copy.title}</p>}
+    {copy.title.toLowerCase() !== copy.heading.toLowerCase() && (
+      <p class="eyebrow">{copy.title}</p>
+    )}
     <h1>{copy.heading}</h1>
     <p class="lead">{copy.intro}</p>
     {name === "projects" && (
       <p>
-        <a href="/field-lab/">See proposed Field Lab questions</a>
+        <a href="/field-lab/">See what we plan to test in the Field Lab</a>
       </p>
     )}
     {name === "resources" && (
@@ -76,6 +78,8 @@ const groups =
     )}
     {name === "resources" && (
       <>
+        <h2>Playbooks</h2>
+        <p>Pick a step-by-step guide by topic.</p>
         <nav aria-label="Resource topics">
           <ul class="topic-links" role="list">
             {resourceTopics.map(({ id, title }) => (
@@ -140,9 +144,26 @@ const groups =
       </p>
     )}
     {name === "resources" && (
-      <p>
-        <a href="/get-involved/#explore">Tell us what you’d like help with</a>
-      </p>
+      <>
+        <p>
+          <a href="/get-involved/#explore">Tell us what you’d like help with</a>
+        </p>
+        {entries.some(({ id }) => id === examples[0].slug) && (
+          <section class="prose">
+            <h2>Today I learned</h2>
+            <p>
+              When AI makes a checklist from a notice, ask it to point to the
+              source for each deadline. Then compare its answer with the
+              original.
+            </p>
+            <p>
+              <a href={`/resources/${examples[0].slug}/`}>
+                Try it with a sample notice
+              </a>
+            </p>
+          </section>
+        )}
+      </>
     )}
   </section>
 </Base>

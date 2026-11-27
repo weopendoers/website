@@ -33,9 +33,9 @@ export const site = {
 };
 export const navigation = [
   ["About", "/about/"],
-  ["Projects", "/projects/"],
+  ["Learn", "/resources/"],
+  ["Our Work", "/projects/"],
   ["Blogs", "/blogs/"],
-  ["Resources", "/resources/"],
   ["Get Involved", "/get-involved/"],
 ];
 export const values = [

@@ -1,0 +1,205 @@
+<section class="resolution" aria-labelledby="resolution">
+  <div class="resolution-fields">
+    <h2 id="resolution">What’s your AI resolution?</h2>
+    <p>Choose one everyday task you’d like AI to help you do better in 2027.</p>
+    <form id="resolution-form" hidden>
+      <label for="resolution-input">My 2027 AI resolution</label>
+      <textarea
+        id="resolution-input"
+        dir="auto"
+        rows="4"
+        maxlength="120"
+        required
+        placeholder="I want to turn school notices into a checklist I can double-check."
+        aria-describedby="resolution-hint"
+      ></textarea>
+      <p id="resolution-hint">
+        Up to 120 characters. Your text stays in this browser until you choose
+        to share it. Leave out private details.
+      </p>
+      <div class="actions">
+        <button type="submit" class="button">
+          Make my card
+        </button>
+        <a
+          id="resolution-download"
+          class="textlink"
+          download="my-opendoers-ai-resolution.png"
+          hidden
+        >
+          Download PNG
+        </a>
+        <button type="button" id="resolution-share" class="text-button" hidden>
+          Share card
+        </button>
+      </div>
+      <p id="resolution-status" role="status"></p>
+    </form>
+    <noscript>
+      <p>
+        Enable JavaScript to make a card, or download the campaign artwork
+        below.
+      </p>
+    </noscript>
+  </div>
+  <div class="resolution-preview" id="resolution-preview" hidden>
+    <canvas
+      id="resolution-canvas"
+      width="2400"
+      height="2400"
+      role="img"
+    ></canvas>
+  </div>
+</section>
+
+<script>
+  import { campaign } from "../campaign";
+
+  const form = document.querySelector<HTMLFormElement>("#resolution-form");
+  const input =
+    document.querySelector<HTMLTextAreaElement>("#resolution-input");
+  const canvas =
+    document.querySelector<HTMLCanvasElement>("#resolution-canvas");
+  const status = document.querySelector("#resolution-status");
+  const preview = document.querySelector<HTMLDivElement>("#resolution-preview");
+  const download = document.querySelector<HTMLAnchorElement>(
+    "#resolution-download",
+  );
+  const share = document.querySelector<HTMLButtonElement>("#resolution-share");
+
+  if (form && input && canvas && status && preview && download && share) {
+    const context = canvas.getContext("2d");
+    if (context) {
+      const { colors } = campaign;
+      const filename = "my-opendoers-ai-resolution.png";
+      const motif = new Image();
+      motif.src = campaign.motif;
+      const motifReady = motif.decode().catch(() => null);
+      const graphemes =
+        typeof Intl.Segmenter === "function" ? new Intl.Segmenter() : null;
+      let card: File | undefined;
+      let downloadUrl = "";
+
+      form.hidden = false;
+      input.addEventListener("input", () => input.setCustomValidity(""));
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const text = input.value.trim().replace(/\s+/g, " ");
+        if (!text) {
+          input.setCustomValidity(
+            "Write a short resolution to make your card.",
+          );
+          input.reportValidity();
+          return;
+        }
+
+        const submit = form.querySelector<HTMLButtonElement>(
+          "button[type=submit]",
+        )!;
+        submit.disabled = true;
+        download.hidden = true;
+        share.hidden = true;
+        status.textContent = "Making your card…";
+
+        try {
+          await Promise.all([
+            motifReady,
+            document.fonts.load('700 110px "DM Sans Variable"', text),
+            document.fonts.load('500 62px "DM Sans Variable"'),
+          ]);
+
+          context.fillStyle = colors.ink;
+          context.fillRect(0, 0, 2400, 2400);
+          context.strokeStyle = colors.pale;
+          context.lineWidth = 3;
+          context.strokeRect(85, 85, 2230, 2230);
+          if (motif.naturalWidth) context.drawImage(motif, 856, 130, 688, 688);
+
+          context.textAlign = "center";
+          context.direction = "ltr";
+          context.font = '700 58px "DM Sans Variable", sans-serif';
+          context.fillStyle = colors.gold;
+          context.fillText("OPENDOERS · 2027", 1200, 915);
+          context.fillStyle = colors.pale;
+          context.font = '700 76px "DM Sans Variable", sans-serif';
+          context.fillText("My AI resolution", 1200, 1050);
+
+          context.font = '700 105px "DM Sans Variable", sans-serif';
+          context.direction =
+            getComputedStyle(input).direction === "rtl" ? "rtl" : "ltr";
+          const lines = [];
+          let line = "";
+          for (const word of text.split(" ")) {
+            const joined = line ? `${line} ${word}` : word;
+            if (context.measureText(joined).width <= 1810) {
+              line = joined;
+              continue;
+            }
+            if (line) lines.push(line);
+            line = "";
+            const segments = graphemes
+              ? Array.from(graphemes.segment(word), ({ segment }) => segment)
+              : Array.from(word);
+            for (const segment of segments) {
+              if (context.measureText(line + segment).width > 1810) {
+                lines.push(line);
+                line = "";
+              }
+              line += segment;
+            }
+          }
+          if (line) lines.push(line);
+          context.fillStyle = colors.paper;
+          const lineHeight = Math.min(136, 720 / lines.length);
+          for (const [index, value] of lines.entries()) {
+            context.fillText(
+              value,
+              1200,
+              1510 + (index - (lines.length - 1) / 2) * lineHeight,
+              1810,
+            );
+          }
+
+          context.direction = "ltr";
+          context.font = '700 67px "DM Sans Variable", sans-serif';
+          context.fillStyle = colors.pale;
+          context.fillText(campaign.title, 1200, 2110);
+          context.font = '500 55px "DM Sans Variable", sans-serif';
+          context.fillText(campaign.url, 1200, 2220);
+
+          const blob = await new Promise<Blob | null>((resolve) =>
+            canvas.toBlob(resolve, "image/png"),
+          );
+          if (!blob) throw new Error("Could not export the card");
+
+          if (downloadUrl) URL.revokeObjectURL(downloadUrl);
+          downloadUrl = URL.createObjectURL(blob);
+          download.href = downloadUrl;
+          download.hidden = false;
+          canvas.setAttribute("aria-label", `My AI resolution: ${text}`);
+          preview.hidden = false;
+          card = new File([blob], filename, { type: blob.type });
+          share.hidden = !navigator.canShare?.({ files: [card] });
+          status.textContent = "Your card is ready to download.";
+        } catch {
+          status.textContent =
+            "The card couldn’t be created. Try again in a moment.";
+        } finally {
+          submit.disabled = false;
+        }
+      });
+
+      share.addEventListener("click", async () => {
+        if (!card) return;
+        try {
+          await navigator.share({ files: [card] });
+        } catch (error) {
+          if (!(error instanceof DOMException && error.name === "AbortError")) {
+            status.textContent =
+              "Sharing is unavailable. Download the PNG to share it yourself.";
+          }
+        }
+      });
+    }
+  }
+</script>

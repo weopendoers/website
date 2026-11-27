@@ -154,30 +154,47 @@ const structuredData = {
     <main id="main" class:list={{ home }} tabindex="-1">
       <slot />
     </main>
-    <footer>
-      <div class="wrap foot">
-        <div>
-          <a class="wordmark" href="/">
-            <img src="/brand/icon.svg" alt="" width="35" height="24" />
-            <span>OpenDoers</span>
-          </a>
-          <p>{site.tagline}</p>
-        </div>
-        <nav aria-label="Footer navigation">
-          <a href="/about/">About</a>
-          <a href="/contact/">Contact</a>
-          <a href="/privacy/">Privacy</a>
-          <a href="/search/">Search</a>
-          <a href="/starter-kit/">Starter Kit</a>
-          {site.socials.map(({ label, url }) => (
-            <a href={url} {...externalLinkAttributes(url)}>
-              {label} <span aria-hidden="true">↗</span>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="foot">
+          <div class="foot-brand">
+            <a class="wordmark" href="/">
+              <img src="/brand/icon.svg" alt="" width="35" height="24" />
+              <span>OpenDoers</span>
             </a>
-          ))}
-        </nav>
-        {site.contact.verified && (
-          <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
-        )}
+            <p>{site.tagline}</p>
+            <p>Rooted in the San Francisco Bay Area.</p>
+            {site.contact.verified && (
+              <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
+            )}
+          </div>
+          <nav aria-label="Explore" class="foot-group">
+            <h2>Explore</h2>
+            <a href="/about/">About</a>
+            <a href="/resources/">Learn</a>
+            <a href="/projects/">Our Work</a>
+            <a href="/blogs/">Blogs</a>
+            <a href="/starter-kit/">Starter Kit</a>
+          </nav>
+          <nav aria-label="Connect" class="foot-group">
+            <h2>Connect</h2>
+            <a href="/get-involved/">Get Involved</a>
+            <a href="/contact/">Contact</a>
+            {site.socials.map(({ label, url }) => (
+              <a href={url} {...externalLinkAttributes(url)}>
+                {label} <span aria-hidden="true">↗</span>
+              </a>
+            ))}
+          </nav>
+        </div>
+        <div class="foot-legal">
+          <p>© {new Date().getUTCFullYear()} OpenDoers</p>
+          <nav aria-label="Site information">
+            <a href="/privacy/">Privacy</a>
+            <a href="/brand-usage/">Brand Usage</a>
+            <a href="/search/">Search</a>
+          </nav>
+        </div>
       </div>
     </footer>
   </body>

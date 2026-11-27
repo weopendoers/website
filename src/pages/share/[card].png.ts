@@ -1,5 +1,6 @@
 import type { APIRoute } from "astro";
 import sharp from "sharp";
+import { renderCampaignArt } from "../../campaign-art";
 import { publicPages } from "../../editorial";
 import { shareImageFor, shareImageSize } from "../../social";
 import { site } from "../../site";
@@ -13,7 +14,8 @@ export const getStaticPaths = async () =>
     props: { title, section },
   }));
 
-export const GET: APIRoute = async ({ props }) => {
+export const GET: APIRoute = async ({ params, props }) => {
+  if (params.card === "2027") return renderCampaignArt("social");
   const title = String(props.title);
   const section = String(props.section);
   const lines: string[] = [];

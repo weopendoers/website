@@ -45,6 +45,34 @@ const { content } = Astro.props;
               </li>
             ))}
           </ul>
+          <section aria-labelledby="journey">
+            <h2 id="journey">Our journey, one step at a time</h2>
+            <ol class="timeline" role="list">
+              <li>
+                <time datetime="2026-11">November 2026</time>
+                <h3>OpenDoers begins</h3>
+                <p>
+                  Zhengxiang Wang starts OpenDoers in the San Francisco Bay
+                  Area.
+                </p>
+              </li>
+              <li>
+                <time datetime="2026-11">November 2026</time>
+                <h3>Our home on the web</h3>
+                <p>
+                  The website goes live, followed by our
+                  <a href="/blogs/why-im-starting-opendoers/">
+                    first blog post
+                  </a>
+                  and <a href="/resources/">four practical guides</a>.
+                </p>
+              </li>
+            </ol>
+            <p>
+              Explore what’s next in{" "}
+              <a href="/2027/">The Year of Everyday AI</a>.
+            </p>
+          </section>
           {site.founder.approved && (
             <section aria-labelledby="founder">
               <h2 id="founder">Founder</h2>
@@ -172,6 +200,51 @@ const { content } = Astro.props;
           </p>
         </>
       )}
+      {page === "brand-usage" && (
+        <>
+          <img
+            class="brand-preview"
+            src="/brand/horizontal.svg"
+            alt="OpenDoers. Making AI work for everyone."
+            width="680"
+            height="144"
+          />
+          <h2>Logo and color</h2>
+          <p>
+            Use the horizontal logo on light backgrounds. Keep the sprout and
+            wordmark together, leave breathing room, and keep the original
+            proportions. Use the dark version on dark backgrounds.
+          </p>
+          <ul>
+            <li>
+              <a href="/brand/horizontal.svg" download>
+                Light background logo (SVG)
+              </a>
+            </li>
+            <li>
+              <a href="/brand/horizontal-dark.svg" download>
+                Dark background logo (SVG)
+              </a>
+            </li>
+            <li>
+              <a href="/brand/horizontal.png" download>
+                Light background logo (high-resolution PNG)
+              </a>
+            </li>
+          </ul>
+          <h2>Credit and permission</h2>
+          <p>
+            Write the name as OpenDoers. Link to weopendoers.org when referring
+            to the initiative online. Ask before using our logo in a way that
+            suggests a partnership or endorsement. The brand assets, editorial
+            content, and photographs are outside the website code’s MIT license.
+          </p>
+          <p>
+            <a href="/2027/#campaign-assets">Download 2027 campaign artwork</a>
+            or <a href="/contact/">contact us with questions about reuse</a>.
+          </p>
+        </>
+      )}
       {page === "privacy" && (
         <>
           <h2>This website</h2>
@@ -179,8 +252,9 @@ const { content } = Astro.props;
             This site serves static pages and includes no account, contact form,
             analytics, advertising trackers, or site-set cookies. The hosting
             provider may process ordinary request information to deliver and
-            secure the site. Search and AI Discovery work in your browser. They
-            do not send your entries or selections to OpenDoers.
+            secure the site. Search, AI Discovery, and the AI resolution card
+            work in your browser. They do not send your entries or selections to
+            OpenDoers.
           </p>
           <h2>External services</h2>
           <p>

@@ -3,8 +3,8 @@ import { site } from "./site";
 import { featurePages } from "./everyday";
 export const library = {
   projects: {
-    title: "Projects",
-    heading: "Projects in the field",
+    title: "Our Work",
+    heading: "Our work",
     intro:
       "Explore the everyday problems OpenDoers plans to investigate and the practical AI workflows we publish as the work takes shape.",
     empty:
@@ -18,8 +18,8 @@ export const library = {
     empty: "The first blog post is in preparation.",
   },
   resources: {
-    title: "Resources",
-    heading: "OpenDoers Playbooks",
+    title: "Learn",
+    heading: "Learn by trying a task",
     intro:
       "Try practical AI workflows for everyday life, small business, learning, and community work. Each Playbook shows what to check and how much evidence we have.",
     empty:
@@ -52,6 +52,12 @@ export const pages = {
       "OpenDoers is an independent community initiative based in the San Francisco Bay Area.",
     description:
       "Contact OpenDoers to share an everyday problem, propose a Bay Area community partnership, or ask about contributing to our work.",
+  },
+  "brand-usage": {
+    title: "Brand Usage",
+    heading: "Using the OpenDoers brand",
+    intro:
+      "Use the official sprout and wordmark when referring to OpenDoers. Keep the initiative’s identity clear in print and online.",
   },
   privacy: {
     title: "Privacy",

@@ -27,6 +27,7 @@ const primaryPages = [
   "/get-involved/",
   "/contact/",
   "/privacy/",
+  "/brand-usage/",
   "/2027/",
   "/discovery/",
   "/field-lab/",
@@ -257,4 +258,23 @@ test("external web links open in a separate tab and internal links stay in place
       }
     }
   }
+});
+
+test("the 2027 artwork is downloadable at the intended dimensions", async () => {
+  const annual = pages.get("/2027/");
+  for (const [file, width, height] of [
+    ["poster.png", 2550, 3300],
+    ["linkedin.png", 1512, 256],
+    ["sticker.png", 1800, 1800],
+  ]) {
+    assert.ok(annual.includes(`href="/2027/${file}" download`), file);
+    const png = await readFile(resolve(root, "2027", file));
+    assert.equal(png.subarray(1, 4).toString(), "PNG");
+    assert.equal(png.readUInt32BE(16), width);
+    assert.equal(png.readUInt32BE(20), height);
+  }
+  assert.match(
+    annual,
+    /<canvas id="resolution-canvas" width="2400" height="2400"/,
+  );
 });

@@ -13,6 +13,14 @@ const page = featurePages["/field-lab/"];
       We start with one task and a comparison people can understand. The
       questions below are proposed for future pilots.
     </p>
+    <section class="weekly-question" aria-labelledby="weekly-question">
+      <h2 id="weekly-question">Question of the week</h2>
+      <p>
+        <a id="weekly-question-link" href={`#${fieldQuestions[0].id}`}>
+          {fieldQuestions[0].title}
+        </a>
+      </p>
+    </section>
     <div class="field-list">
       {fieldQuestions.map(({ id, number, title, plan }) => (
         <section class="field-note" id={id}>
@@ -48,3 +56,18 @@ const page = featurePages["/field-lab/"];
     </div>
   </section>
 </Base>
+
+<script>
+  import { fieldQuestions } from "../everyday";
+
+  const link = document.querySelector<HTMLAnchorElement>(
+    "#weekly-question-link",
+  );
+  if (link) {
+    const monday = Date.UTC(2026, 10, 23);
+    const week = Math.max(0, Math.floor((Date.now() - monday) / 604_800_000));
+    const question = fieldQuestions[week % fieldQuestions.length];
+    link.href = `#${question.id}`;
+    link.textContent = question.title;
+  }
+</script>

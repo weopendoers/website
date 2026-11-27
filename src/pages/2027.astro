@@ -1,5 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
+import ResolutionCard from "../components/ResolutionCard.astro";
+import { campaign, campaignAssets } from "../campaign";
 import { emailLink, featurePages } from "../everyday";
 import { site } from "../site";
 
@@ -17,19 +19,23 @@ const resolution = emailLink(
       <div>
         <p class="eyebrow">An OpenDoers initiative · 2027</p>
         <h1>{page.title}</h1>
-        <p class="lead">One person. One real problem. One meaningful change.</p>
+        <p class="lead">{campaign.tagline}</p>
         <div class="actions">
-          <a class="button" href="/discovery/">
-            Find a task to try
+          <a class="button" href="#resolution">
+            Make a resolution card
           </a>
-          <a class="textlink" href="#resolution">
-            Share a resolution
+          <a class="textlink" href="/discovery/">
+            Find a task to try
           </a>
         </div>
       </div>
-      <div class="annual-question">
-        <p>What’s one thing you hope AI can help you do better in 2027?</p>
-      </div>
+      <img
+        class="annual-intro-mark"
+        src={campaign.motif}
+        alt=""
+        width="340"
+        height="340"
+      />
     </div>
   </section>
   <section class="wrap section">
@@ -46,27 +52,34 @@ const resolution = emailLink(
         methods and lessons as the work develops, including cases where AI gets
         in the way.
       </p>
-      <h2 id="resolution">Share your 2027 AI resolution</h2>
+    </div>
+    <ResolutionCard />
+    <div class="prose">
       <p>
-        Tell us what you’d like to make easier and what would count as an
-        improvement. The link opens your email app with a short template. Keep
-        private details out of your message.
-      </p>
-      <p>
-        <a class="button" href={resolution}>
-          Email my resolution
-        </a>
+        Want to tell us what you’re trying?{" "}
+        <a href={resolution}>Email OpenDoers your resolution</a>. This opens
+        your email app with a short template.
       </p>
       <h2>Follow the work</h2>
       <p>
         <a href="/field-lab/">See what the Field Lab plans to investigate</a> or{" "}
         <a href="/blogs/rss.xml">follow the blogs by RSS</a>.
       </p>
-      <p>
-        <a href="/share/2027.png" download>
-          Download the 2027 sharing card
-        </a>
-      </p>
+      <h2 id="campaign-assets">Campaign artwork</h2>
+      <ul>
+        <li>
+          <a href="/share/2027.png" download>
+            Social sharing card
+          </a>
+        </li>
+        {campaignAssets.map(({ id, label }) => (
+          <li>
+            <a href={`/2027/${id}.png`} download>
+              {label}
+            </a>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 </Base>

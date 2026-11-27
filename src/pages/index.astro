@@ -2,6 +2,7 @@
 import Base from "../layouts/Base.astro";
 import { published } from "../editorial";
 import { examples, featurePages } from "../everyday";
+import { campaign } from "../campaign";
 import { resourceTopics, site, values } from "../site";
 const [latest] = await published("blogs");
 const starter = (await published("resources")).find(
@@ -25,7 +26,7 @@ const intro =
       <p class="lead">{intro}</p>
       <div class="actions">
         <a class="button" href="/discovery/">
-          Try AI Discovery <span aria-hidden="true">↗</span>
+          Find your first AI use case <span aria-hidden="true">→</span>
         </a>
         <a class="textlink" href="/get-involved/">
           Get involved <span aria-hidden="true">→</span>
@@ -135,14 +136,21 @@ const intro =
       <div>
         <p class="eyebrow">An OpenDoers initiative · 2027</p>
         <h2>{annual.title}</h2>
-        <p>One person. One real problem. One meaningful change.</p>
+        <p>{campaign.tagline}</p>
         <a class="textlink" href="/2027/">
           Explore the 2027 initiative →
         </a>
       </div>
       <div class="annual-question">
+        <img
+          src="/brand/everyday-ai.svg"
+          alt=""
+          width="340"
+          height="340"
+          class="annual-mark"
+        />
         <p>What’s one thing you hope AI can help you do better in 2027?</p>
-        <a href="/2027/#resolution">Share your AI resolution</a>
+        <a href="/2027/#resolution">Make your AI resolution card</a>
       </div>
     </div>
   </section>
@@ -228,28 +236,31 @@ const intro =
       </ul>
     </div>
   </section>
-  <section class="wrap section split">
+  <section class="wrap section split updates" aria-labelledby="updates">
     <div>
-      <p class="eyebrow">Blogs</p>
-      <h2>Notes from the work.</h2>
-    </div>
-    <div>
-      <p>
-        We’ll share observations, experiments, and lessons from putting AI to
-        work in everyday life.
-      </p>
-      {latest ? (
-        <p>
-          <a href={`/blogs/${latest.id}/`}>{latest.data.title}</a>
-          <span class="blogs-summary">{latest.data.summary}</span>
-        </p>
-      ) : (
-        <p class="quiet">The first entry is still in preparation.</p>
-      )}
+      <h2 id="updates">What’s new</h2>
       <a class="textlink" href="/blogs/">
         Read the blogs →
       </a>
     </div>
+    <ul class="updates-list" role="list">
+      <li>
+        <a href="/2027/">{annual.title}</a>
+        <p>Choose one real task and make a resolution card to share.</p>
+      </li>
+      {latest && (
+        <li>
+          <a href={`/blogs/${latest.id}/`}>{latest.data.title}</a>
+          <p>{latest.data.summary}</p>
+        </li>
+      )}
+      {starter && (
+        <li>
+          <a href="/resources/">Four practical AI guides</a>
+          <p>Try a small task and check the result against the source.</p>
+        </li>
+      )}
+    </ul>
   </section>
   {site.founder.approved && (
     <section class="wrap section split founder-note" aria-labelledby="founder">

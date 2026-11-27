@@ -1,6 +1,8 @@
+import { campaign } from "./campaign";
+
 export const featurePages = {
   "/2027/": {
-    title: "The Year of Everyday AI",
+    title: campaign.title,
     summary:
       "OpenDoers’ 2027 invitation to try AI on one real task and share what you learn.",
     section: "Everyday AI · 2027",

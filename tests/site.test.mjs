@@ -114,6 +114,11 @@ test("the homepage identifies the website, publisher, and square favicon", async
   assert.equal(website.publisher["@id"], organization["@id"]);
   assert.equal(organization.email, "hello@weopendoers.org");
   assert.ok(organization.sameAs.includes("https://github.com/weopendoers"));
+  assert.ok(
+    organization.sameAs.includes(
+      "https://www.linkedin.com/company/weopendoers",
+    ),
+  );
   for (const profile of organization.sameAs)
     assert.ok(home.includes(`href="${profile}"`));
   assert.equal(organization.logo, origin + "/brand/avatar.png");

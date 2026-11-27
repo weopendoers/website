@@ -9,7 +9,10 @@ export const site = {
   vision:
     "A world where everyone can actively participate in the AI era and share in its benefits.",
   contact: { email: "hello@weopendoers.org", verified: true },
-  socials: [{ label: "GitHub", url: github }],
+  socials: [
+    { label: "GitHub", url: github },
+    { label: "LinkedIn", url: "https://www.linkedin.com/company/weopendoers" },
+  ],
   founder: {
     name: "Zhengxiang Wang",
     website: "https://www.zhengxiang-wang.me/",

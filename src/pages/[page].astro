@@ -1,4 +1,5 @@
 ---
+import { externalLinkAttributes } from "../links.mjs";
 import Base from "../layouts/Base.astro";
 import { pages } from "../editorial";
 import { github, site, values } from "../site";
@@ -59,7 +60,10 @@ const { content } = Astro.props;
                     <p>{paragraph}</p>
                   ))}
                   <p>
-                    <a href={site.founder.website}>
+                    <a
+                      href={site.founder.website}
+                      {...externalLinkAttributes(site.founder.website)}
+                    >
                       Zhengxiang Wang’s research and professional background
                     </a>
                   </p>
@@ -94,7 +98,10 @@ const { content } = Astro.props;
           </p>
           <p>
             <a href="/contact/">Get in touch about contributing</a> or
-            <a href={github}>explore the public work on GitHub</a>.
+            <a href={github} {...externalLinkAttributes(github)}>
+              explore the public work on GitHub
+            </a>
+            .
           </p>
           <h2>Ways to take part</h2>
           <dl class="evidence-list">

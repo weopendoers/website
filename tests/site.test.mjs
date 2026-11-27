@@ -241,3 +241,20 @@ test("generated sharing cards are unique and printable resources link to PDF fil
   }
   assert.ok(cardUrls.has(origin + "/share/2027.png"));
 });
+
+test("external web links open in a separate tab and internal links stay in place", () => {
+  for (const [route, html] of pages) {
+    for (const [tag, href] of html.matchAll(
+      /<a\b[^>]*\bhref="([^"]+)"[^>]*>/g,
+    )) {
+      const url = new URL(href, origin);
+      const opensNewTab = /\btarget="_blank"/.test(tag);
+      if (["http:", "https:"].includes(url.protocol) && url.origin !== origin) {
+        assert.ok(opensNewTab, `${route} ${href}`);
+        assert.match(tag, /\brel="noopener noreferrer"/);
+      } else {
+        assert.ok(!opensNewTab, `${route} ${href}`);
+      }
+    }
+  }
+});

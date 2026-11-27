@@ -1,4 +1,5 @@
 ---
+import { externalLinkAttributes } from "../links.mjs";
 import "@fontsource-variable/dm-sans/wght.css";
 import "../styles/site.css";
 import { navigation, site } from "../site";
@@ -150,7 +151,7 @@ const structuredData = {
         </nav>
       </div>
     </header>
-    <main id="main" tabindex="-1">
+    <main id="main" class:list={{ home }} tabindex="-1">
       <slot />
     </main>
     <footer>
@@ -169,7 +170,7 @@ const structuredData = {
           <a href="/search/">Search</a>
           <a href="/starter-kit/">Starter Kit</a>
           {site.socials.map(({ label, url }) => (
-            <a href={url}>
+            <a href={url} {...externalLinkAttributes(url)}>
               {label} <span aria-hidden="true">↗</span>
             </a>
           ))}

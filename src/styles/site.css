@@ -6,7 +6,9 @@
   --gold: #f5ce93;
   --teal: #287d70;
   --soft: #e3efe9;
-  --line: #b8c8be;
+  --line: #d1dcd3;
+  --radius: clamp(1rem, 1.6vw, 1.4rem);
+  --wash: linear-gradient(135deg, #e0eee6, #edf2e3);
   --muted: #455e51;
   --cream: #f7efe0;
   --body: "DM Sans Variable", system-ui, sans-serif;
@@ -34,7 +36,12 @@ body {
 }
 a {
   color: var(--green);
-  text-underline-offset: 0.2em;
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 1px;
+  text-decoration-color: #17664280;
+}
+a:hover {
+  text-decoration-color: currentColor;
 }
 a:focus-visible {
   outline: 3px solid #a34b22;
@@ -83,14 +90,17 @@ nav {
 }
 nav a {
   color: var(--ink);
-  font-weight: 650;
+  font-weight: 590;
   text-decoration: none;
   font-size: 0.93rem;
   padding-block: 0.28rem;
 }
 nav a:hover,
 nav a[aria-current] {
+  color: var(--green);
   text-decoration: underline;
+  text-underline-offset: 0.44em;
+  text-decoration-thickness: 2px;
 }
 .hero {
   display: grid;
@@ -102,8 +112,8 @@ nav a[aria-current] {
 h1,
 h2 {
   font-family: var(--body);
-  letter-spacing: -0.045em;
-  font-weight: 720;
+  letter-spacing: -0.04em;
+  font-weight: 660;
   line-height: 1.05;
   font-variant-ligatures: none;
   margin: 0 0 0.4em;
@@ -144,7 +154,7 @@ p {
   font-size: 0.76rem;
   text-transform: uppercase;
   letter-spacing: 0.115em;
-  font-weight: 790;
+  font-weight: 700;
   color: var(--green);
   margin-bottom: 1.35rem;
 }
@@ -176,8 +186,9 @@ p {
   gap: 0.7rem;
   background: var(--green);
   color: white;
-  padding: 0.73rem 1.03rem;
-  font-weight: 720;
+  padding: 0.75rem 1.28rem;
+  border-radius: 999px;
+  font-weight: 660;
   text-decoration: none;
   transition: background var(--duration);
 }
@@ -193,7 +204,7 @@ p {
   }
 }
 .textlink {
-  font-weight: 750;
+  font-weight: 650;
 }
 .split {
   display: grid;
@@ -253,10 +264,17 @@ p {
   align-content: start;
   gap: 0;
 }
+.site-footer nav a {
+  font-weight: 500;
+  color: var(--muted);
+}
 .foot-group h2 {
   margin: 0 0 0.45rem;
-  font-size: 1rem;
-  letter-spacing: 0;
+  font-size: 0.76rem;
+  color: var(--green);
+  text-transform: uppercase;
+  letter-spacing: 0.115em;
+  margin-block: 0.45rem 0.9rem;
 }
 .foot-group a,
 .foot-legal nav a {
@@ -410,15 +428,26 @@ p {
     max-width: 36rem;
   }
 }
-@media (max-width: 32rem) {
+@media (max-width: 42rem) {
   .top {
     align-items: flex-start;
     flex-direction: column;
     gap: 0.65rem;
+    padding-block: 1rem 0.65rem;
   }
   .top nav {
+    width: 100%;
+    justify-content: space-between;
     column-gap: clamp(0.65rem, 2.2vw, 1rem);
     row-gap: 0;
+  }
+}
+@media (max-width: 32rem) {
+  .actions {
+    column-gap: 1rem;
+  }
+  .actions .button {
+    padding-inline: 1rem;
   }
   .values {
     grid-template-columns: 1fr;
@@ -449,6 +478,7 @@ p {
   align-items: start;
 }
 .founder-profile img {
+  border-radius: var(--radius);
   max-width: 100%;
   height: auto;
 }
@@ -484,7 +514,24 @@ p {
   line-height: 1.28;
   font-weight: 700;
 }
+@media screen {
+  :is(section.inner, .print-document):has(> .prose) {
+    max-width: calc(44rem + 2 * var(--gutter));
+  }
+  :is(section.inner, .print-document) > .prose {
+    border-top: var(--rule);
+    margin-top: 2rem;
+    line-height: 1.72;
+  }
+  :is(section.inner, .print-document) > .prose :is(p, li),
+  :is(.brief, .hero, .intro, .tools, .print-document, section.inner) .lead {
+    color: var(--muted);
+    text-wrap: pretty;
+  }
+}
 .brand-preview {
+  margin-top: 2rem;
+  border-radius: var(--radius);
   width: 100%;
   height: auto;
   border: var(--rule);
@@ -493,8 +540,8 @@ p {
   max-width: 39rem;
   margin-block: 2rem;
   padding: clamp(1rem, 3.4vw, 2rem);
-  background: var(--soft);
-  border-inline-start: 3px solid var(--green);
+  background: var(--wash);
+  border-radius: var(--radius);
 }
 .tool-panel label {
   display: block;
@@ -507,16 +554,18 @@ p {
   min-height: 2.85rem;
   margin-block: 0.35rem 1.1rem;
   padding: 0.55rem;
-  border: 1px solid var(--muted);
+  border: 1px solid #798e82;
+  border-radius: 0.6rem;
   background: #fff;
   color: var(--ink);
   font: inherit;
+  font-weight: 450;
 }
 button.button {
   border: 0;
   cursor: pointer;
   font: inherit;
-  font-weight: 720;
+  font-weight: 660;
 }
 :is(button, input, select, textarea):focus-visible {
   outline: 3px solid #a34b22;

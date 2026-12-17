@@ -61,7 +61,12 @@ const { detailed = false } = Astro.props;
   }
   .lead {
     margin-bottom: 0.45rem;
-    font-weight: 650;
+    font-weight: 610;
+    color: var(--ink);
+  }
+  img,
+  dl {
+    border-radius: var(--radius);
   }
   img {
     width: 100%;
@@ -78,10 +83,16 @@ const { detailed = false } = Astro.props;
     margin: 0 0 var(--space);
   }
   dt {
-    font-weight: 750;
+    font-weight: 660;
     color: var(--green);
     font-size: 1.45rem;
     line-height: 1.2;
+  }
+  @media (min-width: 48.01rem) {
+    dl > div + div {
+      border-left: 1px solid #17664233;
+      padding-left: clamp(1.25rem, 2.5vw, 2rem);
+    }
   }
   dd {
     margin: 0.75rem 0 0;

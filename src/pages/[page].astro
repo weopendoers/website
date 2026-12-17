@@ -249,7 +249,7 @@ const { content } = Astro.props;
     grid-template-columns: 1.1fr 1fr;
   }
   .brief h1 {
-    font-size: clamp(2.7rem, 5vw, 4.4rem);
+    font-size: clamp(2.2rem, 1.55rem + 3vw, 4rem);
   }
   .brief h2:not(.eyebrow) {
     font-size: clamp(1.6rem, 2.5vw, 2.15rem);
@@ -259,37 +259,29 @@ const { content } = Astro.props;
     margin: 0;
   }
   .panel {
-    background: var(--ink);
-    color: var(--paper);
+    background: var(--wash);
+    border-radius: var(--radius);
     padding: clamp(1.6rem, 3.3vw, 3.3rem);
   }
   .panel .eyebrow,
   .panel a {
-    color: var(--pale);
+    color: var(--green);
   }
-  .panel a:focus-visible {
-    outline-color: var(--gold);
-  }
-  .vision,
-  .invitation {
-    color: var(--ink);
-  }
+
   .vision {
     background: linear-gradient(155deg, #edf2dc, #dcecdc 48%, #c4e1d9);
   }
   .invitation {
-    background: radial-gradient(
-      ellipse at 100% 0%,
-      #f9d6b3,
-      #fbebd0 58%,
-      #f4f1df
-    );
+    background:
+      radial-gradient(
+        ellipse 68% 105% at 100% 0%,
+        #f9dfbe,
+        #f4eed5 46%,
+        transparent 100%
+      ),
+      linear-gradient(135deg, #e7f0df, #deecdf);
   }
-  .vision .eyebrow,
-  .invitation .eyebrow,
-  .invitation a {
-    color: var(--green);
-  }
+
   .invitation a:focus-visible {
     outline-color: var(--ink);
   }
@@ -327,6 +319,12 @@ const { content } = Astro.props;
   .row {
     grid-template-columns: 1fr 1.6fr auto;
     gap: 1.25rem;
+  }
+  .row p,
+  .values p,
+  .origin p,
+  .panel small {
+    color: var(--muted);
   }
   .row p {
     margin: 0;

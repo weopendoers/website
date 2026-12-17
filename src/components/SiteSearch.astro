@@ -160,14 +160,22 @@
     align-items: center;
     gap: 0.42rem;
     font-size: 0.93rem;
-    font-weight: 650;
+    font-weight: 590;
+    padding-inline: 0.9rem;
+    border: 1px solid #17664240;
+    border-radius: 999px;
+    color: var(--green);
     min-height: 2.25rem;
+  }
+  #open-search:hover {
+    background: var(--soft);
   }
   button:hover {
     color: var(--green);
   }
   dialog {
     position: fixed;
+    border-radius: 1rem;
     margin: clamp(1rem, 12vh, 7rem) auto auto;
     padding: 0;
     border: 0;
@@ -186,7 +194,8 @@
     background: white;
     position: sticky;
     top: 0;
-    border: 2px solid var(--green);
+    border: 1px solid var(--green);
+    border-radius: 1rem;
   }
   input {
     font: inherit;
@@ -238,7 +247,7 @@
     text-decoration: underline;
     outline-offset: -4px;
   }
-  @media (max-width: 23rem) {
+  @media (max-width: 42rem) {
     #open-search {
       position: absolute;
       right: var(--gutter);
@@ -249,9 +258,10 @@
     #open-search span {
       display: none;
     }
-    #open-search {
+    #open-search:not([hidden]) {
       justify-content: center;
-      min-width: 2rem;
+      min-width: 2.25rem;
+      padding-inline: 0;
     }
   }
 </style>

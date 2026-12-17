@@ -1,4 +1,5 @@
 ---
+import SnackComparison from "../../components/SnackComparison.astro";
 import Base from "../../layouts/Base.astro";
 import {
   featurePages,
@@ -47,13 +48,13 @@ const reproduction = `${repo}/blob/${revision}/docs/reproduce.md`;
     <figure class="film">
       <div class="player">
         <video
-          width="1600"
-          height="900"
+          width="1920"
+          height="1080"
           controls
           playsinline
           preload="none"
           poster={media + "/poster.webp"}
-          aria-label="Daily Nutritions walkthrough with fictional meals, 30 seconds, silent"
+          aria-label="Daily Nutritions walkthrough with fictional meals, 45 seconds, instrumental music"
         >
           <source src={media + "/walkthrough.mp4"} type="video/mp4" />
           <a href={media + "/walkthrough.mp4"}>Watch the walkthrough</a>
@@ -62,29 +63,30 @@ const reproduction = `${repo}/blob/${revision}/docs/reproduce.md`;
           class="watch"
           type="button"
           hidden
-          aria-label="Play the 30-second walkthrough"
+          aria-label="Play the 45-second walkthrough with music"
         >
           <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
             <path fill="currentColor" d="M4 2 18 10 4 18Z" />
           </svg>
           <span class="watch-label">Watch the demo</span>{" "}
-          <span class="duration">0:30</span>
+          <span class="duration">0:45</span>
         </button>
       </div>
       <figcaption>
-        Explore a fictional journal with 90 days of meals. The browser demo uses
-        preset estimates and makes no AI requests.
+        Try 90 days of fictional meals. The demo uses preset estimates and makes
+        no AI requests.
       </figcaption>
       <details>
         <summary>Video transcript</summary>
         <p>
-          Daily Nutritions opens on a day with three meals. Choose Log food,
-          then Estimate from text or photos. Select Apple and peanut butter.
-          Analyze opens an editable sample with 190 calories and 5 grams of
-          fiber. Save it to bring the day’s total to 1,660 calories. Search Food
-          log for lentil soup. Open the fiber explanation, then compare seven
-          and thirty days in Trends. Health summaries looks back at yesterday.
-          Goal lets you write a personal reminder.
+          Instrumental music plays throughout. Daily Nutritions opens on a day
+          with three meals. Choose Log food, then Estimate from text or photos.
+          Select Apple and peanut butter. Analyze opens an editable sample with
+          190 calories and 5 grams of fiber. Save it to bring the day’s total to
+          1,660 calories. Search Food log for lentil soup. Open the fiber
+          explanation, then compare seven and thirty days in Trends. Health
+          summaries looks back at yesterday. Goal lets you write a personal
+          reminder.
         </p>
       </details>
     </figure>
@@ -92,20 +94,20 @@ const reproduction = `${repo}/blob/${revision}/docs/reproduce.md`;
     <section>
       <h2>What did you eat yesterday?</h2>
       <p>
-        You might remember the soup you had for lunch. You might even remember
-        what went into it. But how much fiber did you get that day? Was
-        yesterday typical for you?
+        Lentil soup for lunch. Maybe a slice of toast with breakfast. You can
+        probably picture the meals. But how much fiber did they add up to? And
+        was yesterday a typical day?
       </p>
       <p>
-        These are surprisingly hard questions to answer from memory. And when
-        you’re clearing the table, the last thing you want to do is look up
-        every ingredient, work out the portion sizes, and type a dozen numbers
-        into a spreadsheet.
+        It’s easy to jot down “lentil soup.” Looking up the ingredients,
+        estimating the portions, and entering a dozen numbers takes a little
+        longer. By the time you’ve cleared the table, you’ve probably moved on.
       </p>
       <p>
-        We built Daily Nutritions around a simpler starting point. Describe what
-        you ate in your own words. Let AI put together a first estimate, check
-        the details yourself, and come back later to see how the meals add up.
+        We built Daily Nutritions so you can start with the part you remember.
+        Describe a meal, check an AI-generated draft, and see how it fits into
+        your day. A week later, you can still trace a change in the chart back
+        to the bowl on your table.
       </p>
     </section>
 
@@ -158,13 +160,16 @@ const reproduction = `${repo}/blob/${revision}/docs/reproduce.md`;
       </figcaption>
     </figure>
 
-    <section>
+    <section id="compare-snacks">
       <h2>More than counting calories</h2>
       <p>
-        Save the sample as it is. The day goes from three meals to four entries.
-        Calories rise from 1,470 to 1,660. Now look a little further down the
-        page. That same snack moved the fiber total from 34 to 39 grams.
+        Save the sample and watch the totals change. The apple and peanut butter
+        bring the day from 1,470 to 1,660 calories and from 34 to 39 grams of
+        fiber. What if you’d reached for carrots and hummus instead?
       </p>
+    </section>
+    <SnackComparison />
+    <section>
       <p>
         In <strong>Overview</strong>, you can see the day’s meals alongside
         protein, carbohydrates, fat, and other nutrients. Tap fiber to read a
@@ -190,7 +195,8 @@ const reproduction = `${repo}/blob/${revision}/docs/reproduce.md`;
         </picture>
       </div>
       <figcaption>
-        One editable record connects each meal to the daily totals.
+        Overview with the apple and peanut butter saved. Select any screenshot
+        to see the details.
       </figcaption>
     </figure>
 
@@ -246,17 +252,20 @@ const reproduction = `${repo}/blob/${revision}/docs/reproduce.md`;
 
     <figure>
       <div class="stage log">
-        <a
-          href={media + "/soup.webp"}
-          aria-label="Open the full-size food log screenshot"
-        >
+        <picture>
+          <source
+            media="(max-width: 38rem)"
+            width="390"
+            height="844"
+            srcset={media + "/phone-soup.webp"}
+          />
           <img
             src={media + "/soup.webp"}
             width="1280"
             height="684"
             alt="Food log filtered to show the days with lentil soup."
           />
-        </a>
+        </picture>
       </div>
       <figcaption>Search by food or ingredient to find past meals.</figcaption>
     </figure>
@@ -308,8 +317,9 @@ const reproduction = `${repo}/blob/${revision}/docs/reproduce.md`;
       <p>
         Once you have the code, you can change the questions the journal helps
         you ask. Say you often cook the same three lunches. You could ask a
-        coding agent to add a shortcut for those meals, then check that logging
-        one twice creates two separate entries and updates the totals correctly.
+        coding agent to add a way to pin those lunches so they’re always one tap
+        away. Try it with the fictional journal first and check that the totals
+        still add up.
       </p>
       <p>
         That’s the idea behind <a href="/everyday-ai/">EverydayAI</a>. Start
@@ -355,10 +365,47 @@ const reproduction = `${repo}/blob/${revision}/docs/reproduce.md`;
         Explore EverydayAI →
       </a>
     </section>
+    <dialog id="image-viewer" aria-label="Full-size screenshot">
+      <form method="dialog">
+        <button type="submit" aria-label="Close screenshot" autofocus>
+          Close ×
+        </button>
+      </form>
+      <div class="image-scroll">
+        <img alt="" />
+      </div>
+    </dialog>
   </article>
 </Base>
 
 <script>
+  const viewer = document.querySelector<HTMLDialogElement>("#image-viewer");
+  const expanded = viewer?.querySelector("img");
+  if (viewer && expanded && typeof viewer.showModal === "function") {
+    for (const image of document.querySelectorAll<HTMLImageElement>(
+      ".stage img",
+    )) {
+      const target = image.closest("picture") ?? image;
+      const zoom = document.createElement("button");
+      zoom.type = "button";
+      zoom.className = "open-image";
+      zoom.setAttribute("aria-label", "Enlarge screenshot. " + image.alt);
+      zoom.setAttribute("aria-haspopup", "dialog");
+      target.replaceWith(zoom);
+      zoom.append(target);
+      zoom.addEventListener("click", () => {
+        expanded.alt = image.alt;
+        expanded.width = image.naturalWidth;
+        expanded.height = image.naturalHeight;
+        expanded.src = image.currentSrc || image.src;
+        viewer.showModal();
+        viewer.querySelector(".image-scroll")?.scrollTo(0, 0);
+      });
+    }
+    viewer.addEventListener("click", (event) => {
+      if (event.target === viewer || event.target === expanded) viewer.close();
+    });
+  }
   const video = document.querySelector<HTMLVideoElement>(".player video");
   const play = document.querySelector<HTMLButtonElement>(".watch");
   if (video && play && video.canPlayType("video/mp4")) {
@@ -374,9 +421,10 @@ const reproduction = `${repo}/blob/${revision}/docs/reproduce.md`;
     play.addEventListener("click", () => {
       play.hidden = true;
       video.controls = true;
-      video.focus();
+      video.focus({ preventScroll: true });
+      video.scrollIntoView({ block: "center", inline: "nearest" });
       video.play().catch(() => {
-        play.hidden = false;
+        if (video.paused) play.hidden = false;
       });
     });
   }
@@ -386,6 +434,9 @@ const reproduction = `${repo}/blob/${revision}/docs/reproduce.md`;
   .launch {
     max-width: 78rem;
     padding-block: clamp(3rem, 5vw, 5rem) var(--space);
+  }
+  #compare-snacks {
+    scroll-margin-block-start: 2rem;
   }
   .headline {
     text-align: center;
@@ -578,19 +629,68 @@ const reproduction = `${repo}/blob/${revision}/docs/reproduce.md`;
   .pair {
     background: #f5e8d4;
   }
-  .log a {
-    display: block;
-    cursor: zoom-in;
-  }
   .log {
     background: #f5e8d4;
   }
-  @media (max-width: 38rem) {
-    .log img {
-      object-fit: cover;
-      object-position: left;
-      aspect-ratio: 1 / 1.05;
+  .stage :global(.open-image) {
+    border: 0;
+    padding: 0;
+    width: 100%;
+    display: block;
+    border-radius: 1rem;
+    background: none;
+    cursor: zoom-in;
+  }
+  .stage :global(.open-image:focus-visible),
+  dialog button:focus-visible {
+    outline: 3px solid #a34b22;
+    outline-offset: 5px;
+  }
+  dialog {
+    width: fit-content;
+    max-width: 96vw;
+    max-height: 96dvh;
+    padding: 0;
+    border: 0;
+    border-radius: 0.9rem;
+    background: #f7f9f5;
+    color: var(--ink);
+  }
+  dialog::backdrop {
+    background: #102a23dc;
+  }
+  dialog form {
+    display: flex;
+    justify-content: flex-end;
+    padding: 0.35rem 0.8rem;
+  }
+  dialog button {
+    font: 650 1rem var(--body);
+    background: none;
+    cursor: pointer;
+    border: 0;
+    color: var(--green);
+    padding: 0.6rem;
+  }
+  .image-scroll {
+    max-height: calc(94dvh - 3.5rem);
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  .image-scroll img {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    cursor: zoom-out;
+  }
+  @media (max-width: 50rem) {
+    .image-scroll img {
+      max-width: none;
+      width: min(140vw, 60rem);
     }
+  }
+  :global(body:has(#image-viewer[open])) {
+    overflow: hidden;
   }
   .step {
     font-size: clamp(1.2rem, 2.2vw, 1.6rem);
@@ -633,20 +733,6 @@ const reproduction = `${repo}/blob/${revision}/docs/reproduce.md`;
     }
     .byline {
       font-size: 0.9rem;
-    }
-    .log a {
-      display: block;
-      cursor: zoom-in;
-    }
-    .log {
-      background: #f5e8d4;
-    }
-    @media (max-width: 38rem) {
-      .log img {
-        object-fit: cover;
-        object-position: left;
-        aspect-ratio: 1 / 1.05;
-      }
     }
     .step {
       margin-bottom: 0.6rem;

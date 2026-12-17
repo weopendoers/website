@@ -1,0 +1,407 @@
+---
+const choices = [
+  "No snack",
+  "Apple and peanut butter",
+  "Hummus and carrots",
+  "Orange and almonds",
+];
+const metrics = [
+  ["kcal", "Calories", "kcal"],
+  ["protein", "Protein", "g"],
+  ["fiber", "Fiber", "g"],
+];
+---
+
+<div id="snack-comparison" hidden>
+  <fieldset>
+    <legend>What changes with a snack?</legend>
+    <p class="hint">
+      Keep the three meals the same. Pick a snack to compare daily totals.
+    </p>
+    <div class="choices">
+      {choices.map((name, i) => (
+        <label>
+          <input
+            type="radio"
+            name="snack"
+            aria-label={name}
+            value={name}
+            checked={i === 1}
+          />
+          <svg aria-hidden="true" viewBox="0 0 104 74" width="104" height="74">
+            <ellipse cx="52" cy="60" rx="39" ry="7" fill="#304f3615" />
+            {i === 0 && (
+              <g>
+                <path d="M8 40Q15 64 52 64T96 40" fill="#b1c4ae" />
+                <ellipse
+                  cx="52"
+                  cy="39"
+                  rx="44"
+                  ry="20"
+                  fill="#fafbf2"
+                  stroke="#91a990"
+                  stroke-width="1.6"
+                />
+                <ellipse
+                  cx="52"
+                  cy="39"
+                  rx="32"
+                  ry="12"
+                  fill="#e2ecde"
+                  stroke="#b8cbb1"
+                />
+                <path
+                  d="M26 38Q50 21 78 38"
+                  stroke="#fff"
+                  fill="none"
+                  stroke-width="2"
+                />
+              </g>
+            )}
+            {i === 1 && (
+              <g>
+                <path
+                  d="M38 24Q29 12 35 5"
+                  fill="none"
+                  stroke="#70492d"
+                  stroke-width="4"
+                  stroke-linecap="round"
+                />
+                <path d="M36 14Q40 1 58 6Q51 20 36 14" fill="#498050" />
+                <path
+                  d="M36 20C-2 4 6 64 27 62Q34 59 41 62C64 67 76 5 36 20"
+                  fill="#cd5035"
+                />
+                <path d="M18 46C8 21 33 13 39 27Q41 50 18 46" fill="#ee7848" />
+                <path
+                  d="M19 36Q18 28 24 26"
+                  stroke="#ffdeb5"
+                  fill="none"
+                  stroke-width="4"
+                  stroke-linecap="round"
+                />
+                <path d="M50 44L55 60Q73 71 91 60L96 44" fill="#d0af77" />
+                <ellipse cx="73" cy="44" rx="23" ry="10" fill="#fff6d7" />
+                <ellipse cx="73" cy="44" rx="19" ry="7" fill="#b56b30" />
+                <path
+                  d="M61 43Q68 39 77 41T89 42Q82 49 72 46T61 43"
+                  fill="#e7a854"
+                />
+              </g>
+            )}
+            {i === 2 && (
+              <g>
+                <g fill="#ef842c">
+                  <rect
+                    x="51"
+                    y="8"
+                    width="9"
+                    height="49"
+                    rx="3"
+                    transform="rotate(25 55 45)"
+                  />
+                  <rect
+                    x="63"
+                    y="6"
+                    width="10"
+                    height="49"
+                    rx="3"
+                    transform="rotate(32 68 46)"
+                  />
+                  <rect
+                    x="74"
+                    y="17"
+                    width="9"
+                    height="47"
+                    rx="3"
+                    transform="rotate(41 78 48)"
+                  />
+                </g>
+                <path d="M7 38L14 55Q35 71 57 55L64 38" fill="#679687" />
+                <ellipse cx="35.5" cy="37" rx="29" ry="14" fill="#fef7dd" />
+                <ellipse cx="35.5" cy="37" rx="25" ry="11" fill="#edc081" />
+                <path
+                  d="M20 36Q31 27 48 35Q58 44 30 41"
+                  fill="none"
+                  stroke="#cf9149"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                />
+                <g fill="#528247">
+                  <circle cx="28" cy="34" r="2" />
+                  <circle cx="44" cy="38" r="2" />
+                  <circle cx="35" cy="36" r="1.6" />
+                </g>
+              </g>
+            )}
+            {i === 3 && (
+              <g>
+                <path d="M39 14Q29 -2 13 6Q21 18 39 14" fill="#4a854c" />
+                <circle cx="38" cy="38" r="27" fill="#eb8225" />
+                <circle
+                  cx="38"
+                  cy="38"
+                  r="23"
+                  fill="#ffbb49"
+                  stroke="#fff2c7"
+                  stroke-width="3"
+                />
+                <path
+                  d="M38 15V61M15 38H61M22 22L54 54M22 54L54 22"
+                  stroke="#fff2c7"
+                  stroke-width="2"
+                />
+                <g fill="#a86539">
+                  <path d="M66 52Q58 32 81 25Q88 46 66 52" />
+                  <path d="M66 61Q77 42 98 53Q84 71 66 61" />
+                </g>
+                <path
+                  d="M69 46L78 32M73 59L91 55"
+                  stroke="#e7a564"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+              </g>
+            )}
+          </svg>
+          <span>{name}</span>
+        </label>
+      ))}
+    </div>
+  </fieldset>
+  <div class="result" role="status" aria-atomic="true">
+    <p class="portion"></p>
+    <dl>
+      {metrics.map(([key, title, unit]) => (
+        <div data-key={key}>
+          <dt>{title}</dt>
+          <dd>
+            <strong></strong> {unit}
+            <small></small>
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+  <p class="note">
+    Fictional daily totals. Switching snacks only changes this example.
+  </p>
+</div>
+
+<script is:inline type="module">
+  import {
+    exampleEstimate,
+    examples,
+    sampleMeals,
+  } from "/demos/daily-nutritions/fixtures.mjs";
+  const card = document.querySelector("#snack-comparison");
+  const date = "2026-12-17";
+  const meals = sampleMeals(date).filter((meal) => meal.local.startsWith(date));
+  const render = () => {
+    const option = card.querySelector("input:checked");
+    const snack =
+      option.value === "No snack" ? null : exampleEstimate(option.value);
+    card.querySelector(".portion").textContent = snack
+      ? examples.find((item) => item.name === snack.name).notes
+      : "Oats, a chickpea bowl, and tofu with vegetables.";
+    for (const item of card.querySelectorAll("[data-key]")) {
+      const key = item.dataset.key;
+      const baseline = meals.reduce(
+        (total, meal) => total + meal.nutrients[key],
+        0,
+      );
+      const change = snack?.nutrients[key] ?? 0;
+      item.querySelector("strong").textContent = (
+        baseline + change
+      ).toLocaleString("en-US");
+      item.querySelector("small").textContent = snack
+        ? "+" + change + (key === "kcal" ? " kcal" : " g")
+        : "Starting total";
+    }
+  };
+  render();
+  card.hidden = false;
+  card.addEventListener("change", render);
+</script>
+
+<style>
+  #snack-comparison {
+    max-width: 52rem;
+    margin: 2.5rem auto 3.5rem;
+    background: #e7efdf;
+    border-radius: 1.5rem;
+    padding: clamp(1.1rem, 4vw, 2.6rem);
+    text-align: center;
+  }
+  fieldset {
+    min-width: 0;
+    border: 0;
+    padding: 0;
+    margin: 0;
+  }
+  legend {
+    margin: auto;
+    font-size: clamp(1.45rem, 3vw, 2.05rem);
+    font-weight: 680;
+    letter-spacing: -0.035em;
+    line-height: 1.17;
+    text-wrap: balance;
+  }
+  .hint,
+  .note {
+    color: var(--muted);
+    text-wrap: pretty;
+  }
+  .hint {
+    margin: 0.55rem auto 1.5rem;
+  }
+  .choices {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.65rem;
+  }
+  label {
+    cursor: pointer;
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 0.6rem;
+    justify-content: flex-start;
+    border-radius: 1rem;
+    background: #ffffffb8;
+    border: 2px solid transparent;
+    padding: 1rem 0.4rem;
+    font-weight: 660;
+    font-size: 1rem;
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+  label:hover {
+    background: #fff;
+    border-color: #99b89e;
+  }
+  input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+  }
+  label:has(:checked) {
+    background: #fff;
+    border-color: #176642;
+    color: #135936;
+  }
+  label:has(:checked)::after {
+    content: "✓";
+    line-height: 1.5rem;
+    width: 1.5rem;
+    border-radius: 50%;
+    position: absolute;
+    top: 0.45rem;
+    right: 0.45rem;
+    background: var(--green);
+    color: white;
+  }
+  label:has(:focus-visible) {
+    outline: 3px solid #a34b22;
+    outline-offset: 3px;
+  }
+  svg {
+    display: block;
+    max-width: 78%;
+    height: auto;
+  }
+  .portion {
+    min-height: 1.6em;
+    text-wrap: balance;
+    font-weight: 640;
+    margin: 1.55rem 0 1rem;
+  }
+  dl {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+  }
+  dl div + div {
+    border-left: 1px solid #bbcfb2;
+  }
+  dt {
+    color: var(--muted);
+    font-size: 0.96rem;
+  }
+  dd {
+    margin: 0;
+    line-height: 1.3;
+    font-weight: 550;
+  }
+  strong {
+    font-size: clamp(1.65rem, 3.5vw, 2.4rem);
+    letter-spacing: -0.045em;
+    font-weight: 680;
+  }
+  small {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--green);
+    margin-top: 0.2rem;
+  }
+  .note {
+    font-size: 0.87rem;
+    margin: 1.6rem auto 0;
+  }
+  @media (max-width: 42rem) {
+    .choices {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    label {
+      padding: 0.55rem 0.38rem 0.75rem;
+      gap: 0.25rem;
+      font-size: 0.92rem;
+    }
+    svg {
+      width: 76px;
+    }
+    dt,
+    dd,
+    small {
+      font-size: 0.84rem;
+    }
+    label:has(:checked)::after {
+      width: 1.2rem;
+      line-height: 1.2rem;
+      top: 0.32rem;
+      right: 0.32rem;
+    }
+    .portion {
+      min-height: 3.2em;
+    }
+    .hint,
+    .portion {
+      font-size: 0.94rem;
+    }
+  }
+  @media (max-width: 25rem) {
+    strong {
+      font-size: 1.35rem;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    svg {
+      transition: transform 0.2s ease;
+    }
+    label:has(:checked) svg {
+      transform: translateY(-3px);
+    }
+  }
+  @media (forced-colors: active) {
+    input {
+      opacity: 1;
+      width: 1rem;
+      height: 1rem;
+      left: 4px;
+    }
+  }
+</style>

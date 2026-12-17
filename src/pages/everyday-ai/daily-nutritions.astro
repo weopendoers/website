@@ -72,23 +72,6 @@ const reproduction = `${repo}/blob/${revision}/docs/reproduce.md`;
           <span class="duration">0:45</span>
         </button>
       </div>
-      <figcaption>
-        Try 90 days of fictional meals. The demo uses preset estimates and makes
-        no AI requests.
-      </figcaption>
-      <details>
-        <summary>Video transcript</summary>
-        <p>
-          Instrumental music plays throughout. Daily Nutritions opens on a day
-          with three meals. Choose Log food, then Estimate from text or photos.
-          Select Apple and peanut butter. Analyze opens an editable sample with
-          190 calories and 5 grams of fiber. Save it to bring the day’s total to
-          1,660 calories. Search Food log for lentil soup. Open the fiber
-          explanation, then compare seven and thirty days in Trends. Health
-          summaries looks back at yesterday. Goal lets you write a personal
-          reminder.
-        </p>
-      </details>
     </figure>
 
     <section>
@@ -502,8 +485,7 @@ const reproduction = `${repo}/blob/${revision}/docs/reproduce.md`;
     padding: 0.68rem 1.35rem;
   }
   section,
-  figcaption,
-  details {
+  figcaption {
     max-width: 42.5rem;
     margin-inline: auto;
   }
@@ -587,7 +569,6 @@ const reproduction = `${repo}/blob/${revision}/docs/reproduce.md`;
     outline-offset: 4px;
   }
   figcaption,
-  details,
   .note {
     font-size: 0.96rem;
     color: var(--muted);
@@ -597,18 +578,6 @@ const reproduction = `${repo}/blob/${revision}/docs/reproduce.md`;
     margin-top: 1rem;
     text-align: center;
     text-wrap: pretty;
-  }
-  details {
-    margin-top: 0.6rem;
-  }
-  summary {
-    cursor: pointer;
-    text-align: center;
-    text-decoration: underline;
-    text-underline-offset: 0.18em;
-  }
-  details p {
-    margin-top: 1rem;
   }
   .stage {
     padding: clamp(1rem, 4vw, 3.75rem);

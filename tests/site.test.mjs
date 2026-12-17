@@ -330,7 +330,7 @@ test("the product story has a single URL, accessible video and a working demo", 
   }
   const html = pages.get(path);
   assert.match(html, /og:type" content="article"/);
-  assert.match(html, /Video transcript/);
+  assert.doesNotMatch(html, /Video transcript|Try 90 days of fictional meals/);
   assert.match(html, /<video[^>]+controls/);
   assert.doesNotMatch(html, /<video[^>]+autoplay/);
   for (const [, file] of html.matchAll(

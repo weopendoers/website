@@ -1,6 +1,6 @@
 import { getCollection } from "astro:content";
 import { site } from "./site";
-import { featurePages } from "./everyday";
+import { featurePages, nutritionDate, nutritionPath } from "./everyday";
 export const library = {
   projects: {
     title: "Our Work",
@@ -34,6 +34,24 @@ export const published = async (collection: Library) =>
   (await getCollection(collection, ({ data }) => !data.draft)).sort(
     (a, b) => b.data.date.getTime() - a.data.date.getTime(),
   );
+// Launch stories live at their canonical EverydayAI URLs, including in RSS.
+export async function blogIndex() {
+  const articles = (await published("blogs")).map(({ id, data }) => ({
+    url: `/blogs/${id}/`,
+    title: data.title,
+    summary: data.summary,
+    date: data.date,
+    feedId: "feedId" in data ? data.feedId : undefined,
+  }));
+  articles.push({
+    url: nutritionPath,
+    ...featurePages[nutritionPath],
+    date: nutritionDate,
+    feedId: undefined,
+  });
+  return articles.sort((a, b) => b.date.getTime() - a.date.getTime());
+}
+
 export const pages = {
   about: {
     title: "About",
@@ -89,7 +107,10 @@ export async function publicPages() {
     ...Object.entries(featurePages).map(([url, page]) => ({
       url,
       ...page,
-      keywords: "",
+      keywords:
+        url === nutritionPath
+          ? "food log meals diet nutrition calories protein fiber nutrient estimates health summaries goals photos Codex coding agent video demo"
+          : "",
     })),
   ];
   for (const collection of publicLibraries) {

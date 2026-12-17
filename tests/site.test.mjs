@@ -220,7 +220,9 @@ test("the sitemap and RSS feed match the published routes and the error page is 
   );
   assert.deepEqual(
     items.sort(),
-    blogsRoutes.map((route) => origin + route).sort(),
+    [...blogsRoutes, "/everyday-ai/daily-nutritions/"]
+      .map((route) => origin + route)
+      .sort(),
   );
   assert.match(
     pages.get("/blogs/"),
@@ -319,4 +321,86 @@ test("inline links retain spaces between words in rendered prose", () => {
       );
     }
   }
+});
+
+test("the product story has a single URL, accessible video and a working demo", async () => {
+  const path = "/everyday-ai/daily-nutritions/";
+  for (const route of ["/", "/blogs/", "/everyday-ai/", "/search/"]) {
+    assert.ok(pages.get(route).includes(`href="${path}"`), route);
+  }
+  const html = pages.get(path);
+  assert.match(html, /og:type" content="article"/);
+  assert.match(html, /Video transcript/);
+  assert.match(html, /<video[^>]+controls/);
+  assert.doesNotMatch(html, /<video[^>]+autoplay/);
+  for (const [, file] of html.matchAll(
+    /(?:src|srcset|poster|href)="(\/(?:media|demos)\/daily-nutritions\/[^"]+)"/g,
+  )) {
+    await access(resolve(root, "." + file));
+  }
+  const demo = await readFile(
+    resolve(root, "demos/daily-nutritions/demo.html"),
+    "utf8",
+  );
+  assert.match(demo, /connect-src 'none'/);
+  assert.match(demo, /noindex/);
+});
+
+test("Daily Nutritions uses high-resolution media for both layouts", async () => {
+  const { default: sharp } = await import("sharp");
+  const story = pages.get("/everyday-ai/daily-nutritions/");
+  const dir = resolve(root, "media/daily-nutritions");
+  const minimumWidths = {
+    poster: 2560,
+    preview: 1440,
+    four: 2560,
+    trends: 2560,
+    soup: 2560,
+    describe: 1200,
+    estimate: 1200,
+    phone: 780,
+    "phone-soup": 780,
+    "phone-trends": 780,
+    "phone-reports": 780,
+    "phone-goal": 780,
+  };
+  for (const [name, minWidth] of Object.entries(minimumWidths)) {
+    const { width } = await sharp(resolve(dir, name + ".webp")).metadata();
+    assert.ok(width >= minWidth, name);
+    if (name !== "preview")
+      assert.ok(story.includes("/" + name + ".webp"), name);
+  }
+  assert.match(story, /0:45/);
+  assert.match(story, /instrumental music/);
+  assert.match(story, /id="image-viewer"/);
+});
+
+test("snack choices match the journal and the published example totals", async () => {
+  const { exampleEstimate, sampleMeals } =
+    await import("../dist/demos/daily-nutritions/fixtures.mjs");
+  const story = pages.get("/everyday-ai/daily-nutritions/");
+  const options = Array.from(
+    story.matchAll(/<input[^>]*name="snack"[^>]*value="([^"]+)"/g),
+    (match) => match[1],
+  );
+  assert.deepEqual(options, [
+    "No snack",
+    "Apple and peanut butter",
+    "Hummus and carrots",
+    "Orange and almonds",
+  ]);
+  const date = "2026-12-17";
+  const meals = sampleMeals(date).filter((m) => m.local.startsWith(date));
+  const values = options.map((name, i) => {
+    const extra = i ? exampleEstimate(name).nutrients : {};
+    return ["kcal", "protein", "fiber"].map((key) =>
+      meals.reduce((sum, m) => sum + m.nutrients[key], extra[key] ?? 0),
+    );
+  });
+  assert.deepEqual(values, [
+    [1470, 66, 34],
+    [1660, 70, 39],
+    [1635, 72, 40],
+    [1695, 73, 41],
+  ]);
 });

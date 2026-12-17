@@ -1,6 +1,10 @@
 import { campaign } from "./campaign";
 import { everydayAIName } from "./site";
 
+export const nutritionPath = "/everyday-ai/daily-nutritions/";
+export const nutritionDate = new Date("2026-12-17T18:00:00Z");
+export const nutritionMedia = "/media/daily-nutritions";
+
 export const featurePages = {
   "/everyday-ai/": {
     title: everydayAIName,
@@ -8,10 +12,10 @@ export const featurePages = {
       "Try practical AI tools and workflows for tasks you do in everyday life.",
     section: everydayAIName,
   },
-  "/everyday-ai/daily-nutritions/": {
-    title: "Daily Nutritions",
+  [nutritionPath]: {
+    title: "Meet Daily Nutritions",
     summary:
-      "Log an example meal, review a nutrient estimate, and see how it changes your daily totals.",
+      "What did you eat yesterday? Follow one snack from a simple description to a month of nutrition trends in an AI-assisted food journal.",
     section: everydayAIName,
   },
   "/2027/": {

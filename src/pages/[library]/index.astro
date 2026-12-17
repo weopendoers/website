@@ -1,8 +1,18 @@
 ---
 import Base from "../../layouts/Base.astro";
-import { library, published, publicLibraries } from "../../editorial";
+import {
+  blogIndex,
+  library,
+  published,
+  publicLibraries,
+} from "../../editorial";
 import { resourceTopics, work } from "../../site";
-import { evidence, examples } from "../../everyday";
+import {
+  evidence,
+  examples,
+  nutritionPath,
+  nutritionMedia,
+} from "../../everyday";
 export const getStaticPaths = async () =>
   Promise.all(
     publicLibraries.map(async (name) => ({
@@ -11,7 +21,7 @@ export const getStaticPaths = async () =>
     })),
   );
 const { name, copy, entries } = Astro.props;
-const EntryHeading = name === "blogs" ? "h2" : "h3";
+const articles = name === "blogs" ? await blogIndex() : [];
 const otherResources =
   name === "resources"
     ? entries.filter(({ data }) => !("topic" in data) || !data.topic)
@@ -108,13 +118,47 @@ const groups =
             </p>
           </>
         )}
-        {group.entries.length > 0 ? (
+        {name === "blogs" ? (
+          <ul class="entry-items" role="list">
+            {articles.map(({ title, summary, url, date }) => (
+              <li class="entry-item">
+                <p class="quiet">
+                  <time datetime={date.toISOString()}>
+                    {date.toLocaleDateString("en-US", {
+                      dateStyle: "long",
+                      timeZone: "UTC",
+                    })}
+                  </time>
+                  {url === nutritionPath && " · EverydayAI"}
+                </p>
+                <h2 class="entry-title">
+                  <a href={url}>{title}</a>
+                </h2>
+                <p>{summary}</p>
+                {url === nutritionPath && (
+                  <a
+                    href={url}
+                    class="launch-preview"
+                    aria-label="Watch the Daily Nutritions walkthrough"
+                  >
+                    <img
+                      src={nutritionMedia + "/preview.webp"}
+                      width="1440"
+                      height="810"
+                      alt=""
+                    />
+                  </a>
+                )}
+              </li>
+            ))}
+          </ul>
+        ) : group.entries.length > 0 ? (
           <ul class="entry-items" role="list">
             {group.entries.map(({ id, data }) => (
               <li class="entry-item">
-                <EntryHeading class="entry-title">
+                <h3 class="entry-title">
                   <a href={`/${name}/${id}/`}>{data.title}</a>
-                </EntryHeading>
+                </h3>
                 <p>{data.summary}</p>
                 {"audience" in data && <p>{data.audience.join(" · ")}</p>}
                 {"playbook" in data && data.playbook && (
@@ -132,9 +176,7 @@ const groups =
             ))}
           </ul>
         ) : (
-          (group.id === "completed-projects" || name === "blogs") && (
-            <p>{copy.empty}</p>
-          )
+          group.id === "completed-projects" && <p>{copy.empty}</p>
         )}
       </div>
     ))}

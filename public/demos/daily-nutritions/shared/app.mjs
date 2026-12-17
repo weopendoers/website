@@ -487,13 +487,15 @@ async function photoJpeg(file){
   if(jpeg.size>maxJpegBytes)throw Error('A converted photo is larger than 4 MB. Choose a smaller image.')
   return jpeg
 }
+import { examples } from '../fixtures.mjs'
 function photoDialog(files=[],time=null,description='',draftId=null,entry=null){
   let pendingId=entry?.id??draftId??crypto.randomUUID(), retry=false, failed=false
   modal('Estimate a meal',`<form class="upload">
+  <select aria-label="Try a sample meal" style="max-width:100%"><option value="">Try a sample meal…</option>${examples.map(item=>`<option value="${esc(item.notes)}">${esc(item.name)}</option>`).join('')}</select>
   <label class="meal-description">Meal description<textarea name="description" rows="3" maxlength="${maxMealDescription}" placeholder="What did you eat? Include amounts, sauces, or what you left.">${esc(description)}</textarea></label>
   <label class="outline">Choose photos<input type="file" accept="image/*" multiple aria-label="Choose photos"></label>
   <ul class="photo-list" aria-label="Selected photos" hidden></ul>
-  <p>Describe the meal, add up to ${maxPhotos} photos, or do both. Analyze returns a fictional estimate in this demo. Text and photos stay in this tab.</p>
+  <p>Try a sample or type a food. Analyze matches keywords to a fictional preset. Photos stay in this tab and are not analyzed.</p>
   <p role="status" aria-live="polite"></p><p role="alert" hidden></p>
   <div class="actions"><button type="submit" class="primary" disabled>${icon('Sparkles')}Analyze</button>
   <button type="button" class="outline" id="save-draft">Save text draft</button>
@@ -504,6 +506,14 @@ function photoDialog(files=[],time=null,description='',draftId=null,entry=null){
   const form=$('dialog form')
   const input=form.querySelector('input')
   const notes=form.elements.description
+  const samples=form.querySelector('select')
+  samples.onchange=()=>{
+    if(!samples.value)return
+    notes.value=samples.value
+    samples.value=''
+    notes.dispatchEvent(new Event('input'))
+    notes.focus()
+  }
   const analyze=form.querySelector('[type=submit]')
   const settingsButton=form.querySelector('#scan-settings')
   const saveDraft=form.querySelector('#save-draft')

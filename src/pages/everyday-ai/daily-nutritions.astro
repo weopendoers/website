@@ -1,106 +1,741 @@
 ---
+import SnackComparison from "../../components/SnackComparison.astro";
 import Base from "../../layouts/Base.astro";
-import { featurePages } from "../../everyday";
+import {
+  featurePages,
+  nutritionDate,
+  nutritionMedia as media,
+  nutritionPath,
+} from "../../everyday";
 import { externalLinkAttributes } from "../../links.mjs";
 
-const page = featurePages["/everyday-ai/daily-nutritions/"];
+const page = featurePages[nutritionPath];
 const demo = "/demos/daily-nutritions/demo.html";
 const repo = "https://github.com/weopendoers/daily-nutritions";
-const revision = "1d19c854c0bf77669439d8e50c55204e21500f98";
+const revision = "715272c6dd4971b9064c9af6ab58dff3b920b739";
 const source = `${repo}/tree/${revision}`;
 const userGuide = `${repo}/blob/${revision}/docs/user-guide.md`;
 const reproduction = `${repo}/blob/${revision}/docs/reproduce.md`;
 ---
 
-<Base title={page.title} description={page.summary}>
-  <section class="wrap section">
-    <div class="case-intro">
-      <div class="prose">
-        <a href="/everyday-ai/">{featurePages["/everyday-ai/"].title}</a>
-        <p class="eyebrow">Health &amp; Well-being · Food &amp; Nutrition</p>
-        <h1>{page.title}</h1>
-        <p class="lead">{page.summary}</p>
-        <div class="actions">
-          <a class="button" href={demo}>
-            Try with example meals
-          </a>
-          <a class="textlink" href={source} {...externalLinkAttributes(source)}>
-            Source code
-          </a>
+<Base
+  title={page.title}
+  description={page.summary}
+  type="article"
+  imageAlt="Meet Daily Nutritions. The desktop journal and a mobile fiber chart."
+>
+  <article class="launch wrap">
+    <header class="headline">
+      <p class="byline">
+        <time datetime={nutritionDate.toISOString()}>
+          {nutritionDate.toLocaleDateString("en-US", {
+            dateStyle: "long",
+            timeZone: "UTC",
+          })}
+        </time>
+        <span aria-hidden="true">·</span>
+        <a href="/everyday-ai/">EverydayAI</a>
+      </p>
+      <h1>
+        Meet <span>Daily Nutritions</span>
+      </h1>
+      <p class="deck">Understand what you eat, one meal at a time.</p>
+      <a class="button" href={demo}>
+        Try the demo <span aria-hidden="true">→</span>
+      </a>
+    </header>
+
+    <figure class="film">
+      <div class="player">
+        <video
+          width="1920"
+          height="1080"
+          controls
+          playsinline
+          preload="none"
+          poster={media + "/poster.webp"}
+          aria-label="Daily Nutritions walkthrough with fictional meals, 45 seconds, instrumental music"
+        >
+          <source src={media + "/walkthrough.mp4"} type="video/mp4" />
+          <a href={media + "/walkthrough.mp4"}>Watch the walkthrough</a>
+        </video>
+        <button
+          class="watch"
+          type="button"
+          hidden
+          aria-label="Play the 45-second walkthrough with music"
+        >
+          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+            <path fill="currentColor" d="M4 2 18 10 4 18Z" />
+          </svg>
+          <span class="watch-label">Watch the demo</span>{" "}
+          <span class="duration">0:45</span>
+        </button>
+      </div>
+      <figcaption>
+        Try 90 days of fictional meals. The demo uses preset estimates and makes
+        no AI requests.
+      </figcaption>
+      <details>
+        <summary>Video transcript</summary>
+        <p>
+          Instrumental music plays throughout. Daily Nutritions opens on a day
+          with three meals. Choose Log food, then Estimate from text or photos.
+          Select Apple and peanut butter. Analyze opens an editable sample with
+          190 calories and 5 grams of fiber. Save it to bring the day’s total to
+          1,660 calories. Search Food log for lentil soup. Open the fiber
+          explanation, then compare seven and thirty days in Trends. Health
+          summaries looks back at yesterday. Goal lets you write a personal
+          reminder.
+        </p>
+      </details>
+    </figure>
+
+    <section>
+      <h2>What did you eat yesterday?</h2>
+      <p>
+        Lentil soup for lunch. Maybe a slice of toast with breakfast. You can
+        probably picture the meals. But how much fiber did they add up to? And
+        was yesterday a typical day?
+      </p>
+      <p>
+        It’s easy to jot down “lentil soup.” Looking up the ingredients,
+        estimating the portions, and entering a dozen numbers takes a little
+        longer. By the time you’ve cleared the table, you’ve probably moved on.
+      </p>
+      <p>
+        We built Daily Nutritions so you can start with the part you remember.
+        Describe a meal, check an AI-generated draft, and see how it fits into
+        your day. A week later, you can still trace a change in the chart back
+        to the bowl on your table.
+      </p>
+    </section>
+
+    <section>
+      <h2>From a sentence to a food journal</h2>
+      <p>Take a snack you might eat between meetings.</p>
+      <blockquote>
+        “A medium apple and a tablespoon of peanut butter.”
+      </blockquote>
+      <p>
+        In the original local app, you can type that sentence, add a photo, or
+        do both. Codex drafts a journal entry with the food, a description, and
+        estimated nutrient values. You decide what goes into the record.
+      </p>
+      <p>
+        That tablespoon matters. Was it level or heaped? Did you finish the
+        apple? A photo might give a good view of the plate and miss the second
+        spoonful entirely. You can correct the entry, check a value against the
+        label on the jar, or leave a field blank if you don’t know.
+      </p>
+      <p>
+        You can try the same review step in the public demo. Open{" "}
+        <strong>Log food</strong>, choose{" "}
+        <strong>Estimate from text or photos</strong>, and pick{" "}
+        <strong>Apple and peanut butter</strong> from the sample menu. Select{" "}
+        <strong>Analyze</strong> to see the editable draft.
+      </p>
+    </section>
+    <figure class="example">
+      <div class="stage pair">
+        <img
+          src={media + "/describe.webp"}
+          width="608"
+          height="535"
+          alt="The example meal description filled in before selecting Analyze."
+        />
+        <div>
+          <p class="step">Review the estimate</p>
+          <img
+            src={media + "/estimate.webp"}
+            width="604"
+            height="260"
+            alt="Editable sample values include 190 kcal, 4 g of protein, and 5 g of fiber."
+          />
         </div>
       </div>
-      <img
-        src="/demos/daily-nutritions/shared/harvest.svg"
-        width="440"
-        height="280"
-        alt=""
-      />
-    </div>
-    <div class="prose case-details">
-      <h2>Try one journal entry</h2>
+      <figcaption>
+        The demo matches keywords to 18 fictional examples. It doesn’t analyze
+        photos or adjust for portions.
+      </figcaption>
+    </figure>
+
+    <section id="compare-snacks">
+      <h2>More than counting calories</h2>
       <p>
-        From Overview, choose <strong>Log food</strong>, then choose
-        <strong>Estimate from text or photos</strong>. Enter a fictional meal
-        description, choose Analyze, and adjust a value before saving. Check
-        what changes in the daily totals and the Trends view. Reset the demo to
-        start again.
+        Save the sample and watch the totals change. The apple and peanut butter
+        bring the day from 1,470 to 1,660 calories and from 34 to 39 grams of
+        fiber. What if you’d reached for carrots and hummus instead?
       </p>
-      <h2>Where AI helps</h2>
+    </section>
+    <SnackComparison />
+    <section>
       <p>
-        The original local app uses Codex to turn a meal description or photos
-        into a draft nutrient estimate you can review. The demo uses a
-        prewritten estimate to show that step. Its values are illustrative.
+        In <strong>Overview</strong>, you can see the day’s meals alongside
+        protein, carbohydrates, fat, and other nutrients. Tap fiber to read a
+        short explanation in English or Chinese. If a number looks surprising,
+        open the meal that caught your eye and check what was recorded.
       </p>
-      <h2>Use and reproduce the app</h2>
+    </section>
+    <figure>
+      <div class="stage">
+        <picture>
+          <source
+            media="(max-width: 38rem)"
+            width="390"
+            height="844"
+            srcset={media + "/phone.webp"}
+          />
+          <img
+            src={media + "/four.webp"}
+            width="1280"
+            height="960"
+            alt="Overview after saving the snack shows four entries and 1,660 kcal."
+          />
+        </picture>
+      </div>
+      <figcaption>
+        Overview with the apple and peanut butter saved. Select any screenshot
+        to see the details.
+      </figcaption>
+    </figure>
+
+    <section>
+      <h2>Was yesterday typical?</h2>
+      <p>
+        Open <strong>Trends</strong>, switch the metric to fiber, and choose{" "}
+        <strong>30D</strong>. Look at the tallest bars. What did those days have
+        in common?
+      </p>
+      <p>
+        Select a bar to return to that day. In this example, the chickpea grain
+        bowl alone accounts for 15 grams of the 39 grams of fiber logged today.
+        The apple and peanut butter account for another five. You can follow the
+        number all the way back to lunch and a snack.
+      </p>
+    </section>
+    <figure>
+      <div class="stage">
+        <picture>
+          <source
+            media="(max-width: 38rem)"
+            width="390"
+            height="844"
+            srcset={media + "/phone-trends.webp"}
+          />
+          <img
+            src={media + "/trends.webp"}
+            width="1280"
+            height="748"
+            alt="A 30-day fiber chart with a daily average of 29.07 grams and a high of 39 grams in the example journal."
+          />
+        </picture>
+      </div>
+      <figcaption>
+        Choose a day in Trends to see the meals behind the bar.
+      </figcaption>
+    </figure>
+    <section>
+      <p>
+        Sometimes you remember the food and forget the date. Try searching for
+        “lentil” in <strong>Food log</strong>. You’ll find the soup from
+        yesterday, along with the other times it appeared in the journal. Each
+        entry keeps its ingredient notes, so you can revisit what went into the
+        bowl.
+      </p>
+      <p>
+        There’s a limit to what the chart can tell you. A low bar could mean you
+        forgot to log dinner. Checking the entries underneath it can change how
+        you read the whole week.
+      </p>
+    </section>
+
+    <figure>
+      <div class="stage log">
+        <picture>
+          <source
+            media="(max-width: 38rem)"
+            width="390"
+            height="844"
+            srcset={media + "/phone-soup.webp"}
+          />
+          <img
+            src={media + "/soup.webp"}
+            width="1280"
+            height="684"
+            alt="Food log filtered to show the days with lentil soup."
+          />
+        </picture>
+      </div>
+      <figcaption>Search by food or ingredient to find past meals.</figcaption>
+    </figure>
+    <section>
+      <h2>Set a goal you can revisit</h2>
+      <p>
+        Maybe you want to know how often you eat beans or whole grains. Write
+        that down in <strong>Goal</strong>. You can keep it in plain language,
+        or set daily targets for individual nutrients if you already have
+        amounts in mind.
+      </p>
+      <p>
+        In <strong>Health summaries</strong>, open yesterday’s example and
+        expand the goal that was in place at the time. The summary points to a
+        specific food you can check in the log. In this case, it’s the lentil
+        soup again.
+      </p>
+    </section>
+    <figure class="phones">
+      <div class="stage">
+        <img
+          src={media + "/phone-goal.webp"}
+          width="390"
+          height="844"
+
+          alt="Goal with a reminder to include beans or whole grains and a link to edit daily targets."
+        />
+        <img
+          src={media + "/phone-reports.webp"}
+          width="390"
+          height="844"
+
+          alt="Yesterday’s fictional summary identifies lentil soup as a source of fiber."
+        />
+      </div>
+      <figcaption>
+        Set a goal and revisit it beside a sample summary. The demo reports are
+        snapshots of the starting journal.
+      </figcaption>
+    </figure>
+
+    <section>
+      <h2>Built with AI, for everyday life</h2>
+      <p>
+        AI played two roles in Daily Nutritions. A coding agent helped build the
+        journal itself. In the local app, Codex also helps with the day-to-day
+        work of turning a description or a photo into a draft.
+      </p>
+      <p>
+        Once you have the code, you can change the questions the journal helps
+        you ask. Say you often cook the same three lunches. You could ask a
+        coding agent to add a way to pin those lunches so they’re always one tap
+        away. Try it with the fictional journal first and check that the totals
+        still add up.
+      </p>
+      <p>
+        That’s the idea behind <a href="/everyday-ai/">EverydayAI</a>. Start
+        with a small task you know well. Build something you can check. Share
+        enough of the work for someone else to adapt it to their own routine.
+      </p>
+    </section>
+
+    <section class="closing">
+      <h2>Try it yourself</h2>
+      <p>
+        Explore the journal in your browser without an account. Use fictional
+        inputs. Your changes stay in this tab and disappear when you reload. The
+        demo does not upload your meals or photos. You can export the example
+        entries as JSON from the settings menu.
+      </p>
+      <div class="actions">
+        <a class="button" href={demo}>
+          Try the demo <span aria-hidden="true">→</span>
+        </a>
+        <a class="textlink" href={source} {...externalLinkAttributes(source)}>
+          View on GitHub ↗
+        </a>
+      </div>
       <p>
         The{" "}
         <a href={userGuide} {...externalLinkAttributes(userGuide)}>
           user guide
         </a>{" "}
-        covers all five tabs. The{" "}
+        covers all five tabs. To run the public edition yourself, give your
+        coding agent the{" "}
         <a href={reproduction} {...externalLinkAttributes(reproduction)}>
           reproduction guide
-        </a>{" "}
-        includes exact setup and verification steps.
+        </a>
+        . It includes the setup commands and checks for the fictional journal.
+        The public code runs without an AI service or API key.
       </p>
-      <h2>What the demo stores</h2>
-      <p>
-        The demo starts with fictional meals and runs in your browser. Edits
-        clear when you reload the page. It makes no AI requests or uploads.
+      <p class="note">
+        Nutrition estimates can be wrong. The sample values are illustrative and
+        the journal does not provide medical advice.
       </p>
-    </div>
-  </section>
+      <a class="textlink" href="/everyday-ai/">
+        Explore EverydayAI →
+      </a>
+    </section>
+    <dialog id="image-viewer" aria-label="Full-size screenshot">
+      <form method="dialog">
+        <button type="submit" aria-label="Close screenshot" autofocus>
+          Close ×
+        </button>
+      </form>
+      <div class="image-scroll">
+        <img alt="" />
+      </div>
+    </dialog>
+  </article>
 </Base>
 
-<style>
-  .case-intro {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 25rem);
-    gap: 2rem;
-    align-items: center;
+<script>
+  const viewer = document.querySelector<HTMLDialogElement>("#image-viewer");
+  const expanded = viewer?.querySelector("img");
+  if (viewer && expanded && typeof viewer.showModal === "function") {
+    for (const image of document.querySelectorAll<HTMLImageElement>(
+      ".stage img",
+    )) {
+      const target = image.closest("picture") ?? image;
+      const zoom = document.createElement("button");
+      zoom.type = "button";
+      zoom.className = "open-image";
+      zoom.setAttribute("aria-label", "Enlarge screenshot. " + image.alt);
+      zoom.setAttribute("aria-haspopup", "dialog");
+      target.replaceWith(zoom);
+      zoom.append(target);
+      zoom.addEventListener("click", () => {
+        expanded.alt = image.alt;
+        expanded.width = image.naturalWidth;
+        expanded.height = image.naturalHeight;
+        expanded.src = image.currentSrc || image.src;
+        viewer.showModal();
+        viewer.querySelector(".image-scroll")?.scrollTo(0, 0);
+      });
+    }
+    viewer.addEventListener("click", (event) => {
+      if (event.target === viewer || event.target === expanded) viewer.close();
+    });
   }
+  const video = document.querySelector<HTMLVideoElement>(".player video");
+  const play = document.querySelector<HTMLButtonElement>(".watch");
+  if (video && play && video.canPlayType("video/mp4")) {
+    video.controls = false;
+    play.hidden = false;
+    video.addEventListener(
+      "click",
+      () => {
+        if (!video.controls) play.click();
+      },
+      { once: true },
+    );
+    play.addEventListener("click", () => {
+      play.hidden = true;
+      video.controls = true;
+      video.focus({ preventScroll: true });
+      video.scrollIntoView({ block: "center", inline: "nearest" });
+      video.play().catch(() => {
+        if (video.paused) play.hidden = false;
+      });
+    });
+  }
+</script>
 
-  .case-intro img {
+<style>
+  .launch {
+    max-width: 78rem;
+    padding-block: clamp(3rem, 5vw, 5rem) var(--space);
+  }
+  #compare-snacks {
+    scroll-margin-block-start: 2rem;
+  }
+  .headline {
+    text-align: center;
+  }
+  .byline {
+    display: flex;
+    gap: 0.7rem;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.96rem;
+    color: var(--muted);
+    margin-bottom: 1.25rem;
+  }
+  .byline a {
+    font-weight: 680;
+    text-decoration: none;
+  }
+  .byline a:hover {
+    text-decoration: underline;
+  }
+  h1 {
+    font-size: clamp(2.85rem, 5.7vw, 5.25rem);
+    font-weight: 660;
+    margin-bottom: 0.3em;
+  }
+  h1 span {
+    display: inline-block;
+  }
+  @media (min-width: 60rem) and (max-height: 49rem) {
+    .launch {
+      padding-top: 2.15rem;
+    }
+    .headline h1 {
+      font-size: 3.9rem;
+    }
+    .headline .byline,
+    .headline .deck {
+      margin-bottom: 1rem;
+    }
+    .launch .film {
+      margin-top: 1.7rem;
+      max-width: 58rem;
+    }
+  }
+  @media (max-width: 38rem) {
+    .headline h1 {
+      font-size: clamp(2rem, 10.8vw, 2.95rem);
+    }
+    .watch-label {
+      display: none;
+    }
+    .watch:not([hidden]) .duration {
+      font-size: 1rem;
+    }
+  }
+  .deck {
+    font-size: clamp(1.16rem, 2vw, 1.6rem);
+    line-height: 1.35;
+    text-wrap: balance;
+  }
+  .button {
+    border-radius: 2rem;
+    padding: 0.68rem 1.35rem;
+  }
+  section,
+  figcaption,
+  details {
+    max-width: 42.5rem;
+    margin-inline: auto;
+  }
+  section {
+    font-size: clamp(1.08rem, 1.5vw, 1.21rem);
+    line-height: 1.7;
+  }
+  section + section,
+  .closing {
+    margin-top: 3.5rem;
+  }
+  h2 {
+    font-size: clamp(1.9rem, 3vw, 2.55rem);
+    line-height: 1.13;
+    margin-bottom: 0.6em;
+    letter-spacing: -0.034em;
+  }
+  blockquote {
+    font-size: clamp(1.45rem, 2.6vw, 2rem);
+    line-height: 1.35;
+    font-weight: 580;
+    color: var(--green);
+    letter-spacing: -0.02em;
+    margin: 1em 0;
+    padding-left: 1em;
+    border-left: 3px solid #a6c79a;
+  }
+  figure {
+    margin: clamp(2rem, 4vw, 3.3rem) auto clamp(3rem, 6vw, 5rem);
+    max-width: 65rem;
+  }
+  .film {
+    margin-top: clamp(1.8rem, 3.3vw, 2.8rem);
+  }
+  video,
+  img {
+    display: block;
     width: 100%;
     height: auto;
   }
-
-  .case-intro .eyebrow {
-    margin-top: 1.3rem;
+  .player {
+    position: relative;
+    border-radius: 1.25rem;
+    background: #e2eedc;
   }
-
-  .case-details {
-    margin-top: 2.75rem;
+  video {
+    border-radius: inherit;
   }
-
-  @media (max-width: 48rem) {
-    .case-intro {
-      grid-template-columns: 1fr;
-      gap: 1rem;
+  video:not([controls]) {
+    cursor: pointer;
+  }
+  .watch:not([hidden]) {
+    display: flex;
+    gap: 0.65rem;
+    align-items: center;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    background: #132c23f7;
+    white-space: nowrap;
+    border: 1px solid #ffffff70;
+    font: 650 clamp(0.92rem, 1.5vw, 1.12rem)/1 var(--body);
+    border-radius: 3rem;
+    cursor: pointer;
+    padding: 1rem 1.3rem;
+    box-shadow: 0 0.5rem 2rem #14322240;
+  }
+  .watch:hover {
+    background: var(--green);
+  }
+  .watch .duration {
+    font-size: 0.88em;
+    color: #d7eaca;
+    font-variant-numeric: tabular-nums;
+  }
+  .watch:focus-visible,
+  video:focus-visible {
+    outline: 3px solid #a34b22;
+    outline-offset: 4px;
+  }
+  figcaption,
+  details,
+  .note {
+    font-size: 0.96rem;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+  figcaption {
+    margin-top: 1rem;
+    text-align: center;
+    text-wrap: pretty;
+  }
+  details {
+    margin-top: 0.6rem;
+  }
+  summary {
+    cursor: pointer;
+    text-align: center;
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+  details p {
+    margin-top: 1rem;
+  }
+  .stage {
+    padding: clamp(1rem, 4vw, 3.75rem);
+    border-radius: 1.25rem;
+    background: linear-gradient(135deg, #d7e9d8, #ecf0da 78%, #ffedce);
+  }
+  .stage img {
+    border-radius: 0.85rem;
+    box-shadow: 0 0.75rem 2.5rem #1f43201c;
+  }
+  .pair,
+  .phones .stage {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: clamp(1rem, 3.6vw, 3rem);
+  }
+  .pair {
+    background: #f5e8d4;
+  }
+  .log {
+    background: #f5e8d4;
+  }
+  .stage :global(.open-image) {
+    border: 0;
+    padding: 0;
+    width: 100%;
+    display: block;
+    border-radius: 1rem;
+    background: none;
+    cursor: zoom-in;
+  }
+  .stage :global(.open-image:focus-visible),
+  dialog button:focus-visible {
+    outline: 3px solid #a34b22;
+    outline-offset: 5px;
+  }
+  dialog {
+    width: fit-content;
+    max-width: 96vw;
+    max-height: 96dvh;
+    padding: 0;
+    border: 0;
+    border-radius: 0.9rem;
+    background: #f7f9f5;
+    color: var(--ink);
+  }
+  dialog::backdrop {
+    background: #102a23dc;
+  }
+  dialog form {
+    display: flex;
+    justify-content: flex-end;
+    padding: 0.35rem 0.8rem;
+  }
+  dialog button {
+    font: 650 1rem var(--body);
+    background: none;
+    cursor: pointer;
+    border: 0;
+    color: var(--green);
+    padding: 0.6rem;
+  }
+  .image-scroll {
+    max-height: calc(94dvh - 3.5rem);
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  .image-scroll img {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    cursor: zoom-out;
+  }
+  @media (max-width: 50rem) {
+    .image-scroll img {
+      max-width: none;
+      width: min(140vw, 60rem);
     }
-
-    .case-intro img {
-      max-width: 20rem;
+  }
+  :global(body:has(#image-viewer[open])) {
+    overflow: hidden;
+  }
+  .step {
+    font-size: clamp(1.2rem, 2.2vw, 1.6rem);
+    font-weight: 650;
+    letter-spacing: -0.02em;
+  }
+  .phones .stage {
+    background: #e2eee8;
+    grid-template-columns: repeat(2, minmax(0, 19rem));
+    justify-content: center;
+  }
+  .phones img {
+    border-radius: 1.7rem;
+    border: 4px solid white;
+  }
+  .closing {
+    border-top: var(--rule);
+    padding-top: 3rem;
+  }
+  .actions {
+    margin-block: 1.75rem;
+    font-size: 1rem;
+  }
+  @media (max-width: 38rem) {
+    .pair,
+    .phones .stage {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.5rem;
+    }
+    .stage img {
+      max-width: 22rem;
+      margin-inline: auto;
+    }
+    .player,
+    .stage {
+      border-radius: 0.8rem;
+    }
+    .watch:not([hidden]) {
+      padding: 0.82rem 1rem;
+    }
+    .byline {
+      font-size: 0.9rem;
+    }
+    .step {
+      margin-bottom: 0.6rem;
     }
   }
 </style>

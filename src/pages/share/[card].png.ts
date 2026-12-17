@@ -16,6 +16,29 @@ export const getStaticPaths = async () =>
 
 export const GET: APIRoute = async ({ params, props }) => {
   if (params.card === "2027") return renderCampaignArt("social");
+  if (params.card === "everyday-ai--daily-nutritions") {
+    const preview = await sharp("public/media/daily-nutritions/poster.webp")
+      .resize(1536)
+      .png()
+      .toBuffer();
+    const base = new TextEncoder()
+      .encode(`<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1260">
+      <rect width="2400" height="1260" fill="#193a30"/>
+      <g font-family="sans-serif" fill="#fcfaf2" font-weight="bold">
+        <text x="110" y="186" font-size="56">OpenDoers</text>
+        <text x="110" y="510" font-size="64" fill="#fad197">Meet</text>
+        <text x="100" y="672" font-size="145">Daily</text>
+        <text x="100" y="830" font-size="145">Nutritions</text>
+        <text x="110" y="1110" font-size="48" fill="#d5e3c3">EverydayAI</text>
+      </g></svg>`);
+    const card = await sharp(base)
+      .composite([{ input: preview, left: 864, top: 198 }])
+      .png()
+      .toBuffer();
+    return new Response(Uint8Array.from(card), {
+      headers: { "content-type": "image/png" },
+    });
+  }
   const title = String(props.title);
   const section = String(props.section);
   const lines: string[] = [];

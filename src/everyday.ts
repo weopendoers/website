@@ -15,7 +15,7 @@ export const featurePages = {
   [nutritionPath]: {
     title: "Meet Daily Nutritions",
     summary:
-      "What did you eat yesterday? Follow one snack from a simple description to a month of nutrition trends in an AI-assisted food journal.",
+      "Snap a meal photo, review the draft, and see how your meals add up over time in this AI-assisted food journal.",
     section: everydayAIName,
   },
   "/2027/": {

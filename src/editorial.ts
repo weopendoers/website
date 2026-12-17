@@ -27,6 +27,9 @@ export const library = {
   },
 } as const;
 export type Library = keyof typeof library;
+
+// Keep archived libraries available in source for future editorial use.
+export const publicLibraries: readonly Library[] = ["blogs"];
 export const published = async (collection: Library) =>
   (await getCollection(collection, ({ data }) => !data.draft)).sort(
     (a, b) => b.data.date.getTime() - a.data.date.getTime(),
@@ -89,7 +92,7 @@ export async function publicPages() {
       keywords: "",
     })),
   ];
-  for (const collection of Object.keys(library) as Library[]) {
+  for (const collection of publicLibraries) {
     const section =
       collection === "resources" ? "Playbooks" : library[collection].title;
     pagesOnSite.push({

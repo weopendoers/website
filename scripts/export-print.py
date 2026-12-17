@@ -12,8 +12,8 @@ from reportlab.lib.styles import ParagraphStyle
 from reportlab.platypus import Paragraph, SimpleDocTemplate
 
 root = Path(__file__).resolve().parents[1]
-output = root / "public" / "print"
-output.mkdir(parents=True, exist_ok=True)
+public_print = root / "public" / "print"
+archived_print = root / "archive" / "print"
 origin = "https://weopendoers.org/"
 green = colors.HexColor("#173d29")
 ink = colors.HexColor("#182622")
@@ -61,7 +61,8 @@ def page_frame(canvas, document, label, url):
     canvas.restoreState()
 
 
-def export(path, url):
+def export(path, url, output):
+    output.mkdir(parents=True, exist_ok=True)
     data, body = published_content(path)
     playbook = data.get("playbook")
     label = f"OPENDOERS PLAYBOOK {playbook['number']:03d}" if playbook else "OPENDOERS STARTER KIT"
@@ -94,8 +95,8 @@ def export(path, url):
     document.build(story, onFirstPage=render_frame, onLaterPages=render_frame)
 
 
-export(root / "src/content/starter-kit.md", urljoin(origin, "starter-kit/"))
+export(root / "src/content/starter-kit.md", urljoin(origin, "starter-kit/"), public_print)
 for path in sorted((root / "src/content/resources").glob("*.md")):
     data, _ = published_content(path)
     if data.get("draft") is False and data.get("playbook"):
-        export(path, urljoin(origin, f"resources/{path.stem}/"))
+        export(path, urljoin(origin, f"resources/{path.stem}/"), archived_print)

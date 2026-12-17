@@ -2,7 +2,7 @@
 import { externalLinkAttributes } from "../links.mjs";
 import "@fontsource-variable/dm-sans/wght.css";
 import "../styles/site.css";
-import { navigation, site } from "../site";
+import { everydayAIName, navigation, site } from "../site";
 import { shareImageFor, shareImageSize } from "../social";
 interface Props {
   title: string;
@@ -171,8 +171,7 @@ const structuredData = {
           <nav aria-label="Explore" class="foot-group">
             <h2>Explore</h2>
             <a href="/about/">About</a>
-            <a href="/resources/">Learn</a>
-            <a href="/projects/">Our Work</a>
+            <a href="/everyday-ai/">{everydayAIName}</a>
             <a href="/blogs/">Blogs</a>
             <a href="/starter-kit/">Starter Kit</a>
           </nav>

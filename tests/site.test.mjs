@@ -21,9 +21,7 @@ const decodeHtml = (value) =>
 const primaryPages = [
   "/",
   "/about/",
-  "/projects/",
   "/blogs/",
-  "/resources/",
   "/get-involved/",
   "/contact/",
   "/privacy/",
@@ -48,6 +46,32 @@ const pages = new Map(
     ]),
   ),
 );
+
+test("archived libraries are absent from the website and its search index", async () => {
+  const archiveRoute = /\/(?:projects|resources)(?:\/|["'#?])/;
+  const archiveAsset =
+    /(?:share\/(?:projects|resources)(?:--[^/]+)?\.png|print\/(?!starter-kit\.pdf$)[^/]+\.pdf)$/;
+
+  for (const [route, html] of pages) {
+    assert.doesNotMatch(route, archiveRoute);
+    assert.doesNotMatch(html, archiveRoute, route);
+    assert.doesNotMatch(
+      html,
+      />\s*(?:Our Work|Learn|Marketplace)\s*<\/a>/,
+      route,
+    );
+  }
+  assert.doesNotMatch(
+    await readFile(resolve(root, "sitemap.xml"), "utf8"),
+    archiveRoute,
+  );
+  assert.ok(
+    !(await readdir(root, { recursive: true })).some((file) =>
+      archiveAsset.test(file),
+    ),
+  );
+  assert.match(pages.get("/everyday-ai/"), /<h1[^>]*>EverydayAI<\/h1>/);
+});
 
 test("published pages are indexable and have distinct, consistent search and sharing metadata", () => {
   for (const route of primaryPages) assert.ok(pages.has(route), route);

@@ -1,11 +1,11 @@
 ---
 import Base from "../../layouts/Base.astro";
-import { library, published, type Library } from "../../editorial";
+import { library, published, publicLibraries } from "../../editorial";
 import { resourceTopics, work } from "../../site";
 import { evidence, examples } from "../../everyday";
 export const getStaticPaths = async () =>
   Promise.all(
-    (Object.keys(library) as Library[]).map(async (name) => ({
+    publicLibraries.map(async (name) => ({
       params: { library: name },
       props: { name, copy: library[name], entries: await published(name) },
     })),

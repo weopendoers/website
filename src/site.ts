@@ -31,11 +31,11 @@ export const site = {
     ],
   },
 };
+export const everydayAIName = "EverydayAI";
+
 export const navigation = [
-  ["Marketplace", "/everyday-ai/"],
+  [everydayAIName, "/everyday-ai/"],
   ["About", "/about/"],
-  ["Learn", "/resources/"],
-  ["Our Work", "/projects/"],
   ["Blogs", "/blogs/"],
   ["Get Involved", "/get-involved/"],
 ];

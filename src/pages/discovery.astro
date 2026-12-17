@@ -8,50 +8,56 @@ const page = featurePages["/discovery/"];
 
 <Base title={page.title} description={page.summary}>
   <section class="wrap inner">
-    <p class="eyebrow">Human problems first. AI second.</p>
-    <h1>Where could AI help you?</h1>
-    <p class="lead">{page.summary}</p>
-    <form id="discovery-form" class="tool-panel" hidden>
-      <label for="audience">
-        Where would you use it?
-        <select id="audience" required>
-          <option value="">Choose an area</option>
-          {resourceTopics.map(({ id, title, description }) => (
-            <option value={id} data-tip={description}>
-              {title}
-            </option>
-          ))}
-        </select>
-      </label>
-      <label for="goal">
-        What would you like to make easier?
-        <select id="goal" required>
-          <option value="">Choose a task</option>
-          {goals.map(({ id, title, tip }) => (
-            <option value={id} data-tip={tip}>
-              {title}
-            </option>
-          ))}
-        </select>
-      </label>
-      <label for="experience">
-        How much have you used AI?
-        <select id="experience">
-          {startingPoints.map(({ id, label, tip }) => (
-            <option value={id} data-tip={tip}>
-              {label}
-            </option>
-          ))}
-        </select>
-      </label>
-      <button class="button" type="submit">
-        Find a starting point
-      </button>
-      <p class="quiet">
-        Your selections stay in this browser. No account or AI service is
-        needed.
-      </p>
-    </form>
+    <div class="tools">
+      <header>
+        <p class="eyebrow">Human problems first. AI second.</p>
+        <h1>Where could AI help you?</h1>
+        <p class="lead">
+          Choose a task to get a suggestion you can try and check.
+        </p>
+      </header>
+      <form id="discovery-form" class="tool-panel" hidden>
+        <label for="audience">
+          Where would you use it?
+          <select id="audience" required>
+            <option value="">Choose an area</option>
+            {resourceTopics.map(({ id, title, description }) => (
+              <option value={id} data-tip={description}>
+                {title}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label for="goal">
+          What would you like to make easier?
+          <select id="goal" required>
+            <option value="">Choose a task</option>
+            {goals.map(({ id, title, tip }) => (
+              <option value={id} data-tip={tip}>
+                {title}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label for="experience">
+          How much have you used AI?
+          <select id="experience">
+            {startingPoints.map(({ id, label, tip }) => (
+              <option value={id} data-tip={tip}>
+                {label}
+              </option>
+            ))}
+          </select>
+        </label>
+        <button class="button" type="submit">
+          Find a starting point
+        </button>
+        <p class="quiet">
+          Your selections stay in this browser. No account or AI service is
+          needed.
+        </p>
+      </form>
+    </div>
     <section
       id="discovery-result"
       class="tool-panel discovery-result"
@@ -69,12 +75,9 @@ const page = featurePages["/discovery/"];
         using AI if it helps and you can check the output.
       </p>
     </section>
-    <div class="prose">
-      <h2>Try an example</h2>
-      <p>
-        <a href="/everyday-ai/">Explore EverydayAI examples</a>.
-      </p>
-    </div>
+    <a class="textlink" href="/everyday-ai/">
+      Try an EverydayAI example →
+    </a>
   </section>
 </Base>
 
@@ -102,3 +105,39 @@ const page = featurePages["/discovery/"];
     heading.focus();
   });
 </script>
+<style>
+  .tools {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem clamp(2rem, 6vw, 6rem);
+    align-items: start;
+    margin-bottom: 2rem;
+  }
+  .tools .tool-panel {
+    margin: 0;
+    background: var(--ink);
+    color: var(--paper);
+    border: 0;
+  }
+  .tools .quiet {
+    color: var(--pale);
+  }
+  .tools .button {
+    background: var(--pale);
+    color: var(--ink);
+  }
+  .tools .button:hover {
+    background: var(--paper);
+  }
+  .tools :focus-visible {
+    outline-color: var(--gold);
+  }
+  .tools header p:last-child {
+    margin-bottom: 0;
+  }
+  @media (max-width: 48rem) {
+    .tools {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

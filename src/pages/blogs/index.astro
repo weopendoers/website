@@ -1,0 +1,40 @@
+---
+import Base from "../../layouts/Base.astro";
+import { blogIndex, library } from "../../editorial";
+import { nutritionPath } from "../../everyday";
+const articles = await blogIndex();
+const copy = library.blogs;
+---
+
+<Base title={copy.title} description={copy.intro}>
+  <section class="wrap inner">
+    <h1>{copy.heading}</h1>
+    <div class="entry-list blog-list">
+      <ul class="entry-items" role="list">
+        {articles.map(({ title, url, date, cover }) => (
+          <li class="entry-item">
+            <p class="quiet">
+              <time datetime={date.toISOString()}>
+                {date.toLocaleDateString("en-US", {
+                  dateStyle: "long",
+                  timeZone: "UTC",
+                })}
+              </time>
+              {url === nutritionPath && " · EverydayAI"}
+            </p>
+            <a
+              class="blog-entry-link"
+              href={url}
+              aria-labelledby={url.split("/").at(-2)}
+            >
+              <h2 class="entry-title" id={url.split("/").at(-2)}>
+                {title}
+              </h2>
+              {cover && <img class="blog-preview" {...cover} />}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>

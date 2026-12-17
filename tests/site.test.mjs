@@ -29,15 +29,13 @@ const primaryPages = [
   "/brand-usage/",
   "/everyday-ai/",
   "/everyday-ai/daily-nutritions/",
-  "/2027/",
   "/discovery/",
-  "/field-lab/",
-  "/search/",
   "/starter-kit/",
 ];
 
 const routes = (await readdir(root, { recursive: true }))
   .filter((file) => file.endsWith("/index.html") || file === "index.html")
+  .filter((file) => file !== "search/index.html")
   .map((file) => "/" + file.slice(0, -"index.html".length));
 const pages = new Map(
   await Promise.all(
@@ -48,11 +46,61 @@ const pages = new Map(
   ),
 );
 
-test("archived libraries are absent from the website and its search index", async () => {
-  const mainNav = pages
+test("main navigation and compact homepage founder link", () => {
+  for (const [route, html] of pages) {
+    const nav = html.match(
+      /<nav[^>]*aria-label="Main navigation"[^>]*>(.*?)<\/nav>/s,
+    )?.[1];
+    assert.deepEqual(
+      [...nav.matchAll(/href="([^"]+)"/g)].map((match) => match[1]),
+      ["/everyday-ai/", "/blogs/", "/about/", "/get-involved/"],
+      route,
+    );
+  }
+  const founder = pages
     .get("/")
-    .match(/<nav[^>]*aria-label="Main navigation"[^>]*>(.*?)<\/nav>/s)?.[1];
-  assert.match(mainNav, /href="\/about\/"[\s\S]*href="\/everyday-ai\/"/);
+    .match(
+      /<section[^>]*aria-labelledby="founder"[^>]*>(.*?)<\/section>/s,
+    )?.[1];
+  assert.match(founder, /zhengxiang-wang.webp/);
+  assert.match(founder, /href="\/about\/#founder"/);
+  assert.equal(
+    founder
+      .replace(/<[^>]*>/g, " ")
+      .replace(/\s+/g, " ")
+      .trim(),
+    "Zhengxiang Wang Meet the founder →",
+  );
+});
+
+test("header search indexes public content without a search landing page", async () => {
+  const entries = JSON.parse(
+    await readFile(resolve(root, "search-index.json"), "utf8"),
+  );
+  assert.deepEqual(entries.map((item) => item.url).sort(), [...routes].sort());
+  assert.ok(!entries.some((item) => item.url === "/search/"));
+  const redirect = await readFile(resolve(root, "search/index.html"), "utf8");
+  assert.match(redirect, /http-equiv="refresh"/i);
+  assert.match(redirect, /\/#search/);
+  for (const html of pages.values()) {
+    assert.match(html, /id="open-search"/);
+    assert.doesNotMatch(html, /href="\/search\/"/);
+  }
+  assert.match(
+    entries.find((item) => item.url === "/about/").text,
+    /Zhengxiang Wang/,
+  );
+  assert.match(
+    entries.find((item) => item.url === "/everyday-ai/").text,
+    /peanut butter/,
+  );
+  assert.doesNotMatch(
+    JSON.stringify(entries),
+    /field-lab|\/resources\/|\/projects\/|<script/,
+  );
+});
+
+test("archived libraries are absent from the website and its search index", async () => {
   const archiveRoute = /\/(?:projects|resources)(?:\/|["'#?])/;
   const archiveAsset =
     /(?:share\/(?:projects|resources)(?:--[^/]+)?\.png|print\/(?!starter-kit\.pdf$)[^/]+\.pdf)$/;
@@ -320,7 +368,7 @@ test("generated sharing cards are unique and printable resources link to PDF fil
       );
     }
   }
-  assert.ok(cardUrls.has(origin + "/share/2027.png"));
+  assert.ok(!cardUrls.has(origin + "/share/2027.png"));
 });
 
 test("external web links open in a separate tab and internal links stay in place", () => {
@@ -340,23 +388,17 @@ test("external web links open in a separate tab and internal links stay in place
   }
 });
 
-test("the 2027 artwork is downloadable at the intended dimensions", async () => {
-  const annual = pages.get("/2027/");
-  for (const [file, width, height] of [
-    ["poster.png", 2550, 3300],
-    ["linkedin.png", 1512, 256],
-    ["sticker.png", 1800, 1800],
-  ]) {
-    assert.ok(annual.includes(`href="/2027/${file}" download`), file);
-    const png = await readFile(resolve(root, "2027", file));
-    assert.equal(png.subarray(1, 4).toString(), "PNG");
-    assert.equal(png.readUInt32BE(16), width);
-    assert.equal(png.readUInt32BE(20), height);
-  }
-  assert.match(
-    annual,
-    /<canvas id="resolution-canvas" width="2400" height="2400"/,
+test("the annual theme precedes the demo and paused pages stay private", async () => {
+  const home = pages.get("/");
+  assert.match(home, /The Year of Everyday AI[\s\S]*Daily Nutritions/);
+  const paused = /\/(?:2027|field-lab)\//;
+  for (const html of pages.values()) assert.doesNotMatch(html, paused);
+  assert.doesNotMatch(
+    await readFile(resolve(root, "sitemap.xml"), "utf8"),
+    paused,
   );
+  for (const file of await readdir(root, { recursive: true }))
+    assert.doesNotMatch("/" + file, paused);
 });
 
 test("inline links retain spaces between words in rendered prose", () => {
@@ -373,7 +415,7 @@ test("inline links retain spaces between words in rendered prose", () => {
 
 test("the product story has a single URL, accessible video and a working demo", async () => {
   const path = "/everyday-ai/daily-nutritions/";
-  for (const route of ["/", "/blogs/", "/everyday-ai/", "/search/"]) {
+  for (const route of ["/", "/blogs/", "/everyday-ai/"]) {
     assert.ok(pages.get(route).includes(`href="${path}"`), route);
   }
   const html = pages.get(path);

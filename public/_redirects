@@ -7,3 +7,6 @@
 /blogs/why-im-starting-opendoers/ /blogs/introducing-opendoers/ 301
 /share/journal.png /share/blogs.png 301
 /journal/* /blogs/:splat 301
+
+/search /#search 301
+/search/ /#search 301

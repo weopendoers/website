@@ -148,14 +148,6 @@ p {
   color: var(--green);
   margin-bottom: 1.35rem;
 }
-.dot {
-  display: inline-block;
-  width: 0.62em;
-  height: 0.62em;
-  border-radius: 50%;
-  background: var(--green);
-  margin-inline-end: 0.35em;
-}
 .hero-art {
   background: #e6eee0;
   border: var(--rule);
@@ -203,10 +195,6 @@ p {
 .textlink {
   font-weight: 750;
 }
-.belief {
-  background: var(--soft);
-  padding-block: var(--space);
-}
 .split {
   display: grid;
   grid-template-columns: 1.05fr 1fr;
@@ -229,32 +217,12 @@ p {
   padding-block: 1.25rem;
   border-block-start: var(--rule);
 }
-.values svg,
 .quiet {
   color: var(--muted);
 }
 .values h3 {
   font: 700 clamp(1.34rem, 1.16rem + 0.48vw, 1.65rem) / 1.2 var(--body);
   margin: 0.6rem 0;
-}
-.work {
-  background: var(--cream);
-}
-.work-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-.work-list li {
-  border-block-start: var(--rule);
-  padding: 0.78rem 0;
-  font-weight: 680;
-}
-.work-list li:last-child {
-  border-block-end: var(--rule);
-}
-.participate {
-  background: var(--soft);
 }
 /* Footer links have room to grow without competing with the main navigation. */
 .site-footer {
@@ -369,8 +337,7 @@ p {
 .entry-item > :last-child {
   margin-bottom: 0;
 }
-.entry-items,
-.topic-links {
+.entry-items {
   margin: 0;
   padding: 0;
   list-style: none;
@@ -434,21 +401,6 @@ p {
     min-block-size: 2lh;
   }
 }
-.topic-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-}
-.topic-links a {
-  display: block;
-  padding: 0.35rem 0.7rem;
-  border: 1px solid var(--line);
-  color: var(--green);
-  min-height: 2.15rem;
-}
-.topic-links a:hover {
-  background: var(--soft);
-}
 @media (max-width: 48rem) {
   .hero,
   .split {
@@ -490,27 +442,6 @@ p {
   margin-block-end: 1.5rem;
 }
 
-.founder-note {
-  border-block-start: var(--rule);
-  padding-block: clamp(2.65rem, 4.5vw, 4.25rem);
-}
-
-.founder-heading {
-  display: flex;
-  align-items: center;
-  gap: 0.9rem;
-}
-.founder-heading h2 {
-  font-size: clamp(1.375rem, 1.175rem + 0.7vw, 2rem);
-  line-height: 1.16;
-  letter-spacing: -0.025em;
-  margin: 0;
-}
-.founder-heading img {
-  flex: none;
-  width: clamp(3.25rem, 7vw, 5rem);
-  height: auto;
-}
 .founder-profile {
   display: grid;
   grid-template-columns: minmax(7rem, 11rem) minmax(0, 1fr);
@@ -533,36 +464,6 @@ p {
   }
 }
 
-.playbook-cover {
-  --cover: #173d29;
-  --cover-accent: #d1e5bc;
-  background: var(--cover);
-  color: var(--paper);
-}
-.playbook-cover .eyebrow,
-.playbook-cover a {
-  color: var(--cover-accent);
-}
-.annual {
-  background: var(--ink);
-  color: var(--paper);
-}
-.annual .eyebrow {
-  color: var(--gold);
-}
-.annual a {
-  color: var(--pale);
-}
-.annual a:focus-visible {
-  outline-color: var(--gold);
-}
-.annual .button {
-  background: var(--pale);
-  color: var(--ink);
-}
-.annual .button:hover {
-  background: var(--paper);
-}
 .annual-question {
   display: grid;
   grid-template-columns: clamp(4.5rem, 11vw, 9rem) minmax(0, 1fr);
@@ -576,12 +477,6 @@ p {
   width: 100%;
   height: auto;
 }
-.annual-intro-mark {
-  display: block;
-  width: min(75%, 19rem);
-  height: auto;
-  justify-self: center;
-}
 .annual-question p {
   align-self: end;
   margin: 0;
@@ -589,128 +484,10 @@ p {
   line-height: 1.28;
   font-weight: 700;
 }
-.annual-question a {
-  align-self: start;
-}
-.updates {
-  align-items: start;
-}
-.updates-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  border-block-start: var(--rule);
-}
-.updates-list li {
-  border-block-end: var(--rule);
-  padding-block: 0.9rem;
-}
-.updates-list a {
-  font-weight: 700;
-}
-.updates-list p {
-  margin: 0.25rem 0 0;
-}
-.timeline {
-  margin-block: 1.5rem;
-  padding: 0 0 0 1.25rem;
-  border-inline-start: 2px solid var(--line);
-  list-style: none;
-}
-.timeline li + li {
-  margin-top: 1.45rem;
-}
-.timeline time {
-  display: inline-block;
-  position: relative;
-  color: var(--muted);
-  font-size: 0.9rem;
-  font-weight: 700;
-}
-.timeline time::before {
-  content: "";
-  position: absolute;
-  inset-inline-start: calc(-1.25rem - 6px);
-  inset-block-start: 0.47rem;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--green);
-}
-.timeline h3 {
-  margin: 0.1rem 0 0.35rem;
-}
 .brand-preview {
   width: 100%;
   height: auto;
   border: var(--rule);
-}
-.resolution {
-  display: grid;
-  grid-template-columns: minmax(0, 36rem) minmax(0, 23rem);
-  align-items: start;
-  gap: clamp(1.2rem, 4vw, 3.5rem);
-  border-block: var(--rule);
-  margin-block: 2rem 1.25rem;
-  padding-block: clamp(1.5rem, 5vw, 3rem);
-}
-.resolution h2 {
-  font-size: clamp(1.8rem, 1.35rem + 2vw, 3.2rem);
-  text-wrap: wrap;
-}
-.resolution form label {
-  display: block;
-  font-weight: 700;
-}
-.resolution textarea {
-  display: block;
-  width: 100%;
-  min-block-size: 6rem;
-  resize: vertical;
-  margin-block: 0.35rem 0.5rem;
-  padding: 0.7rem;
-  border: 1px solid var(--muted);
-  background: white;
-  color: var(--ink);
-  font: inherit;
-}
-.resolution form p {
-  color: var(--muted);
-  font-size: 0.9rem;
-}
-.resolution .actions {
-  margin-block: 0.85rem 0.4rem;
-}
-.resolution form p:last-child {
-  margin-bottom: 0;
-}
-.resolution-preview canvas {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-.text-button {
-  border: 0;
-  background: transparent;
-  font: inherit;
-  font-weight: 750;
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-  color: var(--green);
-  padding: 0.2rem 0;
-  cursor: pointer;
-}
-@media (max-width: 48rem) {
-  .resolution {
-    grid-template-columns: 1fr;
-  }
-  .resolution-preview {
-    max-width: 23rem;
-  }
-  .annual-intro-mark {
-    width: min(55%, 12rem);
-    justify-self: start;
-  }
 }
 .tool-panel {
   max-width: 39rem;
@@ -748,96 +525,8 @@ button.button {
 .tool-panel .quiet {
   margin: 0.7rem 0 0;
 }
-.inner .discovery-result h2,
-.inner .field-note h2 {
+.inner .discovery-result h2 {
   font-size: clamp(1.28rem, 1.15rem + 0.65vw, 1.68rem);
-}
-.search-pages {
-  max-width: 65ch;
-}
-.search-pages p {
-  font-weight: 400;
-  margin: 0.3rem 0 0;
-}
-.weekly-question {
-  max-width: 36rem;
-  margin-block: 1.8rem;
-  padding-inline-start: 1rem;
-  border-inline-start: 3px solid var(--green);
-}
-.inner .weekly-question h2 {
-  font-size: 1.25rem;
-}
-.field-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
-  gap: 1rem;
-  margin-block: 2rem;
-}
-.field-note {
-  background: var(--cream);
-  border-block-start: 2px solid var(--green);
-  padding: clamp(1rem, 3vw, 2rem);
-}
-.field-note .eyebrow {
-  margin-block-end: 0.7rem;
-}
-.field-note p:last-child {
-  margin-block-end: 0;
-}
-.evidence-list {
-  margin-block: 1.2rem;
-}
-.evidence-list > div {
-  padding-block: 0.6rem;
-  border-block-start: var(--rule);
-}
-.evidence-list dd {
-  margin-inline-start: 0;
-}
-.evidence-list dt {
-  font-weight: 760;
-}
-.playbook-cover {
-  max-width: 65rem;
-  padding: clamp(1.2rem, 3.45vw, 2.8rem);
-  margin-block-end: 1.6rem;
-  border-block-start: 4px solid #f5ce93;
-}
-.inner .playbook-cover h1 {
-  font-size: clamp(2rem, 1.6rem + 1.6vw, 3.2rem);
-  max-width: 23ch;
-  overflow-wrap: anywhere;
-}
-.annual-intro h1 {
-  font-size: clamp(2.65rem, 1.9rem + 2.65vw, 4.45rem);
-  max-width: 20ch;
-  line-height: 1.08;
-}
-.annual-intro .section {
-  padding-block: clamp(2.7rem, 5vw, 5rem);
-}
-.annual-intro .lead {
-  font-size: clamp(1rem, 0.95rem + 0.42vw, 1.23rem);
-}
-.playbook-facts {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
-  gap: 1rem;
-  margin-block: 1.5rem 0.7rem;
-  border-block-start: 1px solid #759c82;
-  padding-block-start: 1rem;
-}
-.playbook-facts dt {
-  color: var(--cover-accent);
-  font-size: 0.9rem;
-}
-.playbook-facts dd {
-  margin: 0;
-  font-weight: 760;
-}
-.playbook-evidence {
-  margin: 0;
 }
 @media print {
   .masthead,
@@ -846,16 +535,14 @@ button.button {
   .screen-only {
     display: none !important;
   }
-  body,
-  .playbook-cover {
+  body {
     background: #fff;
     color: #000;
   }
   .print-document {
     padding: 0;
   }
-  .print-document h1,
-  .inner .playbook-cover h1 {
+  .print-document h1 {
     max-width: none;
     font-size: 27pt;
   }
@@ -863,27 +550,4 @@ button.button {
     break-after: avoid;
     font-size: 16pt;
   }
-  .playbook-cover {
-    padding: 0;
-    border: 0;
-  }
-  .playbook-cover :is(a, dt, .eyebrow) {
-    color: #333;
-  }
-}
-
-.launch-preview,
-.launch-preview img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 0.8rem;
-}
-.launch-preview {
-  margin-block: 1rem;
-  box-shadow: 0 12px 40px #263e2912;
-}
-.launch-preview:hover {
-  outline: 2px solid var(--green);
-  outline-offset: 4px;
 }

@@ -7,41 +7,20 @@ import {
   nutritionPath,
 } from "./everyday";
 export const library = {
-  projects: {
-    title: "Our Work",
-    heading: "Our work",
-    intro:
-      "Explore the everyday problems OpenDoers plans to investigate and the practical AI workflows we publish as the work takes shape.",
-    empty:
-      "Our first projects are still taking shape. Published case studies will show the problem, the method, the results, and enough detail for someone else to try it.",
-  },
   blogs: {
     title: "Blogs",
     heading: "Blogs",
     intro:
       "Observations, experiments, and lessons from bringing AI into everyday life.",
-    empty: "The first blog post is in preparation.",
-  },
-  resources: {
-    title: "Learn",
-    heading: "Learn by trying a task",
-    intro:
-      "Try practical AI workflows for everyday life, small business, learning, and community work. Each Playbook shows what to check and how much evidence we have.",
-    empty:
-      "The library is taking shape. Resources will say who they’re for, what you need, and how to check your results.",
   },
 } as const;
-export type Library = keyof typeof library;
-
-// Keep archived libraries available in source for future editorial use.
-export const publicLibraries: readonly Library[] = ["blogs"];
-export const published = async (collection: Library) =>
-  (await getCollection(collection, ({ data }) => !data.draft)).sort(
+export const published = async () =>
+  (await getCollection("blogs", ({ data }) => !data.draft)).sort(
     (a, b) => b.data.date.getTime() - a.data.date.getTime(),
   );
 // Launch stories live at their canonical EverydayAI URLs, including in RSS.
 export async function blogIndex() {
-  const articles = (await published("blogs")).map(({ id, data }) => ({
+  const articles = (await published()).map(({ id, data }) => ({
     url: `/blogs/${id}/`,
     title: data.title,
     summary: data.summary,
@@ -76,7 +55,7 @@ export const pages = {
     title: "Get Involved",
     heading: "Get involved",
     intro:
-      "Start with a question, a problem you notice, or something you’d like to make easier. You don’t need to be an AI expert.",
+      "Share a task, try an example, suggest a fix, or use the Starter Kit.",
   },
   contact: {
     title: "Contact",
@@ -84,7 +63,7 @@ export const pages = {
     intro:
       "OpenDoers is an independent community initiative based in the San Francisco Bay Area.",
     description:
-      "Contact OpenDoers to share an everyday problem, propose a Bay Area community partnership, or ask about contributing to our work.",
+      "Email OpenDoers with a question, a correction, or an everyday task.",
   },
   "brand-usage": {
     title: "Brand Usage",
@@ -134,26 +113,22 @@ export async function publicPages() {
           : "",
     })),
   ];
-  for (const collection of publicLibraries) {
-    const section =
-      collection === "resources" ? "Playbooks" : library[collection].title;
+  pagesOnSite.push({
+    url: "/blogs/",
+    title: library.blogs.title,
+    summary: library.blogs.intro,
+    section: "Blogs",
+    keywords: "",
+  });
+  for (const { id, data } of await published()) {
     pagesOnSite.push({
-      url: `/${collection}/`,
-      title: library[collection].title,
-      summary: library[collection].intro,
-      section,
-      keywords: library[collection].heading,
+      url: `/blogs/${id}/`,
+      title: data.title,
+      summary: data.summary,
+      section: "Blogs",
+      keywords: data.tags.join(" "),
+      shareImage: data.shareImage,
     });
-    for (const { id, data, body } of await published(collection)) {
-      pagesOnSite.push({
-        url: `/${collection}/${id}/`,
-        title: data.title,
-        summary: data.summary,
-        section,
-        keywords: body ?? "",
-        shareImage: data.shareImage,
-      });
-    }
   }
   return pagesOnSite;
 }

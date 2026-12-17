@@ -1,0 +1,99 @@
+---
+import { nutritionMedia, nutritionPath } from "../everyday";
+const { detailed = false } = Astro.props;
+---
+
+<section class="example wrap">
+  <div class="split">
+    <div>
+      <p class="eyebrow">EverydayAI · Food &amp; Nutrition</p>
+      <h2>Daily Nutritions</h2>
+      <p class="lead">How much fiber did you eat yesterday?</p>
+      <p>
+        Try a food journal with sample meals. Review a nutrient estimate and see
+        how it changes the day’s total.
+      </p>
+      <div class="actions">
+        <a class="button" href="/demos/daily-nutritions/demo.html">
+          Try the demo →
+        </a>
+        <a class="textlink" href={nutritionPath}>
+          See how it works
+        </a>
+      </div>
+    </div>
+    <img
+      src={nutritionMedia + "/preview.webp"}
+      width="1440"
+      height="810"
+      alt="Daily Nutritions showing a meal overview on desktop and a nutrient chart on mobile."
+    />
+  </div>
+  {detailed && (
+    <dl>
+      <div>
+        <dt>Ask</dt>
+        <dd>How much fiber is in an apple with peanut butter?</dd>
+      </div>
+      <div>
+        <dt>Do</dt>
+        <dd>Choose the sample snack in the demo and review the draft entry.</dd>
+      </div>
+      <div>
+        <dt>Check</dt>
+        <dd>
+          Compare the serving size with the jar label. Adjust the estimate
+          before saving.
+        </dd>
+      </div>
+    </dl>
+  )}
+</section>
+<style>
+  .split {
+    border-top: var(--rule);
+    padding-block: clamp(2.2rem, 5vw, 4.6rem);
+    grid-template-columns: 0.86fr 1.14fr;
+    gap: clamp(2rem, 4vw, 4rem);
+  }
+  .example h2 {
+    font-size: clamp(2.1rem, 3.7vw, 3.45rem);
+  }
+  .lead {
+    margin-bottom: 0.45rem;
+    font-weight: 650;
+  }
+  img {
+    width: 100%;
+    height: auto;
+  }
+  dl {
+    --angle: 105deg;
+    background: linear-gradient(var(--angle), #d6ebe7, #e4f0e9 52%, #ecf2db);
+    color: var(--ink);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding: clamp(1.5rem, 3vw, 3rem);
+    gap: 2rem;
+    margin: 0 0 var(--space);
+  }
+  dt {
+    font-weight: 750;
+    color: var(--green);
+    font-size: 1.45rem;
+    line-height: 1.2;
+  }
+  dd {
+    margin: 0.75rem 0 0;
+  }
+  @media (max-width: 48rem) {
+    .split,
+    dl {
+      grid-template-columns: 1fr;
+    }
+    dl {
+      --angle: 165deg;
+      gap: 1.3rem;
+    }
+  }
+</style>

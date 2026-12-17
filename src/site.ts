@@ -23,8 +23,6 @@ export const site = {
       height: 688,
     },
     approved: true,
-    summary:
-      "Zhengxiang Wang founded OpenDoers to help people learn what AI can do, apply it to everyday problems, and share what works.",
     biography: [
       "Zhengxiang earned a PhD in Computational Linguistics from Stony Brook University. His research examines how people and AI systems work together on tasks such as assessing writing and using conversation to identify what someone is pointing to in an image. In industry, he has worked on bringing AI to customer-facing products, including search, recommendations, and speech understanding.",
       "That background shapes how OpenDoers works. Start with a task that matters to someone, check whether AI helps, and publish enough detail that someone else can try the same approach. We’re starting with everyday needs in the San Francisco Bay Area.",
@@ -34,9 +32,9 @@ export const site = {
 export const everydayAIName = "EverydayAI";
 
 export const navigation = [
-  ["About", "/about/"],
   [everydayAIName, "/everyday-ai/"],
   ["Blogs", "/blogs/"],
+  ["About", "/about/"],
   ["Get Involved", "/get-involved/"],
 ];
 export const values = [
@@ -47,14 +45,6 @@ export const values = [
     "Share knowledge, experiences, and solutions so that others can benefit.",
   ],
 ];
-export const work = [
-  "AI for everyday life",
-  "AI for small businesses",
-  "AI for community organizations",
-  "AI literacy and practical learning",
-  "Reusable AI tools and workflows",
-];
-
 export const resourceTopics = [
   {
     id: "everyday-life",

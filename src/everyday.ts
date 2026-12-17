@@ -1,4 +1,3 @@
-import { campaign } from "./campaign";
 import { everydayAIName } from "./site";
 
 export const nutritionPath = "/everyday-ai/daily-nutritions/";
@@ -9,7 +8,7 @@ export const featurePages = {
   "/everyday-ai/": {
     title: everydayAIName,
     summary:
-      "Try practical AI tools and workflows for tasks you do in everyday life.",
+      "Try Daily Nutritions with sample meals and check a nutrient estimate.",
     section: everydayAIName,
   },
   [nutritionPath]: {
@@ -18,23 +17,11 @@ export const featurePages = {
       "Snap a meal photo, review the draft, and see how your meals add up over time in this AI-assisted food journal.",
     section: everydayAIName,
   },
-  "/2027/": {
-    title: campaign.title,
-    summary:
-      "OpenDoers’ 2027 invitation to try AI on one real task and share what you learn.",
-    section: "Everyday AI · 2027",
-  },
   "/discovery/": {
     title: "AI Discovery",
     summary:
       "Find a practical AI starting point based on what you want to make easier.",
     section: "Start with a task",
-  },
-  "/field-lab/": {
-    title: "Field Lab",
-    summary:
-      "Explore the questions OpenDoers wants to investigate and how we will judge the results.",
-    section: "OpenDoers Field Lab",
   },
   "/starter-kit/": {
     title: "OpenDoers Starter Kit",
@@ -42,42 +29,7 @@ export const featurePages = {
       "Plan a small local learning session and document what happens with a printable kit.",
     section: "Community",
   },
-  "/search/": {
-    title: "Search OpenDoers",
-    summary: "Find EverydayAI examples, blog posts, and OpenDoers pages.",
-    section: "Find a page",
-  },
 } as const;
-
-export const evidence = {
-  proposed: {
-    label: "Proposed",
-    detail: "We supply a worked example and checks you can try.",
-  },
-  tested: {
-    label: "Tested",
-    detail: "OpenDoers documented a test and its results.",
-  },
-  "field-tested": {
-    label: "Field-tested",
-    detail: "The approach was tested on a real task in its intended setting.",
-  },
-  replicated: {
-    label: "Replicated",
-    detail: "Someone independent reproduced the result.",
-  },
-  sustained: {
-    label: "Sustained",
-    detail: "Follow-up showed the approach was still useful over time.",
-  },
-} as const;
-
-export const examples = [
-  { topic: "everyday-life", slug: "turn-a-notice-into-a-checklist" },
-  { topic: "small-business", slug: "draft-a-customer-faq" },
-  { topic: "learning", slug: "check-an-ai-explanation" },
-  { topic: "community", slug: "make-an-event-checklist" },
-] as const;
 
 export const goals = [
   {
@@ -119,46 +71,3 @@ export const startingPoints = [
     tip: "Save the steps, checks, and limitations so another person can repeat the task.",
   },
 ] as const;
-
-export const fieldQuestions = [
-  {
-    id: "public-information",
-    number: 1,
-    title: "Can AI make public information easier to act on?",
-    plan: "Compare a usual read-through with an AI-assisted checklist. Count missed actions, invented details, and time spent checking.",
-  },
-  {
-    id: "small-business",
-    number: 2,
-    title: "Can a small business answer common customer questions faster?",
-    plan: "Try drafting answers from public business information. Compare staff editing time and factual corrections with the usual process.",
-  },
-  {
-    id: "first-website",
-    number: 3,
-    title: "Can a beginner build and maintain a simple website with AI?",
-    plan: "Use a shared brief and check whether the site works, whether the person can update it, and where they need help.",
-  },
-  {
-    id: "community-admin",
-    number: 4,
-    title: "Can AI reduce routine work for community organizers?",
-    plan: "Compare the usual and AI-assisted ways to prepare an event checklist using public details. Include the organizer’s review time.",
-  },
-  {
-    id: "language-access",
-    number: 5,
-    title: "Can AI help people read public information in another language?",
-    plan: "Ask fluent reviewers to check whether names, deadlines, and actions survive translation. Record what needs human review.",
-  },
-  {
-    id: "repeat-use",
-    number: 6,
-    title: "Which workflows are still useful a month later?",
-    plan: "Ask willing participants about repeat use, compare free and paid options where relevant, and record when people stop using a tool and why.",
-  },
-] as const;
-
-export function emailLink(email: string, subject: string, body: string) {
-  return `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-}

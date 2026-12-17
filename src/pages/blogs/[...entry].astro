@@ -1,0 +1,79 @@
+---
+import { externalLinkAttributes } from "../../links.mjs";
+import { render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import { published } from "../../editorial";
+import { shareImageFor } from "../../social";
+export const getStaticPaths = async () =>
+  (await published()).map((entry) => ({
+    params: { entry: entry.id },
+    props: { entry },
+  }));
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const { data } = entry;
+const sharingImage =
+  data.shareImage === false
+    ? undefined
+    : (data.shareImage ?? shareImageFor(Astro.url.pathname));
+const cover = data.cover;
+const minutes = Math.max(
+  1,
+  Math.ceil((entry.body ?? "").trim().split(/\s+/).length / 220),
+);
+const related = (await published()).filter(({ id }) =>
+  data.related.includes(id),
+);
+const date = new Intl.DateTimeFormat("en-US", {
+  dateStyle: "long",
+  timeZone: "UTC",
+}).format(data.date);
+---
+
+<Base
+  title={data.seoTitle ?? data.title}
+  description={data.seoDescription ?? data.summary}
+  image={data.shareImage}
+  imageAlt={data.shareImageAlt}
+  type="article"
+>
+  <article class="wrap inner">
+    <p class="eyebrow">
+      <a href="/blogs/">Blogs</a>
+    </p>
+    <h1>{data.title}</h1>
+    {!cover && <p class="lead">{data.summary}</p>}
+    <div class="prose">
+      <p class="quiet">
+        <time datetime={data.date.toISOString()}>{date}</time>
+        {` · ${entry.data.author} · ${minutes} min read`}
+      </p>
+      {cover && <img class="content-image article-cover" {...cover} />}
+      {entry.data.tags.length > 0 && <p>{entry.data.tags.join(" · ")}</p>}
+      <Content />
+      {sharingImage && (
+        <p class="actions screen-only">
+          <a
+            href={sharingImage}
+            {...externalLinkAttributes(sharingImage)}
+            download
+          >
+            Download sharing card
+          </a>
+        </p>
+      )}
+      {related.length > 0 && (
+        <>
+          <h2>Related articles</h2>
+          <ul>
+            {related.map(({ id, data: article }) => (
+              <li>
+                <a href={`/blogs/${id}/`}>{article.title}</a>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+    </div>
+  </article>
+</Base>

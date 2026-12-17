@@ -1,126 +1,37 @@
 ---
 import Base from "../../layouts/Base.astro";
-import { featurePages, nutritionPath, nutritionMedia } from "../../everyday";
-
+import Example from "../../components/Example.astro";
+import { featurePages } from "../../everyday";
 const page = featurePages["/everyday-ai/"];
-const categories = [
-  {
-    title: "Health & Well-being",
-    description: "Food and nutrition, sleep, movement, and health records.",
-    example: featurePages[nutritionPath],
-  },
-  {
-    title: "Learning & Skills",
-    description: "Practice a language, study a topic, or learn a new skill.",
-  },
-  {
-    title: "Work & Small Business",
-    description:
-      "Write, organize meetings, work with spreadsheets, and handle recurring tasks.",
-  },
-  {
-    title: "Home & Daily Life",
-    description: "Cook, shop, plan a trip, or manage a household routine.",
-  },
-  {
-    title: "Community & Services",
-    description:
-      "Find local resources, organize volunteers, or prepare for an appointment.",
-  },
-];
 ---
 
 <Base title={page.title} description={page.summary}>
-  <section class="wrap section">
-    <div class="prose">
-      <h1>{page.title}</h1>
-      <p class="lead">{page.summary}</p>
-    </div>
-    <div class="categories">
-      {categories.map(({ title, description, example }) => (
-        <section class:list={["category", { featured: example }]}>
-          <h2>{title}</h2>
-          <p>{description}</p>
-          {example && (
-            <a class="example" href={nutritionPath}>
-              <img
-                src={nutritionMedia + "/preview.webp"}
-                width="1440"
-                height="810"
-                alt=""
-              />
-              <span>
-                <strong>{example.title}</strong>
-                <span>{example.summary}</span>
-              </span>
-            </a>
-          )}
-        </section>
-      ))}
-    </div>
-  </section>
+  <header class="wrap intro">
+    <h1>{page.title}</h1>
+    <p class="lead">
+      Try an everyday task with sample data. See what AI can suggest and what
+      you still need to check.
+    </p>
+  </header>
+  <Example detailed />
 </Base>
-
 <style>
-  .categories {
+  .intro {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
     gap: 1rem;
-    margin-top: 2rem;
+    padding-block: clamp(2.7rem, 6vw, 5rem);
   }
-
-  .category {
-    padding: clamp(1rem, 3vw, 2rem);
-    border: 1px solid #dce7dc;
-    border-radius: 0.75rem;
-  }
-
-  .category h2 {
-    margin: 0 0 0.4rem;
-    font-size: clamp(1.35rem, 2vw, 1.7rem);
-  }
-
-  .category p {
+  .intro h1,
+  .intro p {
     margin: 0;
   }
-
-  .featured {
-    grid-column: 1 / -1;
-    background: #eff6ed;
+  .intro h1 {
+    font-size: clamp(2.7rem, 5vw, 4.3rem);
   }
-
-  .example {
-    display: grid;
-    grid-template-columns: 1.15fr 1fr;
-    align-items: center;
-    gap: clamp(1rem, 4vw, 3rem);
-    margin-top: 1.2rem;
-    text-decoration: none;
-    color: inherit;
-  }
-
-  .example strong,
-  .example span span {
-    display: block;
-  }
-
-  .example img {
-    width: 100%;
-    height: auto;
-    border-radius: 0.65rem;
-  }
-  .example strong {
-    font-size: clamp(1.45rem, 2.8vw, 2.3rem);
-    line-height: 1.1;
-    margin-bottom: 0.8rem;
-    text-decoration: underline;
-    text-underline-offset: 0.18em;
-    text-decoration-thickness: 1px;
-  }
-
-  @media (max-width: 40rem) {
-    .categories,
-    .example {
+  @media (max-width: 48rem) {
+    .intro {
       grid-template-columns: 1fr;
     }
   }

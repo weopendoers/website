@@ -1,6 +1,5 @@
 import type { APIRoute } from "astro";
 import sharp from "sharp";
-import { renderCampaignArt } from "../../campaign-art";
 import { publicPages } from "../../editorial";
 import { shareImageFor, shareImageSize } from "../../social";
 import { site } from "../../site";
@@ -17,7 +16,6 @@ export const getStaticPaths = async () =>
     }));
 
 export const GET: APIRoute = async ({ params, props }) => {
-  if (params.card === "2027") return renderCampaignArt("social");
   if (params.card === "everyday-ai--daily-nutritions") {
     const preview = await sharp("public/media/daily-nutritions/poster.webp")
       .resize(1536)

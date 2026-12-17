@@ -43,16 +43,5 @@ sprout export.
 ## The Year of Everyday AI
 
 The campaign uses a distinct growing sprout with orbit lines and a gold seed.
-The shared source is `public/brand/everyday-ai.svg` and the colors are in
-`src/campaign.ts`. The production build generates a 2400 × 1260 social card,
-2550 × 3300 poster (US Letter at 300 dpi), 1512 × 256 LinkedIn Page cover and
-1800 × 1800 sticker artwork with a transparent outer margin. The 2400 × 2400
-personal resolution card is rendered in the visitor’s browser and uses the
-same motif. The public artwork downloads are on the
-[2027 initiative page](https://weopendoers.org/2027/#campaign-assets).
-The cover uses the [LinkedIn Page image recommendations](https://www.linkedin.com/help/recruiter/answer/a569383).
-
-Campaign message: “One person. One real problem. One meaningful change.”
-Invite people to try one manageable task, check their results and optionally
-share a resolution card. Feature participant stories, photos or resolutions
-only with explicit permission and review.
+The homepage uses `public/brand/everyday-ai.svg` with the campaign message
+“One person. One real problem. One meaningful change.”

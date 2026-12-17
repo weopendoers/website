@@ -1,5 +1,6 @@
 ---
 import { externalLinkAttributes } from "../links.mjs";
+import SiteSearch from "../components/SiteSearch.astro";
 import "@fontsource-variable/dm-sans/wght.css";
 import "../styles/site.css";
 import { everydayAIName, navigation, site } from "../site";
@@ -155,6 +156,7 @@ const structuredData = {
               {label}
             </a>
           ))}
+          <SiteSearch />
         </nav>
       </div>
     </header>
@@ -198,7 +200,6 @@ const structuredData = {
           <nav aria-label="Site information">
             <a href="/privacy/">Privacy</a>
             <a href="/brand-usage/">Brand Usage</a>
-            <a href="/search/">Search</a>
           </nav>
         </div>
       </div>

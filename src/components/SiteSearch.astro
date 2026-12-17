@@ -1,0 +1,257 @@
+<button
+  id="open-search"
+  hidden
+  aria-label="Search"
+  aria-haspopup="dialog"
+  aria-controls="site-search"
+>
+  <svg
+    width="19"
+    height="19"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2.2"
+    stroke-linecap="round"
+    aria-hidden="true"
+  >
+    <circle cx="10" cy="10" r="7" />
+    <path d="m15 15 6 6" />
+  </svg>
+  <span>Search</span>
+</button>
+<dialog id="site-search" aria-label="Search OpenDoers">
+  <div class="input-row">
+    <input
+      type="search"
+      aria-label="Search OpenDoers"
+      placeholder="Search OpenDoers"
+      autocomplete="off"
+      spellcheck="false"
+    />
+    <button aria-label="Close search">×</button>
+  </div>
+  <p role="status"></p>
+  <ul role="list"></ul>
+</dialog>
+<script>
+  const trigger = document.querySelector<HTMLButtonElement>("#open-search")!;
+  const dialog = document.querySelector<HTMLDialogElement>("#site-search")!;
+  const input = dialog.querySelector("input")!;
+  const results = dialog.querySelector("ul")!;
+  const message = dialog.querySelector("p")!;
+  type Entry = { url: string; title: string; text: string };
+  const normalize = (value: string) =>
+    value
+      .toLowerCase()
+      .normalize("NFKD")
+      .replace(/\p{M}/gu, "")
+      .replace(/[^\p{L}\p{N}]+/gu, " ")
+      .trim();
+  let index: Entry[] | undefined;
+  let loading = false;
+  function render() {
+    results.replaceChildren();
+    message.textContent = "";
+    const q = normalize(input.value);
+    if (!q) return;
+    if (!index) {
+      if (!loading) void load();
+      return;
+    }
+    const words = q.split(" ");
+    const hits = index.filter((item) =>
+      words.every((word) => item.text.includes(word)),
+    );
+    hits.sort(
+      (a, b) =>
+        Number(normalize(b.title).includes(q)) -
+        Number(normalize(a.title).includes(q)),
+    );
+    if (!hits.length) message.textContent = "No results found.";
+    for (const item of hits) {
+      const link = document.createElement("a");
+      link.href = item.url;
+      link.textContent = item.title;
+      const row = document.createElement("li");
+      row.append(link);
+      results.append(row);
+    }
+  }
+  async function load() {
+    loading = true;
+    try {
+      const response = await fetch("/search-index.json");
+      if (!response.ok) throw new Error();
+      const entries: Entry[] = await response.json();
+      if (import.meta.env.DEV) {
+        await Promise.all(
+          entries.map(async (item) => {
+            const html = await (await fetch(item.url)).text();
+            const main = new DOMParser()
+              .parseFromString(html, "text/html")
+              .querySelector("main");
+            main
+              ?.querySelectorAll(
+                "script,style,template,svg,dialog,[hidden],[aria-hidden=true]",
+              )
+              .forEach((el) => el.remove());
+            item.text += " " + (main?.textContent ?? "");
+          }),
+        );
+      }
+      index = entries.map((item) => ({
+        ...item,
+        text: normalize(item.title + " " + item.text),
+      }));
+      render();
+    } catch {
+      if (input.value.trim())
+        message.textContent = "Couldn’t load search. Try again.";
+    } finally {
+      loading = false;
+    }
+  }
+  function open() {
+    dialog.showModal();
+    input.focus();
+    if (!index && !loading) void load();
+  }
+  trigger.hidden = false;
+  trigger.addEventListener("click", open);
+  input.addEventListener("input", render);
+  input.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" && !event.isComposing)
+      results.querySelector("a")?.click();
+  });
+  dialog.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      dialog.close();
+    }
+  });
+  dialog
+    .querySelector("button")!
+    .addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+  dialog.addEventListener("close", () => {
+    input.value = "";
+    render();
+    trigger.focus({ preventScroll: true });
+  });
+  if (location.hash === "#search") {
+    history.replaceState(null, "", location.pathname + location.search);
+    open();
+  }
+</script>
+<style>
+  button {
+    background: none;
+    border: 0;
+    cursor: pointer;
+    font: inherit;
+    color: var(--ink);
+    padding: 0;
+  }
+  #open-search:not([hidden]) {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.42rem;
+    font-size: 0.93rem;
+    font-weight: 650;
+    min-height: 2.25rem;
+  }
+  button:hover {
+    color: var(--green);
+  }
+  dialog {
+    position: fixed;
+    margin: clamp(1rem, 12vh, 7rem) auto auto;
+    padding: 0;
+    border: 0;
+    width: min(36rem, 92vw);
+    max-height: 70dvh;
+    color: var(--ink);
+    background: var(--paper);
+    box-shadow: 0 12px 56px #17272121;
+  }
+  dialog::backdrop {
+    background: rgb(23 39 33 / 0.28);
+  }
+  .input-row {
+    display: flex;
+    align-items: center;
+    background: white;
+    position: sticky;
+    top: 0;
+    border: 2px solid var(--green);
+  }
+  input {
+    font: inherit;
+    font-size: 1.15rem;
+    min-width: 0;
+    flex: 1;
+    padding: 1rem;
+    border: 0;
+    background: transparent;
+    color: inherit;
+  }
+  input::-webkit-search-cancel-button {
+    display: none;
+  }
+  .input-row input:focus {
+    outline: none;
+  }
+  .input-row:focus-within {
+    box-shadow: inset 0 0 0 1px var(--green);
+  }
+  .input-row button {
+    font-size: 1.65rem;
+    width: 44px;
+    height: 44px;
+    line-height: 1;
+    margin-right: 0.4rem;
+  }
+  p,
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  p:not(:empty),
+  ul :global(a) {
+    display: block;
+    padding: 0.8rem 1rem;
+  }
+  ul :global(a) {
+    font-size: 1rem;
+    line-height: 1.4;
+    text-decoration: none;
+    border-top: var(--rule);
+    scroll-margin-top: 4rem;
+    overflow-wrap: anywhere;
+  }
+  ul :global(a):is(:hover, :focus-visible) {
+    background: var(--soft);
+    text-decoration: underline;
+    outline-offset: -4px;
+  }
+  @media (max-width: 23rem) {
+    #open-search {
+      position: absolute;
+      right: var(--gutter);
+      top: 1rem;
+    }
+  }
+  @media (max-width: 48rem) {
+    #open-search span {
+      display: none;
+    }
+    #open-search {
+      justify-content: center;
+      min-width: 2rem;
+    }
+  }
+</style>

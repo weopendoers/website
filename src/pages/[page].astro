@@ -16,277 +16,335 @@ const { content } = Astro.props;
   title={content.title}
   description={"description" in content ? content.description : content.intro}
 >
-  <section class="wrap inner">
-    <h1>{content.heading}</h1>
-    <p class="lead">{content.intro}</p>
-    <div class="prose">
-      {page === "about" && (
-        <>
-          <p>
-            Access to AI is only the beginning. Meaningful adoption starts with
-            what people need to accomplish, where a tool might help, and how
-            they can judge its output for themselves.
-          </p>
-          <p>
-            We’re starting in the San Francisco Bay Area, listening for everyday
-            needs and looking for practical ways to save time, expand
-            opportunities, and make daily tasks easier. An open approach means
-            sharing what worked, what failed, and enough detail for others to
-            try it.{" "}
-            <a href="/field-lab/">See the questions we plan to investigate</a>.
-          </p>
-          <h2>Our vision</h2>
+  {page === "about" && (
+    <article class="wrap brief">
+      <header class="pair">
+        <div>
+          <p class="eyebrow">About OpenDoers</p>
+          <h1>{content.heading}</h1>
+          <p class="lead">{site.mission}</p>
+        </div>
+        <div class="panel vision">
+          <h2 class="eyebrow">Our vision</h2>
           <p>{site.vision}</p>
-          <h2>Learn. Do. Share.</h2>
-          <ul>
-            {values.map(([label, detail]) => (
-              <li>
-                <strong>{label}</strong> — {detail}
-              </li>
-            ))}
-          </ul>
-          <section aria-labelledby="journey">
-            <h2 id="journey">Our journey, one step at a time</h2>
-            <ol class="timeline" role="list">
-              <li>
-                <time datetime="2026-11">November 2026</time>
-                <h3>OpenDoers begins</h3>
-                <p>
-                  Zhengxiang Wang starts OpenDoers in the San Francisco Bay
-                  Area.
-                </p>
-              </li>
-              <li>
-                <time datetime="2026-11">November 2026</time>
-                <h3>Our home on the web</h3>
-                <p>
-                  The website goes live, followed by our{" "}
-                  <a href="/blogs/introducing-opendoers/">
-                    official introduction
-                  </a>
-                  .
-                </p>
-              </li>
-            </ol>
-            <p>
-              Explore what’s next in{" "}
-              <a href="/2027/">The Year of Everyday AI</a>.
-            </p>
-          </section>
-          {site.founder.approved && (
-            <section aria-labelledby="founder">
-              <h2 id="founder">Founder</h2>
-              <div class="founder-profile">
-                <img
-                  {...site.founder.portrait}
-                  loading="lazy"
-                  decoding="async"
-                />
-                <div>
-                  <h3>{site.founder.name}</h3>
-                  {site.founder.biography.map((paragraph) => (
-                    <p>{paragraph}</p>
-                  ))}
-                  <p>
-                    <a
-                      href={site.founder.website}
-                      {...externalLinkAttributes(site.founder.website)}
-                    >
-                      Zhengxiang Wang’s research and professional background
-                    </a>
-                  </p>
-                </div>
-              </div>
-            </section>
-          )}
-        </>
+        </div>
+      </header>
+      <section id="journey" class="origin">
+        <h2>Rooted in the Bay Area</h2>
+        <p>
+          OpenDoers began in November 2026 as an independent community
+          initiative in the San Francisco Bay Area.{" "}
+          <a href="/blogs/introducing-opendoers/">Read our introduction</a>.
+        </p>
+      </section>
+      <div class="values">
+        {values.map(([name, detail]) => (
+          <div>
+            <h2>{name}</h2>
+            <p>{detail}</p>
+          </div>
+        ))}
+      </div>
+      {site.founder.approved && (
+        <section class="portrait" aria-labelledby="founder">
+          <h2 id="founder">Founder</h2>
+          <div class="founder-profile">
+            <img {...site.founder.portrait} loading="lazy" decoding="async" />
+            <div>
+              <h3>{site.founder.name}</h3>
+              {site.founder.biography.map((paragraph) => (
+                <p>{paragraph}</p>
+              ))}
+              <p>
+                <a
+                  href={site.founder.website}
+                  {...externalLinkAttributes(site.founder.website)}
+                >
+                  Visit Zhengxiang’s website
+                </a>
+              </p>
+            </div>
+          </div>
+        </section>
       )}
-      {page === "get-involved" && (
-        <>
-          <h2 id="explore">I have a problem</h2>
-          <p>
-            Tell us about one task you’d like to make easier and what a useful
-            result would look like. A short description is enough to start. Keep
-            private documents and personal details out of the message.
+    </article>
+  )}
+  {page === "get-involved" && (
+    <article class="wrap brief">
+      <header class="pair">
+        <div>
+          <p class="eyebrow">OpenDoers · Community</p>
+          <h1>Get involved</h1>
+          <p class="lead">
+            Tell us about a task that takes too long, or try an example and tell
+            us what you’d change.
           </p>
-          <p>
-            <a href="/contact/">Share a problem with OpenDoers</a>
+        </div>
+        <div class="panel invitation" id="explore">
+          <h2 class="eyebrow">Share a problem</h2>
+          <p>Which everyday task would you like to make easier?</p>
+          <a class="textlink" href="/contact/">
+            Tell us about your task →
+          </a>
+        </div>
+      </header>
+      <section id="learn" class="row">
+        <h2>Try an example</h2>
+        <p>Explore a food journal using sample meals.</p>
+        <a class="textlink" href="/everyday-ai/">
+          Try EverydayAI →
+        </a>
+      </section>
+      <section id="contribute" class="row">
+        <h2>Suggest a fix</h2>
+        <p>Spotted a mistake or a confusing step?</p>
+        <a class="textlink" href={github} {...externalLinkAttributes(github)}>
+          Find us on GitHub ↗
+        </a>
+      </section>
+      <section class="row">
+        <h2>Host a session</h2>
+        <p>Use the printable guide with a small group.</p>
+        <a class="textlink" href="/starter-kit/">
+          Get the Starter Kit →
+        </a>
+      </section>
+      <section id="follow" class="row">
+        <h2>Follow along</h2>
+        <p>Read our latest notes and experiments.</p>
+        <a class="textlink" href="/blogs/">
+          Read the blogs →
+        </a>
+      </section>
+    </article>
+  )}
+  {page === "contact" && (
+    <article class="wrap brief">
+      <header class="pair">
+        <div>
+          <p class="eyebrow">San Francisco Bay Area</p>
+          <h1>{content.heading}</h1>
+          <p class="lead">
+            Have a question, a correction, or a task you’d like to share?
           </p>
-          <h2 id="learn">I want to learn</h2>
-          <p>
-            Pick an everyday task and check whether AI gives you an answer you
-            can verify. <a href="/everyday-ai/">Explore EverydayAI examples</a>.
-          </p>
-          <h2 id="contribute">I want to help</h2>
-          <p>
-            We welcome people who can explain a workflow, review instructions,
-            document an experiment, or help us understand a community need. Tell
-            us what you’d like to contribute as participation arrangements take
-            shape.
-          </p>
-          <p>
-            <a href="/contact/">Get in touch about contributing</a>
-            {" or "}
-            <a href={github} {...externalLinkAttributes(github)}>
-              explore the public work on GitHub
-            </a>
-            .
-          </p>
-          <h2>Ways to take part</h2>
-          <dl class="evidence-list">
-            <div>
-              <dt>Explorer</dt>
-              <dd>Try a small task and see whether AI helps.</dd>
-            </div>
-            <div>
-              <dt>Doer</dt>
-              <dd>Apply a method to a real need and check the result.</dd>
-            </div>
-            <div>
-              <dt>Contributor</dt>
-              <dd>Share a reusable example, a correction, or a lesson.</dd>
-            </div>
-            <div>
-              <dt>Mentor</dt>
-              <dd>Help someone else work through a task.</dd>
-            </div>
-            <div>
-              <dt>Organizer</dt>
-              <dd>
-                Use the <a href="/starter-kit/">Starter Kit</a> to plan a local
-                session.
-              </dd>
-            </div>
-          </dl>
-          <h2 id="follow">I want to stay connected</h2>
-          <p>
-            <a href="/blogs/">Read the blogs</a>
-            {" or "}
-            <a href="/blogs/rss.xml">follow it with RSS</a> for updates as we
-            publish them.
-          </p>
-        </>
-      )}
-      {page === "contact" && (
-        <>
           {site.contact.verified && (
-            <p>
-              Email{" "}
-              <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>.
-            </p>
+            <a class="email" href={`mailto:${site.contact.email}`}>
+              {site.contact.email}
+            </a>
           )}
-          <h2>What you can contact us about</h2>
-          <ul>
-            <li>
-              An everyday task you’d like to make easier or a story you’d like
-              to share.
-            </li>
-            <li>
-              A possible partnership with a local business, library, community
-              center, or other organization.
-            </li>
-            <li>
-              Contributing a guide, reviewing a workflow, or helping with
-              technical work.
-            </li>
-            <li>Questions about OpenDoers, including media inquiries.</li>
-          </ul>
-          <p>
-            A short description is enough. Please leave out sensitive
-            information and see our{" "}
-            <a href="/privacy/">privacy and consent practices</a> before sharing
-            someone else’s story.
-          </p>
-          <p>
-            <a href="/get-involved/">Explore ways to get involved</a>
-          </p>
-        </>
-      )}
-      {page === "brand-usage" && (
-        <>
-          <img
-            class="brand-preview"
-            src="/brand/horizontal.svg"
-            alt="OpenDoers. Making AI work for everyone."
-            width="680"
-            height="144"
-          />
-          <h2>Logo and color</h2>
-          <p>
-            Use the horizontal logo on light backgrounds. Keep the sprout and
-            wordmark together, leave breathing room, and keep the original
-            proportions. Use the dark version on dark backgrounds.
-          </p>
-          <ul>
-            <li>
-              <a href="/brand/horizontal.svg" download>
-                Light background logo (SVG)
-              </a>
-            </li>
-            <li>
-              <a href="/brand/horizontal-dark.svg" download>
-                Dark background logo (SVG)
-              </a>
-            </li>
-            <li>
-              <a href="/brand/horizontal.png" download>
-                Light background logo (high-resolution PNG)
-              </a>
-            </li>
-          </ul>
-          <h2>Credit and permission</h2>
-          <p>
-            Write the name as OpenDoers. Link to weopendoers.org when referring
-            to the initiative online. Ask before using our logo in a way that
-            suggests a partnership or endorsement. The brand assets, editorial
-            content, and photographs are outside the website code’s MIT license.
-          </p>
-          <p>
-            <a href="/2027/#campaign-assets">Download 2027 campaign artwork</a>
-            {" or "}
-            <a href="/contact/">contact us with questions about reuse</a>.
-          </p>
-        </>
-      )}
-      {page === "privacy" && (
-        <>
-          <h2>This website</h2>
-          <p>
-            This site serves static pages and includes no account, contact form,
-            analytics, advertising trackers, or site-set cookies. The hosting
-            provider may process ordinary request information to deliver and
-            secure the site. Search, AI Discovery, and the AI resolution card
-            work in your browser. They do not send your entries or selections to
-            OpenDoers.
-          </p>
-          <h2>External services</h2>
-          <p>
-            Links to GitHub or other sites open services with their own privacy
-            policies. If you choose to contact us, please omit sensitive
-            information.
-          </p>
-          <h2>Community participation</h2>
-          <p>
-            We seek informed permission before publishing identifiable
-            photographs, recordings, or case studies. You can take part without
-            agreeing to be featured or to have your information used for AI
-            training. Public examples use synthetic or consented material and
-            leave out private inputs and unnecessary identifiers.
-          </p>
-          <h2>Community principles</h2>
-          <ul>
-            <li>Start with what people need to do.</li>
-            <li>Ask for consent before publishing identifiable material.</li>
-            <li>Check results and share what did and didn’t work.</li>
-            <li>
-              Choose tools independently and share methods people can reuse.
-            </li>
-          </ul>
-          <p>
-            <a href="/contact/">Contact us with privacy questions</a>
-          </p>
-        </>
-      )}
-    </div>
-  </section>
+        </div>
+        <div class="panel">
+          <h2 class="eyebrow">What to include</h2>
+          <p>What are you trying to do? Where do you get stuck?</p>
+          <small>
+            A few lines are enough. Leave out private details and documents.{" "}
+            <a href="/privacy/">Our privacy practices</a>
+          </small>
+        </div>
+      </header>
+    </article>
+  )}
+  {(page === "privacy" || page === "brand-usage") && (
+    <section class="wrap inner">
+      <h1>{content.heading}</h1>
+      <p class="lead">{content.intro}</p>
+      <div class="prose">
+        {page === "brand-usage" && (
+          <>
+            <img
+              class="brand-preview"
+              src="/brand/horizontal.svg"
+              alt="OpenDoers. Making AI work for everyone."
+              width="680"
+              height="144"
+            />
+            <h2>Logo and color</h2>
+            <p>
+              Use the horizontal logo on light backgrounds. Keep the sprout and
+              wordmark together, leave breathing room, and keep the original
+              proportions. Use the dark version on dark backgrounds.
+            </p>
+            <ul>
+              <li>
+                <a href="/brand/horizontal.svg" download>
+                  Light background logo (SVG)
+                </a>
+              </li>
+              <li>
+                <a href="/brand/horizontal-dark.svg" download>
+                  Dark background logo (SVG)
+                </a>
+              </li>
+              <li>
+                <a href="/brand/horizontal.png" download>
+                  Light background logo (high-resolution PNG)
+                </a>
+              </li>
+            </ul>
+            <h2>Credit and permission</h2>
+            <p>
+              Write the name as OpenDoers. Link to weopendoers.org when
+              referring to the initiative online. Ask before using our logo in a
+              way that suggests a partnership or endorsement. The brand assets,
+              editorial content, and photographs are outside the website code’s
+              MIT license.
+            </p>
+            <p>
+              <a href="/contact/">Contact us with questions about reuse</a>.
+            </p>
+          </>
+        )}
+        {page === "privacy" && (
+          <>
+            <h2>This website</h2>
+            <p>
+              This site serves static pages and includes no account, contact
+              form, analytics, advertising trackers, or site-set cookies. The
+              hosting provider may process ordinary request information to
+              deliver and secure the site. Search and AI Discovery work in your
+              browser. They do not send your entries or selections to OpenDoers.
+            </p>
+            <h2>External services</h2>
+            <p>
+              Links to GitHub or other sites open services with their own
+              privacy policies. If you choose to contact us, please omit
+              sensitive information.
+            </p>
+            <h2>Community participation</h2>
+            <p>
+              We seek informed permission before publishing identifiable
+              photographs, recordings, or case studies. You can take part
+              without agreeing to be featured or to have your information used
+              for AI training. Public examples use synthetic or consented
+              material and leave out private inputs and unnecessary identifiers.
+            </p>
+            <h2>Community principles</h2>
+            <ul>
+              <li>Start with what people need to do.</li>
+              <li>Ask for consent before publishing identifiable material.</li>
+              <li>Check results and share what did and didn’t work.</li>
+              <li>
+                Choose tools independently and share methods people can reuse.
+              </li>
+            </ul>
+            <p>
+              <a href="/contact/">Contact us with privacy questions</a>
+            </p>
+          </>
+        )}
+      </div>
+    </section>
+  )}
 </Base>
+<style>
+  .brief {
+    padding-block: clamp(2.8rem, 6vw, 5.5rem);
+  }
+  .pair,
+  .origin,
+  .row {
+    display: grid;
+    align-items: center;
+    gap: 2rem clamp(2rem, 6vw, 6rem);
+    grid-template-columns: 1.1fr 1fr;
+  }
+  .brief h1 {
+    font-size: clamp(2.7rem, 5vw, 4.4rem);
+  }
+  .brief h2:not(.eyebrow) {
+    font-size: clamp(1.6rem, 2.5vw, 2.15rem);
+    margin: 0;
+  }
+  .brief p:last-child {
+    margin: 0;
+  }
+  .panel {
+    background: var(--ink);
+    color: var(--paper);
+    padding: clamp(1.6rem, 3.3vw, 3.3rem);
+  }
+  .panel .eyebrow,
+  .panel a {
+    color: var(--pale);
+  }
+  .panel a:focus-visible {
+    outline-color: var(--gold);
+  }
+  .vision,
+  .invitation {
+    color: var(--ink);
+  }
+  .vision {
+    background: linear-gradient(155deg, #edf2dc, #dcecdc 48%, #c4e1d9);
+  }
+  .invitation {
+    background: radial-gradient(
+      ellipse at 100% 0%,
+      #f9d6b3,
+      #fbebd0 58%,
+      #f4f1df
+    );
+  }
+  .vision .eyebrow,
+  .invitation .eyebrow,
+  .invitation a {
+    color: var(--green);
+  }
+  .invitation a:focus-visible {
+    outline-color: var(--ink);
+  }
+  .panel p {
+    font-size: clamp(1.4rem, 2vw, 1.95rem);
+    font-weight: 570;
+    letter-spacing: -0.025em;
+    line-height: 1.32;
+    text-wrap: pretty;
+  }
+  .panel small {
+    font-size: 1rem;
+  }
+  .pair:has(+ *) {
+    margin-bottom: clamp(2.8rem, 6vw, 5rem);
+  }
+  .values h2 {
+    color: var(--green);
+  }
+  .values p {
+    padding-top: 0.7rem;
+  }
+  .portrait,
+  .row {
+    border-top: var(--rule);
+    padding-block: 2rem;
+  }
+  .portrait {
+    margin-top: 2rem;
+  }
+  .founder-profile {
+    margin-top: 1.8rem;
+    max-width: 58rem;
+  }
+  .row {
+    grid-template-columns: 1fr 1.6fr auto;
+    gap: 1.25rem;
+  }
+  .row p {
+    margin: 0;
+  }
+  .email {
+    font-size: clamp(1.22rem, 2vw, 1.7rem);
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+  @media (max-width: 48rem) {
+    .pair,
+    .origin,
+    .row {
+      grid-template-columns: 1fr;
+    }
+    .row,
+    .origin {
+      gap: 0.75rem;
+    }
+  }
+</style>

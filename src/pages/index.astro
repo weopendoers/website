@@ -1,13 +1,8 @@
 ---
 import Base from "../layouts/Base.astro";
-import { published } from "../editorial";
-import { featurePages, nutritionPath, nutritionMedia } from "../everyday";
+import Example from "../components/Example.astro";
 import { campaign } from "../campaign";
-import { site, values } from "../site";
-const [latest] = await published("blogs");
-const everyday = featurePages["/everyday-ai/"];
-const dailyNutritions = featurePages[nutritionPath];
-const annual = featurePages["/2027/"];
+import { site } from "../site";
 const intro =
   "OpenDoers is an independent Bay Area initiative helping people, small businesses, and communities explore practical ways to use AI in everyday life.";
 ---
@@ -15,20 +10,20 @@ const intro =
 <Base title={site.tagline} description={intro}>
   <section class="hero wrap">
     <div class="hero-copy">
-      <p class="eyebrow">
-        <span class="dot"></span> An initiative rooted in the San Francisco Bay
-        Area
-      </p>
+      <p class="eyebrow">Independent initiative · Bay Area</p>
       <h1>
         Making AI work <span class="hero-emphasis">for everyone.</span>
       </h1>
-      <p class="lead">{intro}</p>
+      <p class="lead">
+        OpenDoers helps people try AI on everyday tasks and check whether it
+        makes a difference.
+      </p>
       <div class="actions">
         <a class="button" href="/discovery/">
-          Find your first AI use case <span aria-hidden="true">→</span>
+          Find a task to try <span aria-hidden="true">→</span>
         </a>
-        <a class="textlink" href="/get-involved/">
-          Get involved <span aria-hidden="true">→</span>
+        <a class="textlink" href="/about/">
+          About us <span aria-hidden="true">→</span>
         </a>
       </div>
     </div>
@@ -127,176 +122,152 @@ const intro =
         <circle cx="49" cy="102" r="5" fill="#a96131" />
         <circle cx="474" cy="242" r="5" fill="#326c68" />
       </svg>
-      <figcaption>People, ideas, and practical action</figcaption>
     </figure>
   </section>
   <section class="annual">
     <div class="wrap section split">
       <div>
         <p class="eyebrow">An OpenDoers initiative · 2027</p>
-        <h2>{annual.title}</h2>
+        <h2>{campaign.title}</h2>
         <p>{campaign.tagline}</p>
-        <a class="textlink" href="/2027/">
-          Explore the 2027 initiative →
-        </a>
       </div>
       <div class="annual-question">
         <img
-          src="/brand/everyday-ai.svg"
+          src={campaign.motif}
           alt=""
           width="340"
           height="340"
           class="annual-mark"
         />
         <p>What’s one thing you hope AI can help you do better in 2027?</p>
-        <a href="/2027/#resolution">Make your AI resolution card</a>
       </div>
     </div>
   </section>
-  <section class="belief">
-    <div class="wrap split">
-      <div>
-        <p class="eyebrow">Our belief</p>
-        <h2>Human problems first. AI second.</h2>
-      </div>
-      <div>
-        <p>
-          OpenDoers is at an early stage. We’re starting with practical examples
-          and questions to explore with people in the San Francisco Bay Area.
-        </p>
-        <p>
-          People who use AI in everyday life can help decide which problems are
-          worth solving. Their experience can show where the tools help and
-          where they fall short.
-        </p>
-      </div>
-    </div>
-  </section>
-  <section class="wrap section">
-    <p class="eyebrow">How we work</p>
-    <h2>Learn. Do. Share.</h2>
-    <div class="values">
-      {values.map(([name, detail], index) => (
-        <div>
-          <svg
-            viewBox="0 0 50 50"
-            width="45"
-            height="45"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-            aria-hidden="true"
-          >
-            {index === 0 ? (
-              <path d="M7 11c8-3 14-1 18 5 4-6 10-8 18-5v24c-8-3-14-1-18 5-4-6-10-8-18-5zM25 16v24" />
-            ) : index === 1 ? (
-              <path d="M10 34l25-25m-13 0h13v13M10 16v24h24" />
-            ) : (
-              <>
-                <path d="M15 24l20-12M15 26l20 12" />
-                <circle cx="10" cy="25" r="6" />
-                <circle cx="38" cy="10" r="6" />
-                <circle cx="38" cy="40" r="6" />
-              </>
-            )}
-          </svg>
-          <h3>{name}</h3>
-          <p>{detail}</p>
-        </div>
-      ))}
-    </div>
-  </section>
-  <section class="work">
-    <div class="wrap section split">
-      <div>
-        <p class="eyebrow">EverydayAI · Food &amp; Nutrition</p>
-        <h2>{dailyNutritions.title}</h2>
-        <p>{dailyNutritions.summary}</p>
-        <div class="actions">
-          <a class="button" href={nutritionPath}>
-            See how it works →
-          </a>
-          <a class="textlink" href="/everyday-ai/">
-            Explore {everyday.title}
-          </a>
-        </div>
-      </div>
-      <a
-        class="launch-preview"
-        href={nutritionPath}
-        aria-label="Read about Daily Nutritions"
-      >
-        <img
-          src={nutritionMedia + "/preview.webp"}
-          width="1440"
-          height="810"
-          loading="lazy"
-          alt=""
-        />
-      </a>
-    </div>
-  </section>
-  <section class="wrap section split updates" aria-labelledby="updates">
-    <div>
-      <h2 id="updates">What’s new</h2>
-      <a class="textlink" href="/blogs/">
-        Read the blogs →
-      </a>
-    </div>
-    <ul class="updates-list" role="list">
-      <li>
-        <a href="/2027/">{annual.title}</a>
-        <p>Choose one real task and make a resolution card to share.</p>
-      </li>
-      {latest && (
-        <li>
-          <a href={`/blogs/${latest.id}/`}>{latest.data.title}</a>
-          <p>{latest.data.summary}</p>
-        </li>
-      )}
-      <li>
-        <a href="/field-lab/">Field Lab</a>
-        <p>See the questions OpenDoers plans to investigate.</p>
-      </li>
-    </ul>
-  </section>
+  <div class="demo-band">
+    <Example />
+  </div>
   {site.founder.approved && (
-    <section class="wrap section split founder-note" aria-labelledby="founder">
-      <div>
-        <p class="eyebrow">Founder</p>
-        <div class="founder-heading">
-          <img
-            {...site.founder.portrait}
-            alt=""
-            loading="lazy"
-            decoding="async"
-          />
-          <h2 id="founder">{site.founder.name}</h2>
-        </div>
-      </div>
-      <div>
-        <p>{site.founder.summary}</p>
+    <div class="wrap">
+      <section class="byline" aria-labelledby="founder">
+        <img
+          {...site.founder.portrait}
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+        <h2 id="founder">{site.founder.name}</h2>
         <a class="textlink" href="/about/#founder">
           Meet the founder →
         </a>
-      </div>
-    </section>
+      </section>
+    </div>
   )}
   <section class="participate">
     <div class="wrap section">
-      <h2>There’s a place to start.</h2>
-      <p>
-        If you’re curious enough to learn, willing to try something, and ready
-        to share what you find, you can be a Doer.
-      </p>
-      <div class="actions">
-        <a class="button" href="/get-involved/#explore">
-          Share a problem ↗
-        </a>
-        <a class="textlink" href="/get-involved/#contribute">
-          I want to contribute →
-        </a>
-      </div>
+      <h2>What takes up your time?</h2>
+      <a class="button" href="/get-involved/#explore">
+        Share a problem →
+      </a>
     </div>
   </section>
 </Base>
+<style>
+  /* Match the introduction cover across wide and stacked layouts. */
+  .annual {
+    --angle: 28deg;
+    background: linear-gradient(var(--angle), #d9e8d9, #f2f3df, #fde5c5);
+    color: var(--ink);
+  }
+  @media (max-width: 48rem) {
+    .annual {
+      --angle: 54deg;
+    }
+  }
+  .annual .eyebrow {
+    color: var(--green);
+    text-transform: none;
+    letter-spacing: 0.035em;
+    font-size: 0.94rem;
+  }
+  .annual .section {
+    padding-block: clamp(2.1rem, 4vw, 4rem);
+  }
+  .annual .split p:last-child {
+    margin: 0;
+    align-self: center;
+  }
+  .annual-question {
+    border: 0;
+    padding: 0;
+    gap: 1.2rem;
+  }
+  .annual-mark {
+    grid-row: auto;
+  }
+
+  .hero .eyebrow {
+    text-wrap: balance;
+  }
+  .hero .lead {
+    text-wrap: pretty;
+  }
+  .hero-art {
+    border: 0;
+    background: transparent;
+    max-width: 28rem;
+    justify-self: center;
+    width: 100%;
+  }
+  .hero {
+    padding-block: clamp(2.4rem, 4vw, 4rem);
+  }
+  .demo-band :global(.example .split) {
+    border-top: 0;
+  }
+  .byline {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 0.25rem 1.125rem;
+    align-items: center;
+    padding-block: 1.6rem;
+    border-block: var(--rule);
+  }
+  .byline img {
+    width: 3.6rem;
+    height: 3.6rem;
+    object-fit: cover;
+    object-position: 50% 32%;
+    border-radius: 50%;
+  }
+  .byline h2 {
+    margin: 0;
+    font-size: clamp(1.22rem, 2vw, 1.6rem);
+    letter-spacing: -0.025em;
+  }
+  @media (max-width: 36rem) {
+    .byline {
+      grid-template-columns: auto 1fr;
+    }
+    .byline img {
+      grid-row: span 2;
+    }
+    .byline a {
+      justify-self: start;
+    }
+  }
+  .participate {
+    background: var(--paper);
+  }
+  .participate .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    padding-block: 3rem;
+  }
+  .participate h2 {
+    margin: 0;
+    font-size: clamp(2rem, 3vw, 3rem);
+  }
+</style>

@@ -13,7 +13,6 @@ from reportlab.platypus import Paragraph, SimpleDocTemplate
 
 root = Path(__file__).resolve().parents[1]
 public_print = root / "public" / "print"
-archived_print = root / "archive" / "print"
 origin = "https://weopendoers.org/"
 green = colors.HexColor("#173d29")
 ink = colors.HexColor("#182622")
@@ -21,8 +20,6 @@ muted = colors.HexColor("#455e51")
 
 styles = {
     "title": ParagraphStyle("title", fontName="Helvetica-Bold", fontSize=29, leading=31, textColor=green, spaceAfter=10),
-    "summary": ParagraphStyle("summary", fontName="Helvetica", fontSize=11, leading=15, textColor=muted, spaceAfter=9),
-    "facts": ParagraphStyle("facts", fontName="Helvetica-Bold", fontSize=9, leading=13, textColor=green, spaceAfter=11),
     "heading": ParagraphStyle("heading", fontName="Helvetica-Bold", fontSize=13, leading=16, spaceBefore=9, spaceAfter=4, keepWithNext=True, textColor=green),
     "body": ParagraphStyle("body", fontName="Helvetica", fontSize=10.5, leading=14.2, spaceAfter=6, textColor=ink, alignment=TA_LEFT),
     "quote": ParagraphStyle("quote", fontName="Helvetica-Oblique", fontSize=10.3, leading=14, spaceBefore=2, spaceAfter=7, leftIndent=12, rightIndent=12, textColor=green),
@@ -64,19 +61,12 @@ def page_frame(canvas, document, label, url):
 def export(path, url, output):
     output.mkdir(parents=True, exist_ok=True)
     data, body = published_content(path)
-    playbook = data.get("playbook")
-    label = f"OPENDOERS PLAYBOOK {playbook['number']:03d}" if playbook else "OPENDOERS STARTER KIT"
+    label = "OPENDOERS STARTER KIT"
     document = SimpleDocTemplate(
         str(output / f"{path.stem}.pdf"), pagesize=letter, title=data["title"],
         leftMargin=43, rightMargin=43, topMargin=67, bottomMargin=51, invariant=1,
     )
     story = [Paragraph(escape(data["title"]), styles["title"])]
-    if playbook:
-        facts = f"{playbook['minutes']} minutes  ·  {playbook['cost']}  ·  {playbook['level']}  ·  {playbook['evidence'].replace('-', ' ').title()}"
-        story.extend([
-            Paragraph(escape(data["summary"]), styles["summary"]),
-            Paragraph(escape(facts), styles["facts"]),
-        ])
     for block in body.split("\n\n"):
         if block.startswith("## "):
             story.append(Paragraph(paragraph_text(block[3:]), styles["heading"]))
@@ -96,7 +86,3 @@ def export(path, url, output):
 
 
 export(root / "src/content/starter-kit.md", urljoin(origin, "starter-kit/"), public_print)
-for path in sorted((root / "src/content/resources").glob("*.md")):
-    data, _ = published_content(path)
-    if data.get("draft") is False and data.get("playbook"):
-        export(path, urljoin(origin, f"resources/{path.stem}/"), archived_print)

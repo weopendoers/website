@@ -34,8 +34,8 @@ export const site = {
 export const everydayAIName = "EverydayAI";
 
 export const navigation = [
-  [everydayAIName, "/everyday-ai/"],
   ["About", "/about/"],
+  [everydayAIName, "/everyday-ai/"],
   ["Blogs", "/blogs/"],
   ["Get Involved", "/get-involved/"],
 ];

@@ -48,6 +48,10 @@ const pages = new Map(
 );
 
 test("archived libraries are absent from the website and its search index", async () => {
+  const mainNav = pages
+    .get("/")
+    .match(/<nav[^>]*aria-label="Main navigation"[^>]*>(.*?)<\/nav>/s)?.[1];
+  assert.match(mainNav, /href="\/about\/"[\s\S]*href="\/everyday-ai\/"/);
   const archiveRoute = /\/(?:projects|resources)(?:\/|["'#?])/;
   const archiveAsset =
     /(?:share\/(?:projects|resources)(?:--[^/]+)?\.png|print\/(?!starter-kit\.pdf$)[^/]+\.pdf)$/;

@@ -5,8 +5,11 @@ import { externalLinkAttributes } from "../../links.mjs";
 
 const page = featurePages["/everyday-ai/daily-nutritions/"];
 const demo = "/demos/daily-nutritions/demo.html";
-const source =
-  "https://github.com/weopendoers/daily-nutritions/tree/653ce40d02e9e86446a8ae05c19289d866550a71";
+const repo = "https://github.com/weopendoers/daily-nutritions";
+const revision = "1d19c854c0bf77669439d8e50c55204e21500f98";
+const source = `${repo}/tree/${revision}`;
+const userGuide = `${repo}/blob/${revision}/docs/user-guide.md`;
+const reproduction = `${repo}/blob/${revision}/docs/reproduce.md`;
 ---
 
 <Base title={page.title} description={page.summary}>
@@ -36,15 +39,29 @@ const source =
     <div class="prose case-details">
       <h2>Try one journal entry</h2>
       <p>
-        Open the meal timeline, choose <strong>Review example estimate</strong>,
-        and adjust a value before saving. Check what changes in the daily totals
-        and the Trends view. Reset the demo to start again.
+        From Overview, choose <strong>Log food</strong>, then choose
+        <strong>Estimate from text or photos</strong>. Enter a fictional meal
+        description, choose Analyze, and adjust a value before saving. Check
+        what changes in the daily totals and the Trends view. Reset the demo to
+        start again.
       </p>
       <h2>Where AI helps</h2>
       <p>
         The original local app uses Codex to turn a meal description or photos
         into a draft nutrient estimate you can review. The demo uses a
         prewritten estimate to show that step. Its values are illustrative.
+      </p>
+      <h2>Use and reproduce the app</h2>
+      <p>
+        The{" "}
+        <a href={userGuide} {...externalLinkAttributes(userGuide)}>
+          user guide
+        </a>{" "}
+        covers all five tabs. The{" "}
+        <a href={reproduction} {...externalLinkAttributes(reproduction)}>
+          reproduction guide
+        </a>{" "}
+        includes exact setup and verification steps.
       </p>
       <h2>What the demo stores</h2>
       <p>

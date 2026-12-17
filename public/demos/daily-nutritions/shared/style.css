@@ -191,13 +191,18 @@ details[open] summary svg{transform:rotate(180deg)}
 .daily-review li p{margin:4px 0 0}
 .daily-review .foot{margin-bottom:0}
 .review-goal{margin:6px 0;overflow-wrap:anywhere}
-.summary-link{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:18px 0;padding-block:14px}
-.summary-link .link{flex-shrink:0}
+.nav-short{display:none}
+.summaries-heading,.summary-cards{max-width:760px}
+.summary-tools{display:flex;flex-wrap:wrap;gap:10px 16px}
+.summary-tools button[hidden]{display:none}
+.summary-cards{display:grid;gap:16px}
+.summary-cards h2{margin-bottom:8px}
 .report-filters{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
 .report-filters label{display:block;font-size:13px}
 .report-filters label[hidden]{display:none}
 .report-filters select{display:block;width:100%;margin-top:4px}
 .health-report .report-period{padding-bottom:10px;border-bottom:1px solid var(--line)}
+.summary-cards .report-period{padding-bottom:0;border-bottom:0}
 .health-report h3{margin:12px 0 2px}
 .health-report ul{margin:4px 0 0;padding-left:20px;font-size:14px}
 .health-report li+li{margin-top:4px}
@@ -215,7 +220,8 @@ details[open] summary svg{transform:rotate(180deg)}
 .login button{width:100%;margin-top:12px}
 #toast:not(:empty){position:fixed;bottom:10vh;left:50%;transform:translateX(-50%);padding:11px 20px;background:var(--ink);color:white;border-radius:14px;z-index:10;white-space:nowrap}
 @media(max-width:1000px){
- .wrap,main{width:94%}.brand{font-size:21px}nav a{padding:9px 11px}.tools{gap:8px}
+ .wrap,main{width:94%}.brand{font-size:21px}nav{gap:4px}nav a{padding:9px 8px}.tools{gap:8px}
+ .nav-full{display:none}.nav-short{display:inline}
  .card{padding:21px}.hero{min-height:224px;grid-template-columns:31% 33% 36%}
  .energy{padding:0 9%}.macros{padding:0 4% 0 8%}.big{font-size:48px}.dish{align-self:center}
  .split{gap:16px;grid-template-columns:1.3fr 1fr}.nutrient{grid-template-columns:27% 1fr 45%}
@@ -225,6 +231,7 @@ details[open] summary svg{transform:rotate(180deg)}
  .wrap,main{width:92%}.wrap{height:64px;display:flex}.brand img{width:33px}
  nav{position:fixed;bottom:0;left:0;right:0;background:#fffefa;z-index:3;padding:8px 4% max(9px,env(safe-area-inset-bottom));justify-content:space-around;border-top:1px solid var(--line)}
  nav a{flex:1;flex-direction:column;gap:3px;border-radius:12px;font-size:12px;padding:6px 4px;white-space:nowrap}
+ nav{gap:2px;padding-inline:2%}
  .goal-grid{grid-template-columns:1fr;gap:16px}
  .daily-review{margin-top:16px}
  nav .active{background:transparent}nav .active svg{stroke-width:2.6}
@@ -333,7 +340,6 @@ dialog .nutrient .bar{margin-right:4px}
 .log-filters label{flex:1 1 125px;font-size:13px}
 .log-filters input{margin-top:4px}
 .review-details summary{cursor:pointer;padding-bottom:6px}
-.summary-link{margin-bottom:0}
 .dot-density{position:absolute;left:50%;width:75%;height:5px;transform:translate(-50%,-50%);background:#be5c27;border-radius:2px}
 .column.partial{background:repeating-linear-gradient(135deg,#6a9777 0 3px,#c2d4bf 3px 6px)}
 .chart .coverage{margin:10px 0;font-size:13px;color:var(--muted)}

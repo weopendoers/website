@@ -1,5 +1,7 @@
 // Fictional meal descriptions and illustrative nutrient values written for this demo.
-export const exampleDate = "2026-01-08";
+import { addDays, today } from "./shared/ui.mjs";
+
+export const demoGoal = "Include beans or whole grains in one example meal each day.";
 
 const meals = [
   ["2026-01-06T08:15", "Yogurt and pear", "Plain yogurt, sliced pear, and oat flakes.", 320, 18, 46, 8, 6],
@@ -11,10 +13,12 @@ const meals = [
   ["2026-01-08T18:45", "Tofu and vegetables", "Tofu, broccoli, and brown rice.", 570, 29, 72, 19, 10],
 ];
 
-export function sampleMeals() {
+export function sampleMeals(day = today()) {
   return meals.map(([local, name, notes, kcal, protein, carbs, fat, fiber], index) => ({
     id: `example-${index}`,
-    local,
+    local: `${addDays(day, Number(local.slice(8, 10)) - 8)}T${local.slice(11)}:00`,
+    version: 1,
+    source: "manual",
     name,
     notes,
     zone: "UTC",
@@ -26,8 +30,34 @@ export function sampleMeals() {
 export function exampleEstimate() {
   return {
     name: "Apple and peanut butter",
-    notes: "Example input: one medium apple and one tablespoon of peanut butter.",
-    local: `${exampleDate}T15:30`,
+    notes: "Fictional estimate for a medium apple and one tablespoon of peanut butter. Review these example values before saving.",
     nutrients: { kcal: 190, protein: 4, carbs: 28, fat: 8, fiber: 5 },
   };
+}
+
+export function sampleReports(day = today()) {
+  const yesterday = addDays(day, -1);
+  const weeklyEnd = addDays(day, -((new Date(day).getUTCDay() + 6) % 7) - 1);
+  const monthEnd = addDays(day.slice(0, 7) + "-01", -1);
+  const year = Number(day.slice(0, 4));
+  const firstHalf = day < `${year}-07-01`;
+  return [
+    ["daily", yesterday, yesterday, 1, 2],
+    ["weekly", addDays(weeklyEnd, -6), weeklyEnd, 2, 4],
+    ["monthly", monthEnd.slice(0, 7) + "-01", monthEnd, 8, 16],
+    ["half-year", firstHalf ? `${year - 1}-07-01` : `${year}-01-01`, firstHalf ? `${year - 1}-12-31` : `${year}-06-30`, 25, 50],
+    ["annual", `${year - 1}-01-01`, `${year - 1}-12-31`, 38, 76],
+  ].map(([kind, from, to, loggedDays, meals]) => ({
+    kind, from, to, loggedDays, meals,
+    calendarDays: (Date.parse(to) - Date.parse(from)) / 86400000 + 1,
+    first: "08:20", last: "12:10", findings: [], loggedFoods: [],
+    goal: demoGoal,
+    generatedAt: `${addDays(to, 1)}T06:00:00Z`,
+    model: "Fictional demo", effort: "sample",
+    analysis: {
+      overview: "This fictional summary shows how a completed report is displayed.",
+      patterns: ["The example journal includes lentils, oats, and chickpeas."],
+      nextSteps: ["Open the Food log to see which meals contributed to the recorded totals."],
+    },
+  }));
 }

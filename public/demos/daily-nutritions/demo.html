@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+    <title>Daily Nutritions demo</title>
+    <link rel="icon" href="./shared/brand.svg">
+    <link rel="stylesheet" href="./shared/style.css">
+    <link rel="stylesheet" href="./demo.css">
+    <script type="module" src="./demo.mjs"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap demo-header">
+        <a class="brand" href="#overview"><img src="./shared/brand.svg" alt="">Daily Nutritions</a>
+        <nav aria-label="Demo views">
+          <a href="#overview">Overview</a>
+          <a href="#trends">Trends</a>
+        </nav>
+        <button type="button" class="outline" id="reset">Reset demo</button>
+      </div>
+    </header>
+    <main>
+      <p class="demo-note">These meals are fictional. Changes stay in this tab and clear when you reload.</p>
+      <p class="demo-status" role="status"></p>
+      <noscript>Enable JavaScript to try the food journal demo.</noscript>
+      <div id="view"></div>
+    </main>
+    <dialog id="entry" aria-labelledby="dialog-title">
+      <div class="caption"><h2 id="dialog-title"></h2><button class="outline" type="button" id="close">Close</button></div>
+      <div id="dialog-content"></div>
+    </dialog>
+  </body>
+</html>

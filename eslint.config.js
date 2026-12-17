@@ -3,7 +3,14 @@ import js from "@eslint/js";
 import tsParser from "@typescript-eslint/parser";
 
 export default [
-  { ignores: ["dist/**", ".astro/**", "node_modules/**"] },
+  {
+    ignores: [
+      "dist/**",
+      ".astro/**",
+      "node_modules/**",
+      "public/demos/daily-nutritions/**",
+    ],
+  },
   js.configs.recommended,
   ...astro.configs.recommended,
   {

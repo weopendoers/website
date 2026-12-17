@@ -1,6 +1,18 @@
 import { campaign } from "./campaign";
 
 export const featurePages = {
+  "/everyday-ai/": {
+    title: "Everyday AI Marketplace",
+    summary:
+      "Try practical AI tools and workflows for tasks you do in everyday life.",
+    section: "Marketplace",
+  },
+  "/everyday-ai/daily-nutritions/": {
+    title: "Daily Nutritions",
+    summary:
+      "Log an example meal, review a nutrient estimate, and see how it changes your daily totals.",
+    section: "Marketplace",
+  },
   "/2027/": {
     title: campaign.title,
     summary:

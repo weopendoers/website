@@ -19,7 +19,11 @@ export const getStaticPaths = async () =>
 const { name, entry } = Astro.props;
 const { Content } = await render(entry);
 const { data } = entry;
-const sharingImage = data.shareImage ?? shareImageFor(Astro.url.pathname);
+const sharingImage =
+  data.shareImage === false
+    ? undefined
+    : (data.shareImage ?? shareImageFor(Astro.url.pathname));
+const cover = entry.collection === "blogs" ? entry.data.cover : undefined;
 const playbook =
   entry.collection === "resources" ? entry.data.playbook : undefined;
 const number = playbook && String(playbook.number).padStart(3, "0");
@@ -81,7 +85,7 @@ const date = new Intl.DateTimeFormat("en-US", {
     ) : (
       <>
         <h1>{data.title}</h1>
-        <p class="lead">{data.summary}</p>
+        {!cover && <p class="lead">{data.summary}</p>}
       </>
     )}
     <div class="prose">
@@ -90,13 +94,7 @@ const date = new Intl.DateTimeFormat("en-US", {
         {entry.collection === "blogs" &&
           ` · ${entry.data.author} · ${minutes} min read`}
       </p>
-      {entry.collection === "blogs" && entry.data.cover && (
-        <img
-          class="content-image"
-          src={entry.data.cover.src}
-          alt={entry.data.cover.alt}
-        />
-      )}
+      {cover && <img class="content-image article-cover" {...cover} />}
       {entry.collection === "blogs" && entry.data.tags.length > 0 && (
         <p>{entry.data.tags.join(" · ")}</p>
       )}
@@ -159,22 +157,26 @@ const date = new Intl.DateTimeFormat("en-US", {
         </p>
       )}
       <Content />
-      <p class="actions screen-only">
-        {playbook && (
-          <>
-            <a class="button" href={`/print/${entry.id}.pdf`} download>
-              Download Playbook PDF
-            </a>{" "}
-          </>
-        )}
-        <a
-          href={sharingImage}
-          {...externalLinkAttributes(sharingImage)}
-          download
-        >
-          Download sharing card
-        </a>
-      </p>
+      {(playbook || sharingImage) && (
+        <p class="actions screen-only">
+          {playbook && (
+            <>
+              <a class="button" href={`/print/${entry.id}.pdf`} download>
+                Download Playbook PDF
+              </a>{" "}
+            </>
+          )}
+          {sharingImage && (
+            <a
+              href={sharingImage}
+              {...externalLinkAttributes(sharingImage)}
+              download
+            >
+              Download sharing card
+            </a>
+          )}
+        </p>
+      )}
       {related.length > 0 && (
         <>
           <h2>Related articles</h2>

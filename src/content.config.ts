@@ -11,7 +11,7 @@ const common = z.object({
   draft: z.boolean().default(true),
   seoTitle: z.string().optional(),
   seoDescription: z.string().optional(),
-  shareImage: z.string().optional(),
+  shareImage: z.union([z.string(), z.literal(false)]).optional(),
   shareImageAlt: z.string().optional(),
 });
 const projects = defineCollection({
@@ -46,7 +46,14 @@ const blogs = defineCollection({
     feedId: z.url().optional(),
     tags: z.array(z.string()).default([]),
     related: z.array(z.string()).default([]),
-    cover: z.object({ src: z.string(), alt: z.string() }).optional(),
+    cover: z
+      .object({
+        src: z.string(),
+        alt: z.string(),
+        width: z.number().int().positive().optional(),
+        height: z.number().int().positive().optional(),
+      })
+      .optional(),
   }),
 });
 const resources = defineCollection({

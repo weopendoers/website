@@ -88,8 +88,17 @@ export const pages = {
   },
 };
 
+type PublicPage = {
+  url: string;
+  title: string;
+  summary: string;
+  section: string;
+  keywords: string;
+  shareImage?: string | false;
+};
+
 export async function publicPages() {
-  const pagesOnSite = [
+  const pagesOnSite: PublicPage[] = [
     {
       url: "/",
       title: site.tagline,
@@ -130,6 +139,7 @@ export async function publicPages() {
         summary: data.summary,
         section,
         keywords: body ?? "",
+        shareImage: data.shareImage,
       });
     }
   }

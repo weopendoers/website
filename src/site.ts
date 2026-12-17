@@ -26,7 +26,7 @@ export const site = {
     summary:
       "Zhengxiang Wang founded OpenDoers to help people learn what AI can do, apply it to everyday problems, and share what works.",
     biography: [
-      "Zhengxiang is a PhD candidate at Stony Brook University. His research examines how people and AI systems work together on tasks such as assessing writing and using conversation to identify what someone is pointing to in an image. In industry, he has worked on bringing AI to customer-facing products, including search, recommendations, and speech understanding.",
+      "Zhengxiang earned a PhD in Computational Linguistics from Stony Brook University. His research examines how people and AI systems work together on tasks such as assessing writing and using conversation to identify what someone is pointing to in an image. In industry, he has worked on bringing AI to customer-facing products, including search, recommendations, and speech understanding.",
       "That background shapes how OpenDoers works. Start with a task that matters to someone, check whether AI helps, and publish enough detail that someone else can try the same approach. We’re starting with everyday needs in the San Francisco Bay Area.",
     ],
   },

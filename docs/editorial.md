@@ -24,4 +24,4 @@ python3 -m venv /tmp/opendoers-print
 /tmp/opendoers-print/bin/python scripts/export-print.py
 ```
 
-Static builds generate a share card for every public route. An approved custom `shareImage` and its `shareImageAlt` take precedence. Search runs in the browser and indexes public pages and published collection entries.
+Static builds generate sharing cards for public routes. Set `shareImage: false` to omit a collection entry’s sharing image. An approved custom `shareImage` and its `shareImageAlt` take precedence. Search runs in the browser and indexes public pages and published collection entries.

@@ -445,6 +445,10 @@ p {
   height: auto;
 }
 
+.article-cover {
+  margin-block-end: 1.5rem;
+}
+
 .founder-note {
   border-block-start: var(--rule);
   padding-block: clamp(2.65rem, 4.5vw, 4.25rem);

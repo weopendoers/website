@@ -1,7 +1,9 @@
-# Keep the original blog, article, feed, and sharing cards reachable.
+# Keep the original blog, article, feed, and blog index sharing card reachable.
 /journal /blogs/ 301
 /journal/ /blogs/ 301
-/journal/why-im-starting-opendoers /blogs/why-im-starting-opendoers/ 301
+/journal/why-im-starting-opendoers /blogs/introducing-opendoers/ 301
+/journal/why-im-starting-opendoers/ /blogs/introducing-opendoers/ 301
+/blogs/why-im-starting-opendoers /blogs/introducing-opendoers/ 301
+/blogs/why-im-starting-opendoers/ /blogs/introducing-opendoers/ 301
 /share/journal.png /share/blogs.png 301
-/share/journal--why-im-starting-opendoers.png /share/blogs--why-im-starting-opendoers.png 301
 /journal/* /blogs/:splat 301

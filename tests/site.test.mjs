@@ -5,6 +5,7 @@ import { resolve } from "node:path";
 
 const root = resolve("dist");
 const origin = "https://weopendoers.org";
+const introduction = "/blogs/introducing-opendoers/";
 const htmlEntities = {
   amp: "&",
   apos: "'",
@@ -107,7 +108,11 @@ test("published pages are indexable and have distinct, consistent search and sha
       ["property", "og:description", description],
       ["property", "og:url", url],
       ["property", "og:site_name", "OpenDoers"],
-      ["name", "twitter:card", "summary_large_image"],
+      [
+        "name",
+        "twitter:card",
+        route === introduction ? "summary" : "summary_large_image",
+      ],
       ["name", "twitter:title", title],
       ["name", "twitter:description", description],
     ]) {
@@ -117,10 +122,14 @@ test("published pages are indexable and have distinct, consistent search and sha
     const shareImage = html.match(
       /<meta property="og:image" content="([^"]+)"/,
     )?.[1];
-    assert.ok(shareImage && new URL(shareImage).protocol === "https:", route);
-    assert.ok(
-      html.includes(`<meta name="twitter:image" content="${shareImage}"`),
-    );
+    if (route === introduction) {
+      assert.doesNotMatch(html, /(?:og|twitter):image/);
+    } else {
+      assert.ok(shareImage && new URL(shareImage).protocol === "https:", route);
+      assert.ok(
+        html.includes(`<meta name="twitter:image" content="${shareImage}"`),
+      );
+    }
     assert.match(html, /href="mailto:hello@weopendoers\.org"/);
     assert.doesNotMatch(html, /mailto:[^"]+@gmail\.com/);
   }
@@ -247,10 +256,49 @@ test("the sitemap and RSS feed match the published routes and the error page is 
   assert.doesNotMatch(notFound, /rel="canonical"/);
 });
 
+test("the OpenDoers introduction keeps its date and redirects and omits its sharing card", async () => {
+  const article = pages.get(introduction);
+  assert.ok(article);
+  assert.match(
+    article,
+    /<h1>Introducing OpenDoers: Making AI Work for Everyone<\/h1>/,
+  );
+  assert.match(
+    article,
+    /<time datetime="2026-11-26T00:00:00\.000Z"[^>]*>November 26, 2026<\/time> · OpenDoers/,
+  );
+  assert.match(
+    article,
+    /src="\/images\/introducing-opendoers\.webp" alt="[^"]+" width="1600" height="900"/,
+  );
+  assert.doesNotMatch(article, /Download sharing card|Zhengxiang Wang/);
+  assert.ok(
+    pages.get("/blogs/").includes('href="/blogs/introducing-opendoers/"'),
+  );
+  const redirects = (await readFile(resolve(root, "_redirects"), "utf8")).split(
+    "\n",
+  );
+  for (const oldRoute of [
+    "/blogs/why-im-starting-opendoers/",
+    "/journal/why-im-starting-opendoers/",
+  ]) {
+    assert.ok(!pages.has(oldRoute));
+    assert.ok(redirects.includes(oldRoute + " " + introduction + " 301"));
+    assert.ok(
+      redirects.includes(oldRoute.slice(0, -1) + " " + introduction + " 301"),
+    );
+  }
+  await assert.rejects(
+    access(resolve(root, "share/blogs--introducing-opendoers.png")),
+    { code: "ENOENT" },
+  );
+});
+
 test("generated sharing cards are unique and printable resources link to PDF files", async () => {
   const cardUrls = new Set();
   for (const [route, html] of pages) {
     const card = html.match(/<meta property="og:image" content="([^"]+)"/)?.[1];
+    if (route === introduction) continue;
     assert.ok(card, route);
     const { pathname } = new URL(card);
     if (pathname.startsWith("/share/")) {

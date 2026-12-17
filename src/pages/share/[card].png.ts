@@ -7,12 +7,14 @@ import { site } from "../../site";
 import { escapeXml } from "../../xml";
 
 export const getStaticPaths = async () =>
-  (await publicPages()).map(({ url, title, section }) => ({
-    params: {
-      card: shareImageFor(url).slice("/share/".length, -".png".length),
-    },
-    props: { title, section },
-  }));
+  (await publicPages())
+    .filter(({ shareImage }) => shareImage !== false)
+    .map(({ url, title, section }) => ({
+      params: {
+        card: shareImageFor(url).slice("/share/".length, -".png".length),
+      },
+      props: { title, section },
+    }));
 
 export const GET: APIRoute = async ({ params, props }) => {
   if (params.card === "2027") return renderCampaignArt("social");

@@ -17,6 +17,10 @@ The avatar works for GitHub and future social profiles. The 64-pixel favicon ser
 
 Regenerate exports with `node scripts/export-brand.mjs`. Brand assets are outside the website’s MIT code license.
 
+Regenerate the introduction’s 1600 × 900 WebP cover with
+`uv run scripts/export-introduction-cover.py`. The script uses the official
+sprout export.
+
 ## Visual system
 
 - **Color** — Growth green `#176642` for primary links and actions, humanity

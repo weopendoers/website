@@ -28,6 +28,8 @@ const primaryPages = [
   "/contact/",
   "/privacy/",
   "/brand-usage/",
+  "/everyday-ai/",
+  "/everyday-ai/daily-nutritions/",
   "/2027/",
   "/discovery/",
   "/field-lab/",

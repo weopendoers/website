@@ -32,6 +32,7 @@ export const site = {
   },
 };
 export const navigation = [
+  ["Marketplace", "/everyday-ai/"],
   ["About", "/about/"],
   ["Learn", "/resources/"],
   ["Our Work", "/projects/"],

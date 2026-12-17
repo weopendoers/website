@@ -1,0 +1,106 @@
+---
+import Base from "../../layouts/Base.astro";
+import { featurePages } from "../../everyday";
+import { externalLinkAttributes } from "../../links.mjs";
+
+const page = featurePages["/everyday-ai/daily-nutritions/"];
+const demo = "/demos/daily-nutritions/demo.html";
+const repo = "https://github.com/weopendoers/daily-nutritions";
+const revision = "1d19c854c0bf77669439d8e50c55204e21500f98";
+const source = `${repo}/tree/${revision}`;
+const userGuide = `${repo}/blob/${revision}/docs/user-guide.md`;
+const reproduction = `${repo}/blob/${revision}/docs/reproduce.md`;
+---
+
+<Base title={page.title} description={page.summary}>
+  <section class="wrap section">
+    <div class="case-intro">
+      <div class="prose">
+        <a href="/everyday-ai/">Everyday AI Marketplace</a>
+        <p class="eyebrow">Health &amp; Well-being · Food &amp; Nutrition</p>
+        <h1>{page.title}</h1>
+        <p class="lead">{page.summary}</p>
+        <div class="actions">
+          <a class="button" href={demo}>
+            Try with example meals
+          </a>
+          <a class="textlink" href={source} {...externalLinkAttributes(source)}>
+            Source code
+          </a>
+        </div>
+      </div>
+      <img
+        src="/demos/daily-nutritions/shared/harvest.svg"
+        width="440"
+        height="280"
+        alt=""
+      />
+    </div>
+    <div class="prose case-details">
+      <h2>Try one journal entry</h2>
+      <p>
+        From Overview, choose <strong>Log food</strong>, then choose
+        <strong>Estimate from text or photos</strong>. Enter a fictional meal
+        description, choose Analyze, and adjust a value before saving. Check
+        what changes in the daily totals and the Trends view. Reset the demo to
+        start again.
+      </p>
+      <h2>Where AI helps</h2>
+      <p>
+        The original local app uses Codex to turn a meal description or photos
+        into a draft nutrient estimate you can review. The demo uses a
+        prewritten estimate to show that step. Its values are illustrative.
+      </p>
+      <h2>Use and reproduce the app</h2>
+      <p>
+        The{" "}
+        <a href={userGuide} {...externalLinkAttributes(userGuide)}>
+          user guide
+        </a>{" "}
+        covers all five tabs. The{" "}
+        <a href={reproduction} {...externalLinkAttributes(reproduction)}>
+          reproduction guide
+        </a>{" "}
+        includes exact setup and verification steps.
+      </p>
+      <h2>What the demo stores</h2>
+      <p>
+        The demo starts with fictional meals and runs in your browser. Edits
+        clear when you reload the page. It makes no AI requests or uploads.
+      </p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .case-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 25rem);
+    gap: 2rem;
+    align-items: center;
+  }
+
+  .case-intro img {
+    width: 100%;
+    height: auto;
+  }
+
+  .case-intro .eyebrow {
+    margin-top: 1.3rem;
+  }
+
+  .case-details {
+    margin-top: 2.75rem;
+  }
+
+  @media (max-width: 48rem) {
+    .case-intro {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    .case-intro img {
+      max-width: 20rem;
+    }
+  }
+</style>

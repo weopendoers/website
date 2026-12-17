@@ -1,25 +1,9 @@
 ---
 import Base from "../layouts/Base.astro";
-import { published } from "../editorial";
-import { examples, featurePages, goals, startingPoints } from "../everyday";
+import { featurePages, goals, startingPoints } from "../everyday";
 import { resourceTopics } from "../site";
 
 const page = featurePages["/discovery/"];
-const resources = await published("resources");
-const matches = examples.flatMap(({ topic, slug }) => {
-  const resource = resources.find(({ id }) => id === slug);
-  const audience = resourceTopics.find(({ id }) => id === topic);
-  return resource && audience
-    ? [
-        {
-          topic,
-          audience: audience.title,
-          title: resource.data.title,
-          url: `/resources/${slug}/`,
-        },
-      ]
-    : [];
-});
 ---
 
 <Base title={page.title} description={page.summary}>
@@ -32,9 +16,9 @@ const matches = examples.flatMap(({ topic, slug }) => {
         Where would you use it?
         <select id="audience" required>
           <option value="">Choose an area</option>
-          {matches.map(({ topic, audience, title, url }) => (
-            <option value={topic} data-title={title} data-url={url}>
-              {audience}
+          {resourceTopics.map(({ id, title, description }) => (
+            <option value={id} data-tip={description}>
+              {title}
             </option>
           ))}
         </select>
@@ -77,27 +61,18 @@ const matches = examples.flatMap(({ topic, slug }) => {
       <h2 id="discovery-heading" tabindex="-1">
         Your starting point
       </h2>
+      <p id="discovery-audience"></p>
       <p id="discovery-tip"></p>
       <p id="discovery-experience"></p>
-      <p>
-        Try a worked example in your area <a id="discovery-link"></a>.
-      </p>
       <p>
         After you try it, compare the result with your usual approach. Keep
         using AI if it helps and you can check the output.
       </p>
     </section>
     <div class="prose">
-      <h2>Browse the starter Playbooks</h2>
-      <ul>
-        {matches.map(({ title, url }) => (
-          <li>
-            <a href={url}>{title}</a>
-          </li>
-        ))}
-      </ul>
+      <h2>Try an example</h2>
       <p>
-        <a href="/resources/">See all Playbooks and their evidence levels</a>
+        <a href="/everyday-ai/">Explore EverydayAI examples</a>.
       </p>
     </div>
   </section>
@@ -114,13 +89,13 @@ const matches = examples.flatMap(({ topic, slug }) => {
   const experienceTip = document.querySelector<HTMLElement>(
     "#discovery-experience",
   )!;
-  const link = document.querySelector<HTMLAnchorElement>("#discovery-link")!;
+  const audienceTip = document.querySelector<HTMLElement>(
+    "#discovery-audience",
+  )!;
   form.hidden = false;
   form.addEventListener("submit", (event) => {
     event.preventDefault();
-    const selected = audience.selectedOptions[0];
-    link.href = selected.dataset.url!;
-    link.textContent = selected.dataset.title!;
+    audienceTip.textContent = audience.selectedOptions[0].dataset.tip!;
     tip.textContent = goal.selectedOptions[0].dataset.tip!;
     experienceTip.textContent = experience.selectedOptions[0].dataset.tip!;
     result.hidden = false;

@@ -1,13 +1,12 @@
 ---
 import Base from "../layouts/Base.astro";
 import { published } from "../editorial";
-import { examples, featurePages } from "../everyday";
+import { featurePages } from "../everyday";
 import { campaign } from "../campaign";
-import { resourceTopics, site, values } from "../site";
+import { site, values } from "../site";
 const [latest] = await published("blogs");
-const starter = (await published("resources")).find(
-  ({ id }) => id === examples[0].slug,
-);
+const everyday = featurePages["/everyday-ai/"];
+const dailyNutritions = featurePages["/everyday-ai/daily-nutritions/"];
 const annual = featurePages["/2027/"];
 const intro =
   "OpenDoers is an independent Bay Area initiative helping people, small businesses, and communities explore practical ways to use AI in everyday life.";
@@ -162,7 +161,7 @@ const intro =
       </div>
       <div>
         <p>
-          OpenDoers is at an early stage. We’re starting with practical guides
+          OpenDoers is at an early stage. We’re starting with practical examples
           and questions to explore with people in the San Francisco Bay Area.
         </p>
         <p>
@@ -216,23 +215,19 @@ const intro =
           Start with a task you already do. We’re exploring these areas with the
           everyday needs of Bay Area communities in mind.
         </p>
-        {starter && (
-          <p>
-            <a class="textlink" href={`/resources/${starter.id}/`}>
-              Try a Playbook: {starter.data.title.toLowerCase()} →
-            </a>
-          </p>
-        )}
-        <a class="textlink" href="/field-lab/">
-          Explore the Field Lab →
+        <a class="textlink" href="/everyday-ai/">
+          Explore {everyday.title} →
         </a>
       </div>
       <ul class="work-list">
-        {resourceTopics.map(({ id, title }) => (
-          <li>
-            <a href={`/resources/#${id}`}>{title}</a>
-          </li>
-        ))}
+        <li>
+          <a href="/everyday-ai/daily-nutritions/">{dailyNutritions.title}</a>
+          <p>{dailyNutritions.summary}</p>
+        </li>
+        <li>
+          <a href="/field-lab/">Field Lab</a>
+          <p>See the questions OpenDoers plans to investigate.</p>
+        </li>
       </ul>
     </div>
   </section>
@@ -254,12 +249,10 @@ const intro =
           <p>{latest.data.summary}</p>
         </li>
       )}
-      {starter && (
-        <li>
-          <a href="/resources/">Four practical AI guides</a>
-          <p>Try a small task and check the result against the source.</p>
-        </li>
-      )}
+      <li>
+        <a href="/everyday-ai/">{everyday.title}</a>
+        <p>{everyday.summary}</p>
+      </li>
     </ul>
   </section>
   {site.founder.approved && (

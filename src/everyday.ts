@@ -1,17 +1,18 @@
 import { campaign } from "./campaign";
+import { everydayAIName } from "./site";
 
 export const featurePages = {
   "/everyday-ai/": {
-    title: "Everyday AI Marketplace",
+    title: everydayAIName,
     summary:
       "Try practical AI tools and workflows for tasks you do in everyday life.",
-    section: "Marketplace",
+    section: everydayAIName,
   },
   "/everyday-ai/daily-nutritions/": {
     title: "Daily Nutritions",
     summary:
       "Log an example meal, review a nutrient estimate, and see how it changes your daily totals.",
-    section: "Marketplace",
+    section: everydayAIName,
   },
   "/2027/": {
     title: campaign.title,
@@ -39,7 +40,7 @@ export const featurePages = {
   },
   "/search/": {
     title: "Search OpenDoers",
-    summary: "Find OpenDoers Playbooks, blog posts, and site pages.",
+    summary: "Find EverydayAI examples, blog posts, and OpenDoers pages.",
     section: "Find a page",
   },
 } as const;

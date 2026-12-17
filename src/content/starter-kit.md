@@ -14,7 +14,7 @@ Invite a small group to bring one everyday task. Pick a setting that works for t
 
 ## Bring these materials
 
-Choose a [starter Playbook](/resources/) and print its example and checks. Bring paper for comparing answers and a copy of the field note template below. The [OpenDoers sprout](/brand/favicon.png) is available for reference. Ask OpenDoers before using the mark to identify an event or group.
+Choose an [EverydayAI example](/everyday-ai/) and prepare a sample task and a way to check the result. Bring paper for comparing answers and a copy of the field note template below. The [OpenDoers sprout](/brand/favicon.png) is available for reference. Ask OpenDoers before using the mark to identify an event or group.
 
 ## Record a field note
 

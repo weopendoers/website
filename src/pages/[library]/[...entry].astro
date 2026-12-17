@@ -2,13 +2,13 @@
 import { externalLinkAttributes } from "../../links.mjs";
 import { render } from "astro:content";
 import Base from "../../layouts/Base.astro";
-import { library, published, type Library } from "../../editorial";
+import { library, published, publicLibraries } from "../../editorial";
 import { evidence } from "../../everyday";
 import { shareImageFor } from "../../social";
 export const getStaticPaths = async () =>
   (
     await Promise.all(
-      (Object.keys(library) as Library[]).map(async (name) =>
+      publicLibraries.map(async (name) =>
         (await published(name)).map((entry) => ({
           params: { library: name, entry: entry.id },
           props: { name, entry },

@@ -7,12 +7,7 @@ import {
   publicLibraries,
 } from "../../editorial";
 import { resourceTopics, work } from "../../site";
-import {
-  evidence,
-  examples,
-  nutritionPath,
-  nutritionMedia,
-} from "../../everyday";
+import { evidence, examples, nutritionPath } from "../../everyday";
 export const getStaticPaths = async () =>
   Promise.all(
     publicLibraries.map(async (name) => ({
@@ -75,7 +70,7 @@ const groups =
       <p class="eyebrow">{copy.title}</p>
     )}
     <h1>{copy.heading}</h1>
-    <p class="lead">{copy.intro}</p>
+    {name !== "blogs" && <p class="lead">{copy.intro}</p>}
     {name === "projects" && (
       <p>
         <a href="/field-lab/">See what we plan to test in the Field Lab</a>
@@ -103,7 +98,7 @@ const groups =
       </>
     )}
     {groups.map((group) => (
-      <div class="entry-list">
+      <div class:list={["entry-list", { "blog-list": name === "blogs" }]}>
         {group.title && <h2 id={group.id}>{group.title}</h2>}
         {group.description && <p>{group.description}</p>}
         {group.id === "open-problems" && (
@@ -120,7 +115,7 @@ const groups =
         )}
         {name === "blogs" ? (
           <ul class="entry-items" role="list">
-            {articles.map(({ title, summary, url, date }) => (
+            {articles.map(({ title, url, date, cover }) => (
               <li class="entry-item">
                 <p class="quiet">
                   <time datetime={date.toISOString()}>
@@ -131,24 +126,16 @@ const groups =
                   </time>
                   {url === nutritionPath && " · EverydayAI"}
                 </p>
-                <h2 class="entry-title">
-                  <a href={url}>{title}</a>
-                </h2>
-                <p>{summary}</p>
-                {url === nutritionPath && (
-                  <a
-                    href={url}
-                    class="launch-preview"
-                    aria-label="Watch the Daily Nutritions walkthrough"
-                  >
-                    <img
-                      src={nutritionMedia + "/preview.webp"}
-                      width="1440"
-                      height="810"
-                      alt=""
-                    />
-                  </a>
-                )}
+                <a
+                  class="blog-entry-link"
+                  href={url}
+                  aria-labelledby={url.split("/").at(-2)}
+                >
+                  <h2 class="entry-title" id={url.split("/").at(-2)}>
+                    {title}
+                  </h2>
+                  {cover && <img class="blog-preview" {...cover} />}
+                </a>
               </li>
             ))}
           </ul>
@@ -180,11 +167,6 @@ const groups =
         )}
       </div>
     ))}
-    {name === "blogs" && (
-      <p class="feed-link">
-        <a href="/blogs/rss.xml">Follow the blogs with RSS</a>
-      </p>
-    )}
     {name === "resources" && (
       <>
         <p>

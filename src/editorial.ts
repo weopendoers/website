@@ -1,6 +1,11 @@
 import { getCollection } from "astro:content";
 import { site } from "./site";
-import { featurePages, nutritionDate, nutritionPath } from "./everyday";
+import {
+  featurePages,
+  nutritionDate,
+  nutritionMedia,
+  nutritionPath,
+} from "./everyday";
 export const library = {
   projects: {
     title: "Our Work",
@@ -42,12 +47,19 @@ export async function blogIndex() {
     summary: data.summary,
     date: data.date,
     feedId: "feedId" in data ? data.feedId : undefined,
+    cover: "cover" in data ? data.cover : undefined,
   }));
   articles.push({
     url: nutritionPath,
     ...featurePages[nutritionPath],
     date: nutritionDate,
     feedId: undefined,
+    cover: {
+      src: nutritionMedia + "/preview.webp",
+      alt: "Daily Nutritions showing a meal overview on desktop and nutrition trends on mobile.",
+      width: 1440,
+      height: 810,
+    },
   });
   return articles.sort((a, b) => b.date.getTime() - a.date.getTime());
 }

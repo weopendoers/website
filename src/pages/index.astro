@@ -1,12 +1,12 @@
 ---
 import Base from "../layouts/Base.astro";
 import { published } from "../editorial";
-import { featurePages } from "../everyday";
+import { featurePages, nutritionPath, nutritionMedia } from "../everyday";
 import { campaign } from "../campaign";
 import { site, values } from "../site";
 const [latest] = await published("blogs");
 const everyday = featurePages["/everyday-ai/"];
-const dailyNutritions = featurePages["/everyday-ai/daily-nutritions/"];
+const dailyNutritions = featurePages[nutritionPath];
 const annual = featurePages["/2027/"];
 const intro =
   "OpenDoers is an independent Bay Area initiative helping people, small businesses, and communities explore practical ways to use AI in everyday life.";
@@ -209,26 +209,31 @@ const intro =
   <section class="work">
     <div class="wrap section split">
       <div>
-        <p class="eyebrow">Practical AI</p>
-        <h2>What would you like to do?</h2>
-        <p>
-          Start with a task you already do. We’re exploring these areas with the
-          everyday needs of Bay Area communities in mind.
-        </p>
-        <a class="textlink" href="/everyday-ai/">
-          Explore {everyday.title} →
-        </a>
+        <p class="eyebrow">EverydayAI · Food &amp; Nutrition</p>
+        <h2>{dailyNutritions.title}</h2>
+        <p>{dailyNutritions.summary}</p>
+        <div class="actions">
+          <a class="button" href={nutritionPath}>
+            See how it works →
+          </a>
+          <a class="textlink" href="/everyday-ai/">
+            Explore {everyday.title}
+          </a>
+        </div>
       </div>
-      <ul class="work-list">
-        <li>
-          <a href="/everyday-ai/daily-nutritions/">{dailyNutritions.title}</a>
-          <p>{dailyNutritions.summary}</p>
-        </li>
-        <li>
-          <a href="/field-lab/">Field Lab</a>
-          <p>See the questions OpenDoers plans to investigate.</p>
-        </li>
-      </ul>
+      <a
+        class="launch-preview"
+        href={nutritionPath}
+        aria-label="Read about Daily Nutritions"
+      >
+        <img
+          src={nutritionMedia + "/poster.webp"}
+          width="1600"
+          height="900"
+          loading="lazy"
+          alt=""
+        />
+      </a>
     </div>
   </section>
   <section class="wrap section split updates" aria-labelledby="updates">
@@ -250,8 +255,8 @@ const intro =
         </li>
       )}
       <li>
-        <a href="/everyday-ai/">{everyday.title}</a>
-        <p>{everyday.summary}</p>
+        <a href="/field-lab/">Field Lab</a>
+        <p>See the questions OpenDoers plans to investigate.</p>
       </li>
     </ul>
   </section>

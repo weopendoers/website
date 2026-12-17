@@ -1,13 +1,13 @@
 ---
 import Base from "../../layouts/Base.astro";
-import { featurePages } from "../../everyday";
+import { featurePages, nutritionPath, nutritionMedia } from "../../everyday";
 
 const page = featurePages["/everyday-ai/"];
 const categories = [
   {
     title: "Health & Well-being",
     description: "Food and nutrition, sleep, movement, and health records.",
-    example: featurePages["/everyday-ai/daily-nutritions/"],
+    example: featurePages[nutritionPath],
   },
   {
     title: "Learning & Skills",
@@ -42,11 +42,11 @@ const categories = [
           <h2>{title}</h2>
           <p>{description}</p>
           {example && (
-            <a class="example" href="/everyday-ai/daily-nutritions/">
+            <a class="example" href={nutritionPath}>
               <img
-                src="/demos/daily-nutritions/shared/brand.svg"
-                width="44"
-                height="44"
+                src={nutritionMedia + "/poster.webp"}
+                width="1600"
+                height="900"
                 alt=""
               />
               <span>
@@ -90,14 +90,12 @@ const categories = [
   }
 
   .example {
-    display: flex;
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
     align-items: center;
-    gap: 1rem;
+    gap: clamp(1rem, 4vw, 3rem);
     margin-top: 1.2rem;
-    padding: 0.85rem;
-    border: 1px solid #ccdccc;
-    border-radius: 0.6rem;
-    background: white;
+    text-decoration: none;
     color: inherit;
   }
 
@@ -106,12 +104,23 @@ const categories = [
     display: block;
   }
 
+  .example img {
+    width: 100%;
+    height: auto;
+    border-radius: 0.65rem;
+  }
   .example strong {
+    font-size: clamp(1.45rem, 2.8vw, 2.3rem);
+    line-height: 1.1;
+    margin-bottom: 0.8rem;
     text-decoration: underline;
+    text-underline-offset: 0.18em;
+    text-decoration-thickness: 1px;
   }
 
   @media (max-width: 40rem) {
-    .categories {
+    .categories,
+    .example {
       grid-template-columns: 1fr;
     }
   }

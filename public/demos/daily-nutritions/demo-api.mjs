@@ -11,7 +11,7 @@ const newest = (a, b) => b.local.localeCompare(a.local);
 
 export function makeDemoJournal(day = today()) {
   let entries = sampleMeals(day);
-  const reports = sampleReports(day);
+  const reports = sampleReports(day, entries);
   let revision = 1;
   let goalNote = demoGoal;
   let goals = {};
@@ -76,7 +76,7 @@ export function makeDemoJournal(day = today()) {
         };
       }
       case "photo":
-        return exampleEstimate();
+        return exampleEstimate(data.get("description") ?? "");
       case "photo-settings":
         if (data) photoSettings = { ...data };
         return { settings: photoSettings, defaults, models, efforts };

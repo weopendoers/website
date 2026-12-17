@@ -220,7 +220,9 @@ test("the sitemap and RSS feed match the published routes and the error page is 
   );
   assert.deepEqual(
     items.sort(),
-    blogsRoutes.map((route) => origin + route).sort(),
+    [...blogsRoutes, "/everyday-ai/daily-nutritions/"]
+      .map((route) => origin + route)
+      .sort(),
   );
   assert.match(
     pages.get("/blogs/"),
@@ -319,4 +321,27 @@ test("inline links retain spaces between words in rendered prose", () => {
       );
     }
   }
+});
+
+test("the product story has a single URL, accessible video and a working demo", async () => {
+  const path = "/everyday-ai/daily-nutritions/";
+  for (const route of ["/", "/blogs/", "/everyday-ai/", "/search/"]) {
+    assert.ok(pages.get(route).includes(`href="${path}"`), route);
+  }
+  const html = pages.get(path);
+  assert.match(html, /og:type" content="article"/);
+  assert.match(html, /Video transcript/);
+  assert.match(html, /<video[^>]+controls/);
+  assert.doesNotMatch(html, /<video[^>]+autoplay/);
+  for (const [, file] of html.matchAll(
+    /(?:src|srcset|poster|href)="(\/(?:media|demos)\/daily-nutritions\/[^"]+)"/g,
+  )) {
+    await access(resolve(root, "." + file));
+  }
+  const demo = await readFile(
+    resolve(root, "demos/daily-nutritions/demo.html"),
+    "utf8",
+  );
+  assert.match(demo, /connect-src 'none'/);
+  assert.match(demo, /noindex/);
 });

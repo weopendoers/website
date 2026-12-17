@@ -1,12 +1,12 @@
 import type { APIRoute } from "astro";
-import { library, published } from "../../editorial";
+import { library, blogIndex } from "../../editorial";
 import { site } from "../../site";
 import { escapeXml } from "../../xml";
 
 export const GET: APIRoute = async ({ site: origin }) => {
   const indexUrl = escapeXml(new URL("/blogs/", origin).href);
-  const items = (await published("blogs")).map(({ id, data }) => {
-    const url = escapeXml(new URL(`/blogs/${id}/`, origin).href);
+  const items = (await blogIndex()).map((data) => {
+    const url = escapeXml(new URL(data.url, origin).href);
     const guid =
       "feedId" in data && data.feedId
         ? `<guid isPermaLink="false">${escapeXml(data.feedId)}</guid>`

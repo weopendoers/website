@@ -826,3 +826,19 @@ button.button {
     color: #333;
   }
 }
+
+.launch-preview,
+.launch-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.8rem;
+}
+.launch-preview {
+  margin-block: 1rem;
+  box-shadow: 0 12px 40px #263e2912;
+}
+.launch-preview:hover {
+  outline: 2px solid var(--green);
+  outline-offset: 4px;
+}

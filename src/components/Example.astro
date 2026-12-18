@@ -1,4 +1,5 @@
 ---
+import ProductCover from "./ProductCover.astro";
 import { nutritionMedia, nutritionPath } from "../everyday";
 const { detailed = false } = Astro.props;
 ---
@@ -22,12 +23,14 @@ const { detailed = false } = Astro.props;
         </a>
       </div>
     </div>
-    <img
-      src={nutritionMedia + "/preview.webp"}
-      width="1440"
-      height="810"
-      alt="Daily Nutritions showing a meal overview on desktop and a nutrient chart on mobile."
-    />
+    <ProductCover>
+      <img
+        src={nutritionMedia + "/preview.webp"}
+        width="1440"
+        height="810"
+        alt="Daily Nutritions showing a meal overview on desktop and a nutrient chart on mobile."
+      />
+    </ProductCover>
   </div>
   {detailed && (
     <dl>
@@ -64,13 +67,8 @@ const { detailed = false } = Astro.props;
     font-weight: 610;
     color: var(--ink);
   }
-  img,
   dl {
     border-radius: var(--radius);
-  }
-  img {
-    width: 100%;
-    height: auto;
   }
   dl {
     --angle: 105deg;

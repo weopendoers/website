@@ -494,3 +494,26 @@ test("snack choices match the journal and the published example totals", async (
     [1695, 73, 41],
   ]);
 });
+
+test("Daily Nutritions carries the OpenDoers signature on covers and in the demo", async () => {
+  for (const path of ["/", "/blogs/", "/everyday-ai/"]) {
+    const html = pages.get(path);
+    assert.equal(html.match(/class="product-cover"/g)?.length, 1);
+    assert.match(
+      html,
+      /class="product-cover"[^>]*>\s*<img[^>]+preview\.webp[^>]*>\s*<span class="signature"[^>]*>\s*<img src="\/brand\/icon\.svg"/,
+    );
+  }
+  assert.doesNotMatch(
+    pages.get("/everyday-ai/daily-nutritions/"),
+    /class="product-cover"/,
+  );
+  const demo = await readFile(
+    resolve(root, "demos/daily-nutritions/shared/app.mjs"),
+    "utf8",
+  );
+  assert.match(
+    demo,
+    /Daily Nutritions<small class="credit"><img src="\/brand\/icon\.svg" alt="">by OpenDoers/,
+  );
+});

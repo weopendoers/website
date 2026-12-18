@@ -1,0 +1,58 @@
+<span class="product-cover">
+  <slot />
+  <span class="signature" aria-hidden="true">
+    <img src="/brand/icon.svg" alt="" />
+    <span>
+      <b>Open</b>Doers
+    </span>
+  </span>
+</span>
+<style>
+  .product-cover {
+    container-type: inline-size;
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border-radius: var(--radius, 14px);
+    aspect-ratio: 16/9;
+    background: linear-gradient(35deg, #d2e7d4, #f0f4dc 50%, #fee2be);
+  }
+  :global(.blog-entry-link) .product-cover {
+    border-radius: 8px;
+  }
+  .product-cover > :global(img:first-child) {
+    display: block;
+    position: absolute;
+    height: auto;
+    width: 94%;
+    left: 3%;
+    bottom: -0.5%;
+    border-radius: 0;
+    mask-image:
+      linear-gradient(to right, transparent, black 5%, black 95%, transparent),
+      linear-gradient(transparent, black 7%, black 94%, transparent);
+    mask-composite: intersect;
+  }
+  .product-cover .signature {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 0.55cqw;
+    top: 5.3%;
+    left: 6.5%;
+    font:
+      800 2.44cqw/1 "DM Sans Variable",
+      sans-serif;
+    letter-spacing: -0.055em;
+    color: var(--ink);
+  }
+  .signature b {
+    color: var(--green);
+    font-weight: inherit;
+  }
+  .product-cover .signature img {
+    width: 4.15cqw;
+    height: auto;
+    border-radius: 0;
+  }
+</style>

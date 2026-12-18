@@ -1,4 +1,5 @@
 ---
+import ProductCover from "../../components/ProductCover.astro";
 import Base from "../../layouts/Base.astro";
 import { blogIndex, library } from "../../editorial";
 import { nutritionPath } from "../../everyday";
@@ -30,7 +31,14 @@ const copy = library.blogs;
               <h2 class="entry-title" id={url.split("/").at(-2)}>
                 {title}
               </h2>
-              {cover && <img class="blog-preview" {...cover} />}
+              {cover &&
+                (url === nutritionPath ? (
+                  <ProductCover>
+                    <img class="blog-preview" {...cover} />
+                  </ProductCover>
+                ) : (
+                  <img class="blog-preview" {...cover} />
+                ))}
             </a>
           </li>
         ))}

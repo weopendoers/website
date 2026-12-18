@@ -124,8 +124,8 @@ const intro =
       </svg>
     </figure>
   </section>
-  <section class="annual">
-    <div class="wrap section split">
+  <section class="annual wrap">
+    <div class="section split">
       <div>
         <p class="eyebrow">An OpenDoers initiative · 2027</p>
         <h2>{campaign.title}</h2>
@@ -173,13 +173,16 @@ const intro =
 </Base>
 <style>
   /* Keep the campaign cooler than the adjacent nutrition preview. */
-  .annual {
+  .annual .section {
     --angle: 28deg;
+    border-radius: var(--radius);
+    padding: clamp(1.75rem, 4vw, 3.5rem) clamp(1.25rem, 4.2vw, 3.75rem);
+    column-gap: clamp(2rem, 4vw, 4rem);
     background: linear-gradient(var(--angle), #cfdfcc, #dfedda, #d3eee4);
     color: var(--ink);
   }
   @media (max-width: 48rem) {
-    .annual {
+    .annual .section {
       --angle: 54deg;
     }
   }
@@ -190,9 +193,6 @@ const intro =
     font-size: 0.9rem;
     font-weight: 630;
   }
-  .annual .section {
-    padding-block: clamp(2.1rem, 4vw, 4rem);
-  }
   .annual .split p:last-child {
     text-wrap: balance;
     margin: 0;
@@ -201,7 +201,8 @@ const intro =
   .annual-question {
     border: 0;
     padding: 0;
-    gap: 1.2rem;
+    gap: clamp(0.9rem, 1.6vw, 1.3rem);
+    grid-template-columns: clamp(3.75rem, 9.5vw, 8rem) minmax(0, 1fr);
   }
   .annual-mark {
     grid-row: auto;

@@ -8,7 +8,7 @@ export default [
       "dist/**",
       ".astro/**",
       "node_modules/**",
-      "public/demos/daily-nutritions/**",
+      "public/demos/menumoir/**",
     ],
   },
   js.configs.recommended,

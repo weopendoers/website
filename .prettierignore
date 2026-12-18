@@ -2,4 +2,4 @@ dist/
 node_modules/
 .astro/
 public/brand/
-public/demos/daily-nutritions/
+public/demos/menumoir/

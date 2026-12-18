@@ -10,9 +10,9 @@ import {
 import { externalLinkAttributes } from "../../links.mjs";
 
 const page = featurePages[nutritionPath];
-const demo = "/demos/daily-nutritions/demo.html";
-const repo = "https://github.com/weopendoers/daily-nutritions";
-const revision = "715272c6dd4971b9064c9af6ab58dff3b920b739";
+const demo = "/demos/menumoir/demo.html";
+const repo = "https://github.com/weopendoers/menumoir";
+const revision = "5f0e71b971f50178b397151d7d0530ffcb1b889a";
 const source = `${repo}/tree/${revision}`;
 const userGuide = `${repo}/blob/${revision}/docs/user-guide.md`;
 const reproduction = `${repo}/blob/${revision}/docs/reproduce.md`;
@@ -22,7 +22,7 @@ const reproduction = `${repo}/blob/${revision}/docs/reproduce.md`;
   title={page.title}
   description={page.summary}
   type="article"
-  imageAlt="Meet Daily Nutritions. The desktop journal and a mobile fiber chart."
+  imageAlt="Meet Menumoir. The desktop journal and a mobile fiber chart."
 >
   <article class="launch wrap">
     <header class="headline">
@@ -37,9 +37,9 @@ const reproduction = `${repo}/blob/${revision}/docs/reproduce.md`;
         <a href="/everyday-ai/">EverydayAI</a>
       </p>
       <h1>
-        Meet <span>Daily Nutritions</span>
+        Meet <span>Menumoir</span>
       </h1>
-      <p class="deck">Understand what you eat, one meal at a time.</p>
+      <p class="deck">A lifetime of meals, one day at a time.</p>
       <a class="button" href={demo}>
         Try the demo <span aria-hidden="true">→</span>
       </a>
@@ -54,7 +54,7 @@ const reproduction = `${repo}/blob/${revision}/docs/reproduce.md`;
           playsinline
           preload="none"
           poster={media + "/poster.webp"}
-          aria-label="Daily Nutritions walkthrough with fictional meals, 45 seconds, instrumental music"
+          aria-label="Menumoir walkthrough with fictional meals, 45 seconds, instrumental music"
         >
           <source src={media + "/walkthrough.mp4"} type="video/mp4" />
           <a href={media + "/walkthrough.mp4"}>Watch the walkthrough</a>
@@ -84,7 +84,9 @@ const reproduction = `${repo}/blob/${revision}/docs/reproduce.md`;
       <p>
         When you’re hungry or in a hurry, typing out every ingredient can wait
         until tomorrow. Taking a photo before the first bite takes a few
-        seconds. That’s enough to start an entry in Daily Nutritions.
+        seconds. That’s enough to start an entry in Menumoir. The name pairs
+        “menu” with “memoir”. Over time, the entries become a record of what you
+        ate and how your habits changed.
       </p>
     </section>
 
@@ -253,10 +255,10 @@ const reproduction = `${repo}/blob/${revision}/docs/reproduce.md`;
         amounts in mind.
       </p>
       <p>
-        In <strong>Health summaries</strong>, open yesterday’s example and
-        expand the goal that was in place at the time. The summary points to a
-        specific food you can check in the log. In this case, it’s the lentil
-        soup again.
+        Open <strong>Yummary</strong> for nutrition summaries. Choose
+        yesterday’s example and expand the goal that was in place at the time.
+        The summary points to a specific food you can check in the log. In this
+        case, it’s the lentil soup again.
       </p>
     </section>
     <figure class="phones">
@@ -285,9 +287,9 @@ const reproduction = `${repo}/blob/${revision}/docs/reproduce.md`;
     <section>
       <h2>Built with AI, for everyday life</h2>
       <p>
-        AI played two roles in Daily Nutritions. A coding agent helped build the
-        journal itself. In the local app, Codex also helps with the day-to-day
-        work of turning a meal photo into a draft you can review.
+        AI played two roles in Menumoir. A coding agent helped build the journal
+        itself. In the local app, Codex also helps with the day-to-day work of
+        turning a meal photo into a draft you can review.
       </p>
       <p>
         Once you have the code, you can change the questions the journal helps

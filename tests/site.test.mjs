@@ -28,7 +28,7 @@ const primaryPages = [
   "/privacy/",
   "/brand-usage/",
   "/everyday-ai/",
-  "/everyday-ai/daily-nutritions/",
+  "/everyday-ai/menumoir/",
   "/discovery/",
   "/starter-kit/",
 ];
@@ -277,7 +277,7 @@ test("the sitemap and RSS feed match the published routes and the error page is 
   );
   assert.deepEqual(
     items.sort(),
-    [...blogsRoutes, "/everyday-ai/daily-nutritions/"]
+    [...blogsRoutes, "/everyday-ai/menumoir/"]
       .map((route) => origin + route)
       .sort(),
   );
@@ -390,7 +390,7 @@ test("external web links open in a separate tab and internal links stay in place
 
 test("the annual theme precedes the demo and paused pages stay private", async () => {
   const home = pages.get("/");
-  assert.match(home, /The Year of Everyday AI[\s\S]*Daily Nutritions/);
+  assert.match(home, /The Year of Everyday AI[\s\S]*Menumoir/);
   const paused = /\/(?:2027|field-lab)\//;
   for (const html of pages.values()) assert.doesNotMatch(html, paused);
   assert.doesNotMatch(
@@ -414,7 +414,7 @@ test("inline links retain spaces between words in rendered prose", () => {
 });
 
 test("the product story has a single URL, accessible video and a working demo", async () => {
-  const path = "/everyday-ai/daily-nutritions/";
+  const path = "/everyday-ai/menumoir/";
   for (const route of ["/", "/blogs/", "/everyday-ai/"]) {
     assert.ok(pages.get(route).includes(`href="${path}"`), route);
   }
@@ -424,22 +424,22 @@ test("the product story has a single URL, accessible video and a working demo", 
   assert.match(html, /<video[^>]+controls/);
   assert.doesNotMatch(html, /<video[^>]+autoplay/);
   for (const [, file] of html.matchAll(
-    /(?:src|srcset|poster|href)="(\/(?:media|demos)\/daily-nutritions\/[^"]+)"/g,
+    /(?:src|srcset|poster|href)="(\/(?:media|demos)\/menumoir\/[^"]+)"/g,
   )) {
     await access(resolve(root, "." + file));
   }
   const demo = await readFile(
-    resolve(root, "demos/daily-nutritions/demo.html"),
+    resolve(root, "demos/menumoir/demo.html"),
     "utf8",
   );
   assert.match(demo, /connect-src 'none'/);
   assert.match(demo, /noindex/);
 });
 
-test("Daily Nutritions uses high-resolution media for both layouts", async () => {
+test("Menumoir uses high-resolution media for both layouts", async () => {
   const { default: sharp } = await import("sharp");
-  const story = pages.get("/everyday-ai/daily-nutritions/");
-  const dir = resolve(root, "media/daily-nutritions");
+  const story = pages.get("/everyday-ai/menumoir/");
+  const dir = resolve(root, "media/menumoir");
   const minimumWidths = {
     poster: 2560,
     preview: 1440,
@@ -467,8 +467,8 @@ test("Daily Nutritions uses high-resolution media for both layouts", async () =>
 
 test("snack choices match the journal and the published example totals", async () => {
   const { exampleEstimate, sampleMeals } =
-    await import("../dist/demos/daily-nutritions/fixtures.mjs");
-  const story = pages.get("/everyday-ai/daily-nutritions/");
+    await import("../dist/demos/menumoir/fixtures.mjs");
+  const story = pages.get("/everyday-ai/menumoir/");
   const options = Array.from(
     story.matchAll(/<input[^>]*name="snack"[^>]*value="([^"]+)"/g),
     (match) => match[1],
@@ -495,7 +495,7 @@ test("snack choices match the journal and the published example totals", async (
   ]);
 });
 
-test("Daily Nutritions carries the OpenDoers signature on covers and in the demo", async () => {
+test("Menumoir carries the OpenDoers signature on covers and in the demo", async () => {
   for (const path of ["/", "/blogs/", "/everyday-ai/"]) {
     const html = pages.get(path);
     assert.equal(html.match(/class="product-cover"/g)?.length, 1);
@@ -505,15 +505,32 @@ test("Daily Nutritions carries the OpenDoers signature on covers and in the demo
     );
   }
   assert.doesNotMatch(
-    pages.get("/everyday-ai/daily-nutritions/"),
+    pages.get("/everyday-ai/menumoir/"),
     /class="product-cover"/,
   );
   const demo = await readFile(
-    resolve(root, "demos/daily-nutritions/shared/app.mjs"),
+    resolve(root, "demos/menumoir/shared/app.mjs"),
     "utf8",
   );
-  assert.match(
+  assert.ok(demo.includes('href="#daily" aria-label="Menumoir"'));
+  assert.ok(
+    demo.includes(
+      'href="https://weopendoers.org/" target="_blank" rel="noopener noreferrer"',
+    ),
+  );
+  assert.ok(demo.includes('src="./shared/opendoers.svg"'));
+  assert.ok(demo.includes("Yummary"));
+  assert.doesNotMatch(
     demo,
-    /Daily Nutritions<small class="credit"><img src="\/brand\/icon\.svg" alt="">by OpenDoers/,
+    /Daily Nutritions|workers[.]dev|localStorage|fetch\(/,
+  );
+  const redirects = await readFile(resolve(root, "_redirects"), "utf8");
+  assert.ok(
+    redirects.includes(
+      "/everyday-ai/daily-nutritions/ /everyday-ai/menumoir/ 301",
+    ),
+  );
+  assert.ok(
+    redirects.includes("/demos/daily-nutritions/* /demos/menumoir/:splat 301"),
   );
 });

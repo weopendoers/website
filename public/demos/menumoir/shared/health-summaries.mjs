@@ -15,6 +15,11 @@ const summaryTitles={daily:'Yesterday',weekly:'Latest weekly summary',monthly:'L
 const staleNotice='<p class="report-stale">Meal records in this period changed after this version.</p>'
 
 export function summaryCards(summaries){
+  if(!summaries.length)return `<section class="card">
+    <h2>${icon('Yummary')}No recent summaries</h2>
+    <p>Each daily summary covers the previous day’s logged meals. Check back after the scheduled run.</p>
+    <a class="link review-reports" href="#daily">Go to Overview${icon('ChevronRight',16)}</a>
+  </section>`
   return summaries.map(({report,stale})=>`<section class="card">
     <h2>${icon('CalendarRange')}${summaryTitles[report.kind]}</h2>
     ${stale?staleNotice:''}${reportContent(report)}
@@ -75,7 +80,7 @@ export function reportContent(report){
 }
 
 export function openReports({api,modal,owner}) {
-  modal('Summary archive',`<section id="health-summaries">
+  modal('Yummary archive',`<section id="health-summaries">
     <div class="report-filters">
       <label>Frequency<select name="kind">${Object.entries(reportLabels).map(([id,label])=>`<option value="${id}">${label}</option>`).join('')}</select></label>
       <label id="report-month" hidden>Archive month<select name="month"></select></label>
@@ -84,7 +89,7 @@ export function openReports({api,modal,owner}) {
     </div>
     <p class="foot report-run-status"></p>
     <div class="report-body" aria-live="polite" aria-busy="true"></div>
-    ${owner?'<button type="button" class="link report-schedule" data-do="report-schedule">Summary schedule</button>':''}
+    ${owner?'<button type="button" class="link report-schedule" data-do="report-schedule">Yummary schedule</button>':''}
     </section>`)
   const panel=document.querySelector('#health-summaries')
   const kind=panel.querySelector('[name=kind]')

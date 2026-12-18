@@ -1,18 +1,17 @@
 import { everydayAIName } from "./site";
 
-export const nutritionPath = "/everyday-ai/daily-nutritions/";
+export const nutritionPath = "/everyday-ai/menumoir/";
 export const nutritionDate = new Date("2026-12-17T18:00:00Z");
-export const nutritionMedia = "/media/daily-nutritions";
+export const nutritionMedia = "/media/menumoir";
 
 export const featurePages = {
   "/everyday-ai/": {
     title: everydayAIName,
-    summary:
-      "Try Daily Nutritions with sample meals and check a nutrient estimate.",
+    summary: "Try Menumoir with sample meals and check a nutrient estimate.",
     section: everydayAIName,
   },
   [nutritionPath]: {
-    title: "Meet Daily Nutritions",
+    title: "Meet Menumoir",
     summary:
       "Snap a meal photo, review the draft, and see how your meals add up over time in this AI-assisted food journal.",
     section: everydayAIName,

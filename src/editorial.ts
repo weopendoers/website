@@ -32,10 +32,11 @@ export async function blogIndex() {
     url: nutritionPath,
     ...featurePages[nutritionPath],
     date: nutritionDate,
-    feedId: undefined,
+    // Keep the original GUID so subscribers see this as an update.
+    feedId: "https://weopendoers.org/everyday-ai/daily-nutritions/",
     cover: {
       src: nutritionMedia + "/preview.webp",
-      alt: "Daily Nutritions showing a meal overview on desktop and nutrition trends on mobile.",
+      alt: "Menumoir showing a meal overview on desktop and nutrition trends on mobile.",
       width: 1440,
       height: 810,
     },
@@ -109,7 +110,7 @@ export async function publicPages() {
       ...page,
       keywords:
         url === nutritionPath
-          ? "food log meals diet nutrition calories protein fiber nutrient estimates health summaries goals photos Codex coding agent video demo"
+          ? "food log meals diet nutrition calories protein fiber nutrient estimates Yummary health summaries goals photos Codex coding agent video demo"
           : "",
     })),
   ];

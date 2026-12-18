@@ -7,14 +7,23 @@ import {openReports,quotaTiming,summaryCards} from './health-summaries.mjs'
 import {clearDraft,readDraft,writeDraft} from './draft.mjs'
 
 const main=$('main'), header=$('header'), dialog=$('dialog')
-const brand='<a class="brand" href="#daily"><img src="./shared/brand.svg" alt=""><span>Daily Nutritions<small class="credit"><img src="/brand/icon.svg" alt="">by OpenDoers</small></span></a>'
+const brand=`<div class="brand">
+  <a href="#daily" aria-label="Menumoir">
+    <svg class="bowl" aria-hidden="true"><use href="./shared/icons.svg#Menumoir"/></svg>
+    <svg class="wordmark" aria-hidden="true"><use href="./shared/icons.svg#MenumoirName"/></svg>
+  </a>
+  <a class="credit" href="https://weopendoers.org/" target="_blank" rel="noopener noreferrer" aria-label="by OpenDoers (opens in a new tab)">
+    <img src="./shared/opendoers.svg" width="16" height="11" alt="">
+    <svg width="79" height="13" aria-hidden="true"><use href="./shared/icons.svg#ByOpenDoers"/></svg>
+  </a>
+</div>`
 let logEntries=[],logBefore=null,logSeq=0,logTimer
 let fromDate='',toDate=''
 let state,day=today(),range=7,metric='kcal',query='',page='daily',lastDay=day,seq=0,toastTimer,loading=0
 const targetChanges=new Map()
 let savingTargets=false,targetError=''
 const tabs={daily:['House','Overview'],log:['NotebookText','Food log'],trends:['ChartNoAxesCombined','Trends'],
-  summaries:['CalendarRange','Health summaries','Summaries'],goal:['Target','Goal']}
+  summaries:['Yummary','Yummary'],goal:['Target','Goal']}
 let guideLanguage='en'
 function toast(text){
   $('#toast').textContent=text
@@ -69,6 +78,7 @@ async function refresh(force=false){
     if(req!==seq)return
     if(e.status===403||!state){
       state=null; dialog.close();header.innerHTML=''
+      document.title='Menumoir demo · Reconnect'
       main.innerHTML=`<section class="login card">${brand}<p>${esc(e.message)}</p>${btn('retry','Reconnect','RefreshCw','primary')}</section>`
     }else{
       syncLabel({state:'offline',message:'Demo could not refresh'})
@@ -148,7 +158,8 @@ function dailyReview(){
         <p>${meal?`Top logged source: ${esc(meal.name)} (${num(mealValue)} ${unit}). `:''}${tip}</p></li>`
     }).join('')}</ul>`:`<p>${anyData?'No priority flags in the recorded values.':'Add nutrient estimates to get a more useful review.'}</p>`}
     ${progress?`<p class="review-goal"><strong>Your goal</strong> · ${esc(progress)} ${esc(nextStep)}</p>`:''}
-    <p class="foot">${rows.length} logged ${rows.length===1?'meal':'meals'} · ${gaps?'Some nutrient values are missing · ':''}Look for patterns over several days.</p></details></section>`
+    <p class="foot">${rows.length} logged ${rows.length===1?'meal':'meals'} · ${gaps?'Some nutrient values are missing · ':''}Look for patterns over several days.</p></details>
+    ${day===today()?`<a class="link review-reports" href="#summaries">${icon('Yummary',16)}Open Yummary${icon('ChevronRight',14)}</a>`:''}</section>`
 }
 function daily(){
   const rows=state.entries.filter(e=>e.local.startsWith(day))
@@ -195,7 +206,8 @@ async function loadLog(before=null){
 }
 function render(){
   if(!state)return
-  header.innerHTML=`<div class="wrap">${brand}<nav>${Object.entries(tabs).map(([k,[i,t,short]])=>`<a href="#${k}"${page===k?' class="active" aria-current="page"':''}>${icon(i,18)}${short?`<span class="nav-full">${t}</span><span class="nav-short">${short}</span>`:t}</a>`).join('')}</nav>
+  document.title='Menumoir demo · '+tabs[page][1]
+  header.innerHTML=`<div class="wrap">${brand}<nav>${Object.entries(tabs).map(([k,[i,t]])=>`<a href="#${k}"${page===k?' class="active" aria-current="page"':''}>${icon(i,18)}${t}</a>`).join('')}</nav>
     <div class="tools"><button id="sync" data-do="sync"></button>${ib('goals','Settings2','Daily targets and export')}</div></div>`
   syncLabel()
   main.innerHTML=page==='daily'?daily():page==='trends'?state.chart:page==='goal'?goalPage():page==='summaries'?summariesPage():
@@ -225,9 +237,11 @@ function render(){
   if($('#goal-note'))bindGoalNote()
 }
 function summariesPage(){
-  return `<div class="heading summaries-heading"><h1>Health summaries</h1><div class="summary-tools">
-    <button type="button" class="link" data-do="summary-archive"${state.hasSummaryArchive?'':' hidden'}>Summary archive</button>
-    ${state.owner?btn('report-schedule','Summary schedule','Clock3','link'):''}</div></div>
+  return `<div class="heading summaries-heading"><div><h1>Yummary</h1>
+    <p>Nutrition summaries from your logged meals</p></div>
+    <div class="summary-tools">
+      <button type="button" class="link" data-do="summary-archive"${state.hasSummaryArchive?'':' hidden'}>${icon('CalendarRange',17)}Archive</button>
+      ${state.owner?btn('report-schedule','Schedule','Clock3','link'):''}</div></div>
     <div id="summary-cards" class="summary-cards">${summaryCards(state.summaries)}</div>`
 }
 function goalPage(){
@@ -238,13 +252,13 @@ function goalPage(){
     </form></section>
     <section class="card goal-card"><h2>${icon('Target')}Daily targets</h2><p>Set the amounts, ranges and limits used in Overview and the daily review.</p>
     ${btn('goals','Edit daily targets','Settings2','outline')}
-    ${state.owner?btn('report-schedule','Summary schedule','Clock3','link report-schedule'):''}</section></div>`
+    ${state.owner?btn('report-schedule','Yummary schedule','Clock3','link report-schedule'):''}</section></div>`
 }
 function reportSchedule(){
   const {time,zone:scheduleZone,model=state.reportDefaults.model,effort=state.reportDefaults.effort}=state.reportSchedule
   const options=(values,selected)=>values.map(value=>
     `<option value="${esc(value)}"${value===selected?' selected':''}>${esc(value)}</option>`).join('')
-  modal('Summary schedule',`<p>Try the schedule settings here. The demo summaries are fictional and do not run in the background.</p>
+  modal('Yummary schedule',`<p>Try the schedule settings here. The demo summaries are fictional and do not run in the background.</p>
     <form class="report-settings"><div class="pair">
       <label>Start time<input type="time" name="time" value="${esc(time)}" required></label>
       <label>Time zone<input name="zone" list="schedule-zones" value="${esc(scheduleZone)}" required></label>

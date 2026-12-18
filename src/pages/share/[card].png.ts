@@ -16,23 +16,38 @@ export const getStaticPaths = async () =>
     }));
 
 export const GET: APIRoute = async ({ params, props }) => {
-  if (params.card === "everyday-ai--daily-nutritions") {
-    const preview = await sharp("public/media/daily-nutritions/poster.webp")
-      .resize(1536)
-      .png()
-      .toBuffer();
+  if (params.card === "everyday-ai--menumoir") {
+    const artwork = async (file: string, width: number) =>
+      sharp("public/media/menumoir/" + file, { density: 216 })
+        .resize(width)
+        .png()
+        .toBuffer();
     const base = new TextEncoder()
       .encode(`<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1260">
-      <rect width="2400" height="1260" fill="#193a30"/>
-      <g font-family="sans-serif" fill="#fcfaf2" font-weight="bold">
-        <text x="110" y="186" font-size="56">OpenDoers</text>
-        <text x="110" y="510" font-size="64" fill="#fad197">Meet</text>
-        <text x="100" y="672" font-size="145">Daily</text>
-        <text x="100" y="830" font-size="145">Nutritions</text>
-        <text x="110" y="1110" font-size="48" fill="#d5e3c3">EverydayAI</text>
-      </g></svg>`);
+      <rect width="2400" height="1260" fill="#f7f8f4"/>
+      <text x="126" y="838" font-family="Georgia,serif" font-size="53" fill="#245a40">
+        <tspan>A lifetime of meals,</tspan><tspan x="126" dy="72">one day at a time.</tspan>
+      </text>
+      <text x="126" y="1138" font-family="sans-serif" font-size="39" fill="#176642">weopendoers.org</text>
+    </svg>`);
     const card = await sharp(base)
-      .composite([{ input: preview, left: 864, top: 198 }])
+      .composite([
+        {
+          input: await sharp("public/brand/horizontal.svg", { density: 144 })
+            .resize(426)
+            .png()
+            .toBuffer(),
+          left: 114,
+          top: 92,
+        },
+        { input: await artwork("menumoir.svg", 196), left: 126, top: 357 },
+        {
+          input: await artwork("menumoir-wordmark.svg", 670),
+          left: 120,
+          top: 618,
+        },
+        { input: await artwork("poster.webp", 1520), left: 880, top: 203 },
+      ])
       .png()
       .toBuffer();
     return new Response(Uint8Array.from(card), {

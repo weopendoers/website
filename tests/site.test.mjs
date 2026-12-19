@@ -426,7 +426,7 @@ test("the product story has a single URL, accessible video and a working demo", 
   for (const [, file] of html.matchAll(
     /(?:src|srcset|poster|href)="(\/(?:media|demos)\/menumoir\/[^"]+)"/g,
   )) {
-    await access(resolve(root, "." + file));
+    await access(resolve(root, "." + new URL(file, origin).pathname));
   }
   const demo = await readFile(
     resolve(root, "demos/menumoir/demo.html"),
@@ -446,6 +446,7 @@ test("Menumoir uses high-resolution media for both layouts", async () => {
     four: 2560,
     trends: 2560,
     soup: 2560,
+    "apple-snack": 1200,
     describe: 1200,
     estimate: 1200,
     phone: 780,
@@ -479,6 +480,9 @@ test("snack choices match the journal and the published example totals", async (
     "Hummus and carrots",
     "Orange and almonds",
   ]);
+  const note = "I used 1 tbsp of peanut butter.";
+  assert.ok(story.includes(note));
+  assert.equal(exampleEstimate(note).name, options[1]);
   const date = "2026-12-17";
   const meals = sampleMeals(date).filter((m) => m.local.startsWith(date));
   const values = options.map((name, i) => {

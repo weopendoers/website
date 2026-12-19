@@ -11,6 +11,7 @@ import { externalLinkAttributes } from "../../links.mjs";
 
 const page = featurePages[nutritionPath];
 const demo = "/demos/menumoir/demo.html";
+const walkthrough = media + "/walkthrough.mp4?v=fea21b39";
 const repo = "https://github.com/weopendoers/menumoir";
 const revision = "5f0e71b971f50178b397151d7d0530ffcb1b889a";
 const source = `${repo}/tree/${revision}`;
@@ -56,8 +57,8 @@ const reproduction = `${repo}/blob/${revision}/docs/reproduce.md`;
           poster={media + "/poster.webp"}
           aria-label="Menumoir walkthrough with fictional meals, 45 seconds, instrumental music"
         >
-          <source src={media + "/walkthrough.mp4"} type="video/mp4" />
-          <a href={media + "/walkthrough.mp4"}>Watch the walkthrough</a>
+          <source src={walkthrough} type="video/mp4" />
+          <a href={walkthrough}>Watch the walkthrough</a>
         </video>
         <button
           class="watch"
@@ -99,29 +100,34 @@ const reproduction = `${repo}/blob/${revision}/docs/reproduce.md`;
         You can start with a photo alone or type a description if you prefer.
       </p>
       <p>
-        A photo is a good starting point. A short note helps with details the
-        camera can’t see, like what was in the dressing or how much you left on
-        the plate. For the snack below, you might add “A medium apple and a
-        tablespoon of peanut butter.” You can check a value against the label on
-        the jar or leave it blank if you don’t know.
+        The photo shows the apple slices, but it’s hard to tell how much peanut
+        butter is on the plate. Add a short note like “I used 1 tbsp of peanut
+        butter.” Check the estimate against the label on the jar and edit any
+        values that look off.
       </p>
       <p>
-        You can try the same review step in the public demo. Open{" "}
-        <strong>Log food</strong>, choose{" "}
-        <strong>Estimate from text or photos</strong>, and pick{" "}
-        <strong>Apple and peanut butter</strong> from the sample menu. Select{" "}
-        <strong>Analyze</strong> to see the editable draft.
+        To follow along in the public demo, open <strong>Log food</strong> and
+        select <strong>Estimate from text or photos</strong>. Use{" "}
+        <strong>Choose photos</strong> to attach a picture, add the note above,
+        then select <strong>Analyze</strong>. You can also choose{" "}
+        <strong>Apple and peanut butter</strong> from the sample menu.
       </p>
     </section>
     <figure class="example">
       <div class="stage pair">
         <img
-          src={media + "/describe.webp"}
-          width="608"
-          height="535"
-          alt="The example meal description filled in before selecting Analyze."
+          src={media + "/apple-snack.webp"}
+          width="1254"
+          height="1254"
+          alt="Red apple slices and a spoonful of peanut butter on a plate."
         />
         <div>
+          <img
+            src={media + "/describe.webp?v=cd422595"}
+            width="608"
+            height="235"
+            alt="With apple-snack.png attached, the note reads “I used 1 tbsp of peanut butter.”"
+          />
           <p class="step">Review the estimate</p>
           <img
             src={media + "/estimate.webp"}
@@ -132,8 +138,9 @@ const reproduction = `${repo}/blob/${revision}/docs/reproduce.md`;
         </div>
       </div>
       <figcaption>
-        The demo matches keywords to 18 fictional examples. It doesn’t analyze
-        photos or adjust for portions.
+        The snack photo is AI-generated. In the public demo, photos stay in your
+        tab. The demo matches words in your note to one of 18 fictional
+        examples. It doesn’t analyze photos or adjust for portions.
       </figcaption>
     </figure>
 
@@ -342,9 +349,9 @@ const reproduction = `${repo}/blob/${revision}/docs/reproduce.md`;
         Explore EverydayAI →
       </a>
     </section>
-    <dialog id="image-viewer" aria-label="Full-size screenshot">
+    <dialog id="image-viewer" aria-label="Full-size image">
       <form method="dialog">
-        <button type="submit" aria-label="Close screenshot" autofocus>
+        <button type="submit" aria-label="Close image" autofocus>
           Close ×
         </button>
       </form>
@@ -366,7 +373,7 @@ const reproduction = `${repo}/blob/${revision}/docs/reproduce.md`;
       const zoom = document.createElement("button");
       zoom.type = "button";
       zoom.className = "open-image";
-      zoom.setAttribute("aria-label", "Enlarge screenshot. " + image.alt);
+      zoom.setAttribute("aria-label", "Enlarge image. " + image.alt);
       zoom.setAttribute("aria-haspopup", "dialog");
       target.replaceWith(zoom);
       zoom.append(target);
@@ -655,7 +662,9 @@ const reproduction = `${repo}/blob/${revision}/docs/reproduce.md`;
   :global(body:has(#image-viewer[open])) {
     overflow: hidden;
   }
-  .step {
+  .pair .step {
+    margin: 1.15rem 0 0.6rem;
+    line-height: 1.2;
     font-size: clamp(1.2rem, 2.2vw, 1.6rem);
     font-weight: 650;
     letter-spacing: -0.02em;
@@ -697,8 +706,9 @@ const reproduction = `${repo}/blob/${revision}/docs/reproduce.md`;
     .byline {
       font-size: 0.9rem;
     }
-    .step {
-      margin-bottom: 0.6rem;
+    .pair .step {
+      max-width: 22rem;
+      margin-inline: auto;
     }
   }
 </style>

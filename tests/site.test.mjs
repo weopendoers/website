@@ -1,4 +1,5 @@
 import test from "node:test";
+import { createHash } from "node:crypto";
 import assert from "node:assert/strict";
 import { access, readdir, readFile } from "node:fs/promises";
 import { resolve } from "node:path";
@@ -469,6 +470,27 @@ test("the product story has a single URL, accessible video and a working demo", 
   );
   assert.match(demo, /connect-src 'none'/);
   assert.match(demo, /noindex/);
+});
+
+test("Menumoir media URLs change with the files they reference", async () => {
+  for (const [file, routes] of [
+    ["preview.webp", ["/", "/blogs/", "/everyday-ai/"]],
+    ["poster.webp", [menumoir]],
+    ["walkthrough.mp4", [menumoir]],
+  ]) {
+    const path = "/media/menumoir/" + file;
+    const bytes = await readFile(staticFile(path));
+    const version = createHash("sha256")
+      .update(bytes)
+      .digest("hex")
+      .slice(0, 8);
+    for (const route of routes) {
+      assert.ok(
+        pages.get(route).includes(path + "?v=" + version),
+        route + " " + file,
+      );
+    }
+  }
 });
 
 test("Menumoir uses high-resolution media for both layouts", async () => {

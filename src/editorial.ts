@@ -34,7 +34,7 @@ export async function blogIndex() {
     date: nutritionDate,
     feedId: undefined,
     cover: {
-      src: nutritionMedia + "/preview.webp",
+      src: nutritionMedia + "/preview.webp?v=17ad70e2",
       alt: "Menumoir showing a meal overview on desktop and a personal goal on mobile.",
       width: 1440,
       height: 810,

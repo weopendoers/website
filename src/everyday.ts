@@ -1,19 +1,22 @@
 import { everydayAIName } from "./site";
 
 export const nutritionPath = "/everyday-ai/meet-menumoir/";
+export const menumoirApp = "https://menumoir.weopendoers.org/";
+export const menumoirDemo = "/demos/menumoir/demo";
 export const nutritionDate = new Date("2026-12-17T18:00:00Z");
 export const nutritionMedia = "/media/menumoir";
 
 export const featurePages = {
   "/everyday-ai/": {
     title: everydayAIName,
-    summary: "Try Menumoir with sample meals and check a nutrient estimate.",
+    summary:
+      "Start a food journal in Menumoir or use fictional meals to check a nutrient estimate.",
     section: everydayAIName,
   },
   [nutritionPath]: {
     title: "Meet Menumoir",
     summary:
-      "Snap a meal photo, review the draft, and see how your meals add up over time in this AI-assisted food journal.",
+      "Log meals by hand in an installable browser app. Keep your journal on one device or sync it with Google Drive. AI estimates are optional.",
     section: everydayAIName,
   },
   "/discovery/": {

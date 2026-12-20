@@ -1,4 +1,5 @@
 ---
+import MenumoirActions from "./MenumoirActions.astro";
 import ProductCover from "./ProductCover.astro";
 import { nutritionMedia, nutritionPath } from "../everyday";
 const { detailed = false } = Astro.props;
@@ -11,24 +12,22 @@ const { detailed = false } = Astro.props;
       <h2>Menumoir</h2>
       <p class="lead">A lifetime of meals, one day at a time.</p>
       <p>
-        Try a food journal with sample meals. Check a snack’s estimated
-        nutrients, then explore eating patterns in Yummary.
+        Log meals by hand or ask AI for an estimate. Keep your journal in this
+        browser or sync an encrypted copy through Google Drive.
       </p>
-      <div class="actions">
-        <a class="button" href="/demos/menumoir/demo.html">
-          Try the demo →
-        </a>
+      <MenumoirActions />
+      <p class="story">
         <a class="textlink" href={nutritionPath}>
-          See how it works
+          Meet Menumoir · Watch the walkthrough →
         </a>
-      </div>
+      </p>
     </div>
     <ProductCover>
       <img
         src={nutritionMedia + "/preview.webp"}
         width="1440"
         height="810"
-        alt="Menumoir showing a meal overview on desktop and a nutrient chart on mobile."
+        alt="Menumoir showing a meal overview on desktop and a personal goal on mobile."
       />
     </ProductCover>
   </div>
@@ -40,7 +39,10 @@ const { detailed = false } = Astro.props;
       </div>
       <div>
         <dt>Do</dt>
-        <dd>Choose the sample snack in the demo and review the draft entry.</dd>
+        <dd>
+          Log the snack by hand or try the apple and peanut butter example in
+          the sample journal.
+        </dd>
       </div>
       <div>
         <dt>Check</dt>
@@ -53,6 +55,10 @@ const { detailed = false } = Astro.props;
   )}
 </section>
 <style>
+  .story {
+    margin: 1rem 0 0;
+    font-size: 1rem;
+  }
   .split {
     border-top: var(--rule);
     padding-block: clamp(2.2rem, 5vw, 4.6rem);

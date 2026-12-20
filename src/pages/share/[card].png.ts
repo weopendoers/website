@@ -29,7 +29,7 @@ export const GET: APIRoute = async ({ props }) => {
       <text x="126" y="838" font-family="Georgia,serif" font-size="53" fill="#245a40">
         <tspan>A lifetime of meals,</tspan><tspan x="126" dy="72">one day at a time.</tspan>
       </text>
-      <text x="126" y="1138" font-family="sans-serif" font-size="39" fill="#176642">weopendoers.org</text>
+      <text x="126" y="1138" font-family="sans-serif" font-size="39" fill="#176642">menumoir.weopendoers.org</text>
     </svg>`);
     const card = await sharp(base)
       .composite([

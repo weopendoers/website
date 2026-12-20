@@ -1,29 +1,27 @@
 ---
+import MenumoirActions from "../../components/MenumoirActions.astro";
 import SnackComparison from "../../components/SnackComparison.astro";
 import Base from "../../layouts/Base.astro";
 import {
   featurePages,
   nutritionDate,
+  menumoirApp,
+  menumoirDemo,
   nutritionMedia as media,
   nutritionPath,
 } from "../../everyday";
 import { externalLinkAttributes } from "../../links.mjs";
 
 const page = featurePages[nutritionPath];
-const demo = "/demos/menumoir/demo.html";
-const walkthrough = media + "/walkthrough.mp4?v=9c15ae3b";
-const repo = "https://github.com/weopendoers/menumoir";
-const revision = "d463f26ef2061adbd009456b34261e8b8c003677";
-const source = `${repo}/tree/${revision}`;
-const userGuide = `${repo}/blob/${revision}/docs/user-guide.md`;
-const reproduction = `${repo}/blob/${revision}/docs/reproduce.md`;
+const walkthrough = media + "/walkthrough.mp4?v=e3f6caa7";
+const privacy = menumoirApp + "privacy.html";
 ---
 
 <Base
   title={page.title}
   description={page.summary}
   type="article"
-  imageAlt="Meet Menumoir. The desktop journal and a mobile fiber chart."
+  imageAlt="Meet Menumoir. The desktop journal and a goal on mobile."
 >
   <article class="launch wrap">
     <header class="headline">
@@ -40,10 +38,10 @@ const reproduction = `${repo}/blob/${revision}/docs/reproduce.md`;
       <h1>
         Meet <span>Menumoir</span>
       </h1>
-      <p class="deck">A lifetime of meals, one day at a time.</p>
-      <a class="button" href={demo}>
-        Try the demo <span aria-hidden="true">→</span>
-      </a>
+      <p class="deck">
+        A food journal you can install from your browser. AI is optional.
+      </p>
+      <MenumoirActions />
     </header>
 
     <figure class="film">
@@ -58,6 +56,12 @@ const reproduction = `${repo}/blob/${revision}/docs/reproduce.md`;
           aria-label="Menumoir walkthrough with fictional meals, 45 seconds, instrumental music"
         >
           <source src={walkthrough} type="video/mp4" />
+          <track
+            kind="captions"
+            label="English"
+            srclang="en"
+            src={media + "/walkthrough.vtt"}
+          />
           <a href={walkthrough}>Watch the walkthrough</a>
         </video>
         <button
@@ -69,48 +73,61 @@ const reproduction = `${repo}/blob/${revision}/docs/reproduce.md`;
           <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
             <path fill="currentColor" d="M4 2 18 10 4 18Z" />
           </svg>
-          <span class="watch-label">Watch the demo</span>{" "}
+          <span class="watch-label">Watch the walkthrough</span>{" "}
           <span class="duration">0:45</span>
         </button>
       </div>
+      <figcaption>
+        45 seconds · Fictional meals · Music and on-screen instructions
+      </figcaption>
     </figure>
 
     <section>
       <h2>What did you eat yesterday?</h2>
       <p>
-        Lentil soup for lunch. Maybe a slice of toast with breakfast. You can
-        probably picture the meals. But how much fiber did they add up to? And
-        was yesterday a typical day?
+        You might remember the lentil soup at lunch. But was it yesterday or
+        Monday? And how much fiber did you get from the rest of the day’s meals?
+        Menumoir pairs “menu” with “memoir.” Start with a few words about lunch
+        and you’ll have something to look back on.
       </p>
       <p>
-        When you’re hungry or in a hurry, typing out every ingredient can wait
-        until tomorrow. Taking a photo before the first bite takes a few
-        seconds. That’s enough to start an entry in Menumoir. The name pairs
-        “menu” with “memoir”. Over time, the entries become a record of what you
-        ate and how your habits changed.
+        Open Menumoir in your browser. If you want an app icon on your phone or
+        computer, choose <strong>Install Menumoir</strong> before creating your
+        journal. An installed app can have its own storage.
+      </p>
+      <p>
+        Choose <strong>This browser only</strong> to keep an encrypted journal
+        on one device. Clearing browser data can erase it, so export an
+        encrypted backup from <strong>Storage and AI</strong>. To sync across
+        devices, choose <strong>Google Drive</strong> and use the same Google
+        account and journal passphrase on each device. Keep the passphrase
+        somewhere safe.
       </p>
     </section>
 
     <section>
-      <h2>Snap a photo. Review the estimate.</h2>
+      <h2>Start with one snack</h2>
       <p>
-        Take a picture of your plate and add it to the local app. Codex uses the
-        photo to draft a journal entry with the foods it can identify and
-        estimated nutrient values. Review the draft and edit it before saving.
-        You can start with a photo alone or type a description if you prefer.
+        Choose <strong>Skip for now</strong> when asked about AI. In{" "}
+        <strong>Overview</strong>, select <strong>Log food</strong>, then{" "}
+        <strong>Enter manually</strong>. Type “Apple and peanut butter” and add
+        “One apple, one tablespoon of peanut butter” in the notes. Open{" "}
+        <strong>Nutrients</strong> to enter values you know. Leave the rest
+        blank and choose <strong>Save entry</strong>. You can come back and edit
+        it.
       </p>
       <p>
-        The photo shows the apple slices, but it’s hard to tell how much peanut
-        butter is on the plate. Add a short note like “I used 1 tbsp of peanut
-        butter.” Check the estimate against the label on the jar and edit any
-        values that look off.
+        If you’d like a draft instead, add your own OpenAI or Gemini API key in{" "}
+        <strong>Storage and AI</strong>. When you request an estimate, the
+        browser sends the description and any selected photos directly to that
+        provider. API usage is billed separately. By default the key lasts for
+        this session. You can opt in to syncing it in a separate encrypted file
+        on Google Drive.
       </p>
       <p>
-        To follow along in the public demo, open <strong>Log food</strong> and
-        select <strong>Estimate from text or photos</strong>. Use{" "}
-        <strong>Choose photos</strong> to attach a picture, add the note above,
-        then select <strong>Analyze</strong>. You can also choose{" "}
-        <strong>Apple and peanut butter</strong> from the sample menu.
+        A photo shows the apple slices. It’s harder to see how much peanut
+        butter is on the plate. Add a portion note, check the draft against the
+        serving size on the jar, and correct the amounts before saving.
       </p>
     </section>
     <figure class="example">
@@ -138,18 +155,26 @@ const reproduction = `${repo}/blob/${revision}/docs/reproduce.md`;
         </div>
       </div>
       <figcaption>
-        The snack photo is AI-generated. In the public demo, photos stay in your
-        tab. The demo matches words in your note to one of 18 fictional
-        examples. It doesn’t analyze photos or adjust for portions.
+        The photo is AI-generated. The images below the video show the separate
+        sample journal. It uses 18 preset examples and doesn’t analyze photos or
+        portions.
       </figcaption>
     </figure>
 
     <section id="compare-snacks">
       <h2>More than counting calories</h2>
       <p>
-        Save the sample and watch the totals change. The apple and peanut butter
-        bring the day from 1,470 to 1,660 calories and from 34 to 39 grams of
-        fiber. What if you’d reached for carrots and hummus instead?
+        To follow along, <a href={menumoirDemo}>open the fictional journal</a>.
+        Choose <strong>Log food</strong>, then{" "}
+        <strong>Estimate from text or photos</strong>. Under{" "}
+        <strong>Try a sample meal</strong>, pick{" "}
+        <strong>Apple and peanut butter</strong>. Select{" "}
+        <strong>Analyze</strong>, review the preset, and save it.
+      </p>
+      <p>
+        The apple and peanut butter bring the day from 1,470 to 1,660 calories
+        and from 34 to 39 grams of fiber. What if you’d reached for carrots and
+        hummus instead?
       </p>
     </section>
     <SnackComparison />
@@ -262,10 +287,16 @@ const reproduction = `${repo}/blob/${revision}/docs/reproduce.md`;
         amounts in mind.
       </p>
       <p>
-        Open <strong>Yummary</strong> for nutrition summaries. Choose
-        yesterday’s example and expand the goal that was in place at the time.
-        The summary points to a specific food you can check in the log. In this
-        case, it’s the lentil soup again.
+        In your own journal, <strong>Suggest daily targets</strong> lets you
+        send your goal to your chosen AI provider for a separate paid request.
+        Review the suggestions, change any values or deselect them, then confirm
+        which targets to save.
+      </p>
+      <p>
+        In the sample journal, open <strong>Yummary</strong> for nutrition
+        summaries. Choose yesterday’s example and expand the goal that was in
+        place at the time. The summary points to a specific food you can check
+        in the log. In this case, it’s the lentil soup again.
       </p>
     </section>
     <figure class="phones">
@@ -291,59 +322,22 @@ const reproduction = `${repo}/blob/${revision}/docs/reproduce.md`;
       </figcaption>
     </figure>
 
-    <section>
-      <h2>Built with AI, for everyday life</h2>
-      <p>
-        AI played two roles in Menumoir. A coding agent helped build the journal
-        itself. In the local app, Codex also helps with the day-to-day work of
-        turning a meal photo into a draft you can review.
-      </p>
-      <p>
-        Once you have the code, you can change the questions the journal helps
-        you ask. Say you often cook the same three lunches. You could ask a
-        coding agent to add a way to pin those lunches so they’re always one tap
-        away. Try it with the fictional journal first and check that the totals
-        still add up.
-      </p>
-      <p>
-        That’s the idea behind <a href="/everyday-ai/">EverydayAI</a>. Start
-        with a small task you know well. Build something you can check. Share
-        enough of the work for someone else to adapt it to their own routine.
-      </p>
-    </section>
-
     <section class="closing">
       <h2>Try it yourself</h2>
       <p>
-        Explore the journal in your browser without an account. Use fictional
-        inputs. Your changes stay in this tab and disappear when you reload. The
-        demo does not upload your meals or photos. You can export the example
-        entries as JSON from the settings menu.
+        Start a journal with one meal, or explore 90 days of fictional entries
+        first. The sample runs without an account or AI service. Reloading
+        resets your changes there.
       </p>
-      <div class="actions">
-        <a class="button" href={demo}>
-          Try the demo <span aria-hidden="true">→</span>
-        </a>
-        <a class="textlink" href={source} {...externalLinkAttributes(source)}>
-          View on GitHub ↗
-        </a>
-      </div>
-      <p>
-        The{" "}
-        <a href={userGuide} {...externalLinkAttributes(userGuide)}>
-          user guide
-        </a>{" "}
-        covers all five tabs. To run the public edition yourself, give your
-        coding agent the{" "}
-        <a href={reproduction} {...externalLinkAttributes(reproduction)}>
-          reproduction guide
-        </a>
-        . It includes the setup commands and checks for the fictional journal.
-        The public code runs without an AI service or API key.
-      </p>
+      <MenumoirActions />
       <p class="note">
-        Nutrition estimates can be wrong. The sample values are illustrative and
-        the journal does not provide medical advice.
+        Menumoir is experimental. Nutrition estimates can be wrong. The sample
+        values are illustrative, and the journal does not provide medical
+        advice. Read about{" "}
+        <a href={privacy} {...externalLinkAttributes(privacy)}>
+          privacy and data use
+        </a>{" "}
+        before adding personal details.
       </p>
       <a class="textlink" href="/everyday-ai/">
         Explore EverydayAI →
@@ -481,10 +475,7 @@ const reproduction = `${repo}/blob/${revision}/docs/reproduce.md`;
     line-height: 1.35;
     text-wrap: balance;
   }
-  .button {
-    border-radius: 2rem;
-    padding: 0.68rem 1.35rem;
-  }
+
   section,
   figcaption {
     max-width: 42.5rem;
@@ -682,7 +673,10 @@ const reproduction = `${repo}/blob/${revision}/docs/reproduce.md`;
     border-top: var(--rule);
     padding-top: 3rem;
   }
-  .actions {
+  .headline :global(.actions) {
+    justify-content: center;
+  }
+  .closing :global(.actions) {
     margin-block: 1.75rem;
     font-size: 1rem;
   }

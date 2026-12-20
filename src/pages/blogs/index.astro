@@ -1,4 +1,5 @@
 ---
+import MenumoirActions from "../../components/MenumoirActions.astro";
 import ProductCover from "../../components/ProductCover.astro";
 import Base from "../../layouts/Base.astro";
 import { blogIndex, library } from "../../editorial";
@@ -40,6 +41,7 @@ const copy = library.blogs;
                   <img class="blog-preview" {...cover} />
                 ))}
             </a>
+            {url === nutritionPath && <MenumoirActions />}
           </li>
         ))}
       </ul>

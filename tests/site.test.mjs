@@ -6,6 +6,15 @@ import { resolve } from "node:path";
 const root = resolve("dist");
 const origin = "https://weopendoers.org";
 const menumoir = "/everyday-ai/meet-menumoir/";
+const sample = "/demos/menumoir/demo";
+// Cloudflare Pages serves the standalone HTML file at its extensionless URL.
+function staticFile(pathname) {
+  return resolve(
+    root,
+    "." +
+      (pathname === sample ? sample + ".html" : decodeURIComponent(pathname)),
+  );
+}
 const introduction = "/blogs/introducing-opendoers/";
 const htmlEntities = {
   amp: "&",
@@ -243,7 +252,7 @@ test("public pages are linked from the homepage and internal links resolve", asy
           );
         }
       } else {
-        await access(resolve(root, "." + decodeURIComponent(pathname)));
+        await access(staticFile(pathname));
       }
     }
   }
@@ -412,6 +421,33 @@ test("inline links retain spaces between words in rendered prose", () => {
   }
 });
 
+test("all Menumoir entry points lead with the app and retain the fictional sample", async () => {
+  for (const route of ["/", "/blogs/", "/everyday-ai/", menumoir]) {
+    const page = pages.get(route);
+    const primary = page.indexOf('href="https://menumoir.weopendoers.org/"');
+    assert.ok(
+      primary >= 0 && primary < page.indexOf('href="' + sample + '"'),
+      route,
+    );
+    assert.doesNotMatch(
+      page,
+      /menumoir[.]weopendoers[.]org\/vip|github[.]com\/weopendoers\/menumoir|Codex/,
+    );
+  }
+  const story = pages.get(menumoir);
+  assert.match(
+    story,
+    /<track[^>]+kind="captions"[^>]+srclang="en"[^>]+walkthrough.vtt/,
+  );
+  const captions = await readFile(
+    resolve(root, "media/menumoir/walkthrough.vtt"),
+    "utf8",
+  );
+  assert.match(captions, /^WEBVTT/);
+  assert.match(captions, /00:00:45[.]000/);
+  assert.match(captions, /menumoir.weopendoers.org/);
+});
+
 test("the product story has a single URL, accessible video and a working demo", async () => {
   const path = menumoir;
   for (const route of ["/", "/blogs/", "/everyday-ai/"]) {
@@ -425,7 +461,7 @@ test("the product story has a single URL, accessible video and a working demo", 
   for (const [, file] of html.matchAll(
     /(?:src|srcset|poster|href)="(\/(?:media|demos)\/menumoir\/[^"]+)"/g,
   )) {
-    await access(resolve(root, "." + new URL(file, origin).pathname));
+    await access(staticFile(new URL(file, origin).pathname));
   }
   const demo = await readFile(
     resolve(root, "demos/menumoir/demo.html"),

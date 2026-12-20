@@ -35,7 +35,7 @@ export async function blogIndex() {
     feedId: undefined,
     cover: {
       src: nutritionMedia + "/preview.webp",
-      alt: "Menumoir showing a meal overview on desktop and nutrition trends on mobile.",
+      alt: "Menumoir showing a meal overview on desktop and a personal goal on mobile.",
       width: 1440,
       height: 810,
     },
@@ -109,7 +109,7 @@ export async function publicPages() {
       ...page,
       keywords:
         url === nutritionPath
-          ? "food log meals diet nutrition calories protein fiber nutrient estimates Yummary health summaries goals photos Codex coding agent video demo"
+          ? "food log meals diet nutrition calories protein fiber nutrient estimates Yummary health summaries goals photos manual offline install encrypted Google Drive OpenAI Gemini video demo"
           : "",
     })),
   ];

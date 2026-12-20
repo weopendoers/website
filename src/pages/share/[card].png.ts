@@ -1,5 +1,6 @@
 import type { APIRoute } from "astro";
 import sharp from "sharp";
+import { nutritionPath } from "../../everyday";
 import { publicPages } from "../../editorial";
 import { shareImageFor, shareImageSize } from "../../social";
 import { site } from "../../site";
@@ -12,11 +13,11 @@ export const getStaticPaths = async () =>
       params: {
         card: shareImageFor(url).slice("/share/".length, -".png".length),
       },
-      props: { title, section },
+      props: { url, title, section },
     }));
 
-export const GET: APIRoute = async ({ params, props }) => {
-  if (params.card === "everyday-ai--menumoir") {
+export const GET: APIRoute = async ({ props }) => {
+  if (props.url === nutritionPath) {
     const artwork = async (file: string, width: number) =>
       sharp("public/media/menumoir/" + file, { density: 216 })
         .resize(width)

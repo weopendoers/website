@@ -32,8 +32,7 @@ export async function blogIndex() {
     url: nutritionPath,
     ...featurePages[nutritionPath],
     date: nutritionDate,
-    // Keep the original GUID so subscribers see this as an update.
-    feedId: "https://weopendoers.org/everyday-ai/daily-nutritions/",
+    feedId: undefined,
     cover: {
       src: nutritionMedia + "/preview.webp",
       alt: "Menumoir showing a meal overview on desktop and nutrition trends on mobile.",

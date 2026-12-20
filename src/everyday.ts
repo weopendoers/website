@@ -1,6 +1,6 @@
 import { everydayAIName } from "./site";
 
-export const nutritionPath = "/everyday-ai/menumoir/";
+export const nutritionPath = "/everyday-ai/meet-menumoir/";
 export const nutritionDate = new Date("2026-12-17T18:00:00Z");
 export const nutritionMedia = "/media/menumoir";
 

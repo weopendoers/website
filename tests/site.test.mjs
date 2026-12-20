@@ -5,6 +5,7 @@ import { resolve } from "node:path";
 
 const root = resolve("dist");
 const origin = "https://weopendoers.org";
+const menumoir = "/everyday-ai/meet-menumoir/";
 const introduction = "/blogs/introducing-opendoers/";
 const htmlEntities = {
   amp: "&",
@@ -28,7 +29,7 @@ const primaryPages = [
   "/privacy/",
   "/brand-usage/",
   "/everyday-ai/",
-  "/everyday-ai/menumoir/",
+  menumoir,
   "/discovery/",
   "/starter-kit/",
 ];
@@ -277,9 +278,7 @@ test("the sitemap and RSS feed match the published routes and the error page is 
   );
   assert.deepEqual(
     items.sort(),
-    [...blogsRoutes, "/everyday-ai/menumoir/"]
-      .map((route) => origin + route)
-      .sort(),
+    [...blogsRoutes, menumoir].map((route) => origin + route).sort(),
   );
   assert.match(
     pages.get("/blogs/"),
@@ -414,7 +413,7 @@ test("inline links retain spaces between words in rendered prose", () => {
 });
 
 test("the product story has a single URL, accessible video and a working demo", async () => {
-  const path = "/everyday-ai/menumoir/";
+  const path = menumoir;
   for (const route of ["/", "/blogs/", "/everyday-ai/"]) {
     assert.ok(pages.get(route).includes(`href="${path}"`), route);
   }
@@ -438,7 +437,7 @@ test("the product story has a single URL, accessible video and a working demo", 
 
 test("Menumoir uses high-resolution media for both layouts", async () => {
   const { default: sharp } = await import("sharp");
-  const story = pages.get("/everyday-ai/menumoir/");
+  const story = pages.get(menumoir);
   const dir = resolve(root, "media/menumoir");
   const minimumWidths = {
     poster: 2560,
@@ -469,7 +468,7 @@ test("Menumoir uses high-resolution media for both layouts", async () => {
 test("snack choices match the journal and the published example totals", async () => {
   const { exampleEstimate, sampleMeals } =
     await import("../dist/demos/menumoir/fixtures.mjs");
-  const story = pages.get("/everyday-ai/menumoir/");
+  const story = pages.get(menumoir);
   const options = Array.from(
     story.matchAll(/<input[^>]*name="snack"[^>]*value="([^"]+)"/g),
     (match) => match[1],
@@ -508,10 +507,7 @@ test("Menumoir carries the OpenDoers signature on covers and in the demo", async
       /class="product-cover"[^>]*>\s*<img[^>]+preview\.webp[^>]*>\s*<span class="signature"[^>]*>\s*<img src="\/brand\/icon\.svg"/,
     );
   }
-  assert.doesNotMatch(
-    pages.get("/everyday-ai/menumoir/"),
-    /class="product-cover"/,
-  );
+  assert.doesNotMatch(pages.get(menumoir), /class="product-cover"/);
   const demo = await readFile(
     resolve(root, "demos/menumoir/shared/app.mjs"),
     "utf8",
@@ -528,13 +524,25 @@ test("Menumoir carries the OpenDoers signature on covers and in the demo", async
     demo,
     /Daily Nutritions|workers[.]dev|localStorage|fetch\(/,
   );
-  const redirects = await readFile(resolve(root, "_redirects"), "utf8");
+});
+
+test("only the current Menumoir story and sharing card are published", async () => {
+  const retired = /daily-nutritions|everyday-ai(?:\/|--)menumoir\b/;
+  for (const file of await readdir(root, { recursive: true })) {
+    assert.doesNotMatch(file, retired);
+    if (file === "_redirects" || /\.(html|xml|json)$/.test(file)) {
+      assert.doesNotMatch(
+        await readFile(resolve(root, file), "utf8"),
+        retired,
+        file,
+      );
+    }
+  }
+  const card = "/share/everyday-ai--meet-menumoir.png";
   assert.ok(
-    redirects.includes(
-      "/everyday-ai/daily-nutritions/ /everyday-ai/menumoir/ 301",
-    ),
+    pages
+      .get(menumoir)
+      .includes(`property="og:image" content="${origin}${card}"`),
   );
-  assert.ok(
-    redirects.includes("/demos/daily-nutritions/* /demos/menumoir/:splat 301"),
-  );
+  await access(resolve(root, "." + card));
 });

@@ -10,12 +10,3 @@
 
 /search /#search 301
 /search/ /#search 301
-
-# Preserve published Menumoir links and embedded media.
-/everyday-ai/daily-nutritions /everyday-ai/menumoir/ 301
-/everyday-ai/daily-nutritions/ /everyday-ai/menumoir/ 301
-/demos/daily-nutritions/demo /demos/menumoir/demo 301
-/demos/daily-nutritions/demo.html /demos/menumoir/demo.html 301
-/demos/daily-nutritions/* /demos/menumoir/:splat 301
-/media/daily-nutritions/* /media/menumoir/:splat 301
-/share/everyday-ai--daily-nutritions.png /share/everyday-ai--menumoir.png 301

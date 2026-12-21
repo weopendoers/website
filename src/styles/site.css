@@ -79,9 +79,6 @@ a:focus-visible {
   letter-spacing: -0.055em;
   text-decoration: none;
 }
-.wordmark b {
-  color: var(--green);
-}
 nav {
   display: flex;
   align-items: center;

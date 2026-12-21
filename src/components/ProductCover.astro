@@ -1,10 +1,12 @@
+---
+import BrandWordmark from "./BrandWordmark.astro";
+---
+
 <span class="product-cover">
   <slot />
   <span class="signature" aria-hidden="true">
     <img src="/brand/icon.svg" alt="" />
-    <span>
-      <b>Open</b>Doers
-    </span>
+    <BrandWordmark />
   </span>
 </span>
 <style>
@@ -45,10 +47,6 @@
       sans-serif;
     letter-spacing: -0.055em;
     color: var(--ink);
-  }
-  .signature b {
-    color: var(--green);
-    font-weight: inherit;
   }
   .product-cover .signature img {
     width: 4.15cqw;

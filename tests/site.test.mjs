@@ -592,8 +592,8 @@ test("Menumoir keeps the complete by OpenDoers artwork", async () => {
   // The lower line of the approved header includes a green sprout and credit.
   const { default: sharp } = await import("sharp");
   for (const [path, left, top, width, height] of [
-    ["/media/menumoir/poster.webp", 374, 264, 375, 48],
-    ["/media/menumoir/preview.webp", 187, 132, 187, 24],
+    ["/media/menumoir/poster.webp", 288, 214, 180, 22],
+    ["/media/menumoir/preview.webp", 144, 107, 90, 11],
     ["/share/everyday-ai--meet-menumoir.png", 318, 570, 396, 52],
   ]) {
     const pixels = await sharp(staticFile(path))
@@ -607,6 +607,37 @@ test("Menumoir keeps the complete by OpenDoers artwork", async () => {
         green++;
     }
     assert.ok(green > width * height * 0.08, path + " is missing the credit");
+  }
+});
+
+test("Menumoir covers show the full journal navigation", async () => {
+  const { default: sharp } = await import("sharp");
+  // Check for visible lettering across the approved header in both sizes.
+  const controls = {
+    Overview: [606, 222],
+    "Food log": [836, 174],
+    Trends: [1062, 132],
+    Yummary: [1264, 166],
+    Goal: [1500, 110],
+    Synced: [1680, 140],
+    "Storage and AI": [1900, 232],
+  };
+  for (const name of ["poster", "preview"]) {
+    const header = sharp(
+      resolve(root, "media/menumoir", name + ".webp"),
+    ).resize(1440);
+    for (const [label, [x, width]] of Object.entries(controls)) {
+      const pixels = await header
+        .clone()
+        .extract({ left: x / 2, top: 88, width: width / 2, height: 26 })
+        .greyscale()
+        .raw()
+        .toBuffer();
+      assert.ok(
+        pixels.filter((value) => value < 180).length > pixels.length * 0.04,
+        name + " is missing " + label,
+      );
+    }
   }
 });
 

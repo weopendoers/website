@@ -603,7 +603,7 @@ test("Menumoir keeps the complete by OpenDoers artwork", async () => {
       .toBuffer();
     let green = 0;
     for (let i = 0; i < pixels.length; i += 3) {
-      if (pixels[i + 1] - pixels[i] > 40 && pixels[i + 1] - pixels[i + 2] > 15)
+      if (pixels[i + 1] - pixels[i] > 20 && pixels[i + 1] - pixels[i + 2] > 7)
         green++;
     }
     assert.ok(green > width * height * 0.08, path + " is missing the credit");

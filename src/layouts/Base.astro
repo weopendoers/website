@@ -1,6 +1,7 @@
 ---
 import { externalLinkAttributes } from "../links.mjs";
 import SiteSearch from "../components/SiteSearch.astro";
+import BrandWordmark from "../components/BrandWordmark.astro";
 import "@fontsource-variable/dm-sans/wght.css";
 import "../styles/site.css";
 import { everydayAIName, navigation, site } from "../site";
@@ -143,9 +144,7 @@ const structuredData = {
       <div class="wrap top">
         <a class="wordmark" href="/" aria-label="OpenDoers home">
           <img src="/brand/icon.svg" alt="" width="39" height="27" />
-          <span>
-            <b>Open</b>Doers
-          </span>
+          <BrandWordmark />
         </a>
         <nav aria-label="Main navigation">
           {navigation.map(([label, href]) => (
@@ -169,7 +168,7 @@ const structuredData = {
           <div class="foot-brand">
             <a class="wordmark" href="/">
               <img src="/brand/icon.svg" alt="" width="35" height="24" />
-              <span>OpenDoers</span>
+              <BrandWordmark />
             </a>
             <p>{site.tagline}</p>
             <p>Rooted in the San Francisco Bay Area.</p>

@@ -21,6 +21,32 @@ Regenerate the introduction’s 1600 × 900 WebP cover with
 `uv run scripts/export-introduction-cover.py`. The script uses the official
 sprout export.
 
+## Wordmark color and usage
+
+The standard OpenDoers wordmark on light backgrounds is two-tone: **Open**
+in growth green (`#176642`) and **Doers** in humanity ink (`#172721`
+on the website). Use the same treatment in the site header, footer, and
+product cover signatures, as well as official branded artwork. The
+approved standalone SVG and horizontal lockup already use growth green
+and their original dark ink (`#182622`); preserve these vector originals.
+
+- Keep OpenDoers joined, with one capital O and one capital D, upright
+  DM Sans on the website, and no ligatures. Keep the approved sprout
+  alongside the wordmark wherever the full logo is used.
+- Use the shared `src/components/BrandWordmark.astro` component for
+  light-background website wordmarks. Do not recreate the two-color
+  treatment independently in each layout.
+- On dark backgrounds use the approved `horizontal-dark.svg` inverse
+  lockup (pale green Open and off-white Doers). A single-color dark ink
+  or reversed white mark is appropriate when reproduction requires
+  one color; use the supplied `horizontal-mono.svg` for dark ink on
+  light backgrounds.
+- Ordinary mentions of OpenDoers in headings, body copy, navigation
+  labels, legal text, and contextual product credits follow the
+  surrounding text color. They are not formal wordmarks.
+- Preserve the separate Everyday AI campaign identity and any approved
+  product-specific branding.
+
 ## Visual system
 
 - **Color** — Growth green `#176642` for primary links and actions, humanity

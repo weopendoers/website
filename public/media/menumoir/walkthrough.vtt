@@ -1,43 +1,53 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:03.000
-[Instrumental music] Menumoir. A food journal in your browser. Fictional meals.
+00:00:00.000 --> 00:00:02.500
+[Music] Menumoir. Log a meal with AI. Simulated Drive and AI.
 
-00:00:03.000 --> 00:00:06.500
-You can install Menumoir from your browser.
+00:00:02.500 --> 00:00:06.500
+Connect Google Drive. We recommend Drive for encrypted sync across your devices.
 
-00:00:06.500 --> 00:00:09.500
-Sync an encrypted journal with Google Drive…
+00:00:06.500 --> 00:00:10.500
+Create your journal. Sign in with Google. Set a unique journal passphrase and keep it somewhere safe.
 
-00:00:09.500 --> 00:00:12.500
-…or keep it in this browser.
+00:00:10.500 --> 00:00:12.750
+Open Storage and AI. Look for Synced beside the settings button.
 
-00:00:12.500 --> 00:00:15.000
-Skip AI setup and choose Log food.
+00:00:12.750 --> 00:00:15.500
+Choose an AI provider. In Storage and AI, choose OpenAI or Gemini.
 
-00:00:15.000 --> 00:00:18.000
-Choose Enter manually. No API key needed.
+00:00:15.500 --> 00:00:19.500
+Paste your own API key. AI logging needs your key. Your provider bills you for API use.
 
-00:00:18.000 --> 00:00:22.500
-Name the snack and note the portion.
+00:00:19.500 --> 00:00:24.000
+Choose where to keep it. Keep the key for this session or opt in to encrypted sync. Select Use key.
 
-00:00:22.500 --> 00:00:25.500
-Enter known values. Leave the rest blank.
+00:00:24.000 --> 00:00:27.500
+Save your settings. Choose Save settings. You’re ready to log a meal.
 
-00:00:25.500 --> 00:00:27.500
-Check the numbers before saving.
+00:00:27.500 --> 00:00:30.500
+Log a meal. From Overview, select Log food.
 
-00:00:27.500 --> 00:00:31.000
-Our example adds 190 kcal and 5 g of fiber.
+00:00:30.500 --> 00:00:33.500
+Ask for an estimate. Choose Estimate from text or photos.
 
-00:00:31.000 --> 00:00:34.000
-Write a goal you can check at lunch.
+00:00:33.500 --> 00:00:36.500
+Choose a meal photo. You can also describe the meal in words.
 
-00:00:34.000 --> 00:00:37.500
-Review AI suggestions before saving targets.
+00:00:36.500 --> 00:00:40.500
+Add the portion. One apple and a tablespoon of peanut butter.
 
-00:00:37.500 --> 00:00:41.000
-Use your own OpenAI or Gemini key. Fees apply.
+00:00:40.500 --> 00:00:45.000
+Select Analyze. Your photo and note go directly to your AI provider for a paid estimate.
 
-00:00:41.000 --> 00:00:45.000
-Open Menumoir at menumoir.weopendoers.org. An OpenDoers project. [Music ends]
+00:00:45.000 --> 00:00:49.500
+Check the estimate. Compare with the label. Edit the values if needed. This estimate is simulated.
+
+00:00:49.500 --> 00:00:52.500
+Save the entry. Select Save entry only when the details look right.
+
+00:00:52.500 --> 00:00:56.500
+Check the log. The snack adds 190 kcal. Wait for Synced before you switch devices.
+
+00:00:56.500 --> 00:01:00.000
+menumoir.weopendoers.org · OpenDoers
+weopendoers.org [Music ends]

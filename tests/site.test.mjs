@@ -422,8 +422,18 @@ test("inline links retain spaces between words in rendered prose", () => {
   }
 });
 
-test("all Menumoir entry points lead with the app and retain the fictional sample", async () => {
-  for (const route of ["/", "/blogs/", "/everyday-ai/", menumoir]) {
+test("Blogs links to the article without product actions", () => {
+  const blogs = pages.get("/blogs/");
+  assert.ok(blogs.includes('href="' + menumoir + '"'));
+  assert.ok(!blogs.includes('href="' + sample + '"'));
+  assert.ok(!blogs.includes('href="https://menumoir.weopendoers.org/"'));
+  for (const route of ["/blogs/", menumoir]) {
+    assert.doesNotMatch(pages.get(route), /Open Menumoir|Explore sample meals/);
+  }
+});
+
+test("Menumoir keeps the app and sample distinct and explains AI setup", async () => {
+  for (const route of ["/", "/everyday-ai/", menumoir]) {
     const page = pages.get(route);
     const primary = page.indexOf('href="https://menumoir.weopendoers.org/"');
     assert.ok(
@@ -445,7 +455,17 @@ test("all Menumoir entry points lead with the app and retain the fictional sampl
     "utf8",
   );
   assert.match(captions, /^WEBVTT/);
-  assert.match(captions, /00:00:45[.]000/);
+  for (const step of [
+    "Google Drive",
+    "API key",
+    "Use key",
+    "Analyze",
+    "Save entry",
+  ]) {
+    assert.ok(story.includes(step), step);
+    assert.ok(captions.includes(step), step);
+  }
+  assert.match(captions, /00:01:00[.]000/);
   assert.match(captions, /menumoir.weopendoers.org/);
 });
 
@@ -477,6 +497,7 @@ test("Menumoir media URLs change with the files they reference", async () => {
     ["preview.webp", ["/", "/blogs/", "/everyday-ai/"]],
     ["poster.webp", [menumoir]],
     ["walkthrough.mp4", [menumoir]],
+    ["walkthrough.vtt", [menumoir]],
   ]) {
     const path = "/media/menumoir/" + file;
     const bytes = await readFile(staticFile(path));
@@ -518,7 +539,7 @@ test("Menumoir uses high-resolution media for both layouts", async () => {
     if (name !== "preview")
       assert.ok(story.includes("/" + name + ".webp"), name);
   }
-  assert.match(story, /0:45/);
+  assert.match(story, /1:00/);
   assert.match(story, /instrumental music/);
   assert.match(story, /id="image-viewer"/);
 });

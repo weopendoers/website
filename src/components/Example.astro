@@ -12,8 +12,9 @@ const { detailed = false } = Astro.props;
       <h2>Menumoir</h2>
       <p class="lead">A lifetime of meals, one day at a time.</p>
       <p>
-        Log meals by hand or ask AI for an estimate. Keep your journal in this
-        browser or sync an encrypted copy through Google Drive.
+        We recommend Google Drive to sync your encrypted journal across devices.
+        Use your own OpenAI or Gemini API key for photo estimates, or log meals
+        by hand without a key.
       </p>
       <MenumoirActions />
       <p class="story">
@@ -24,10 +25,10 @@ const { detailed = false } = Astro.props;
     </div>
     <ProductCover>
       <img
-        src={nutritionMedia + "/preview.webp?v=17ad70e2"}
+        src={nutritionMedia + "/preview.webp?v=2eac3c4e"}
         width="1440"
         height="810"
-        alt="Menumoir showing a meal overview on desktop and a personal goal on mobile."
+        alt="Menumoir showing a fictional journal entry for apple slices and peanut butter."
       />
     </ProductCover>
   </div>
@@ -40,8 +41,8 @@ const { detailed = false } = Astro.props;
       <div>
         <dt>Do</dt>
         <dd>
-          Log the snack by hand or try the apple and peanut butter example in
-          the sample journal.
+          Add a photo and a portion note. Select Analyze to request an estimate
+          from your AI provider.
         </dd>
       </div>
       <div>

@@ -16,7 +16,7 @@ export const featurePages = {
   [nutritionPath]: {
     title: "Meet Menumoir",
     summary:
-      "Log meals by hand in an installable browser app. Keep your journal on one device or sync it with Google Drive. AI estimates are optional.",
+      "Sync your encrypted food journal with Google Drive. Use your own OpenAI or Gemini API key for photo estimates, or log meals by hand.",
     section: everydayAIName,
   },
   "/discovery/": {

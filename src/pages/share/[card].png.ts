@@ -26,7 +26,7 @@ export const GET: APIRoute = async ({ props }) => {
     const base = new TextEncoder()
       .encode(`<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1260">
       <rect width="2400" height="1260" fill="#f7f8f4"/>
-      <text x="126" y="838" font-family="Georgia,serif" font-size="53" fill="#245a40">
+      <text x="126" y="758" font-family="Georgia,serif" font-size="53" fill="#245a40">
         <tspan>A lifetime of meals,</tspan><tspan x="126" dy="72">one day at a time.</tspan>
       </text>
       <text x="126" y="1138" font-family="sans-serif" font-size="39" fill="#176642">menumoir.weopendoers.org</text>
@@ -41,11 +41,10 @@ export const GET: APIRoute = async ({ props }) => {
           left: 114,
           top: 92,
         },
-        { input: await artwork("menumoir.svg", 196), left: 126, top: 357 },
         {
-          input: await artwork("menumoir-wordmark.svg", 670),
-          left: 120,
-          top: 618,
+          input: await artwork("menumoir-header.svg", 688),
+          left: 126,
+          top: 462,
         },
         { input: await artwork("poster.webp", 1520), left: 880, top: 203 },
       ])

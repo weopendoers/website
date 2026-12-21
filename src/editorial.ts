@@ -34,8 +34,8 @@ export async function blogIndex() {
     date: nutritionDate,
     feedId: undefined,
     cover: {
-      src: nutritionMedia + "/preview.webp?v=2eac3c4e",
-      alt: "Menumoir showing a fictional journal entry for apple slices and peanut butter.",
+      src: nutritionMedia + "/preview.webp?v=d1325a7d",
+      alt: "Menumoir by OpenDoers showing a fictional journal entry for apple slices and peanut butter.",
       width: 1440,
       height: 810,
     },

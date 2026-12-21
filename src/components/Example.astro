@@ -9,7 +9,14 @@ const { detailed = false } = Astro.props;
   <div class="split">
     <div>
       <p class="eyebrow">EverydayAI · Food &amp; Nutrition</p>
-      <h2>Menumoir</h2>
+      <h2>
+        <img
+          src={nutritionMedia + "/menumoir-header.svg"}
+          width="258"
+          height="60"
+          alt="Menumoir by OpenDoers"
+        />
+      </h2>
       <p class="lead">A lifetime of meals, one day at a time.</p>
       <p>
         We recommend Google Drive to sync your encrypted journal across devices.
@@ -25,10 +32,10 @@ const { detailed = false } = Astro.props;
     </div>
     <ProductCover>
       <img
-        src={nutritionMedia + "/preview.webp?v=2eac3c4e"}
+        src={nutritionMedia + "/preview.webp?v=d1325a7d"}
         width="1440"
         height="810"
-        alt="Menumoir showing a fictional journal entry for apple slices and peanut butter."
+        alt="Menumoir by OpenDoers showing a fictional journal entry for apple slices and peanut butter."
       />
     </ProductCover>
   </div>
@@ -66,8 +73,10 @@ const { detailed = false } = Astro.props;
     grid-template-columns: 0.86fr 1.14fr;
     gap: clamp(2rem, 4vw, 4rem);
   }
-  .example h2 {
-    font-size: clamp(2.1rem, 3.7vw, 3.45rem);
+  .example h2 img {
+    display: block;
+    width: min(100%, clamp(13.4375rem, 21vw, 18.8125rem));
+    height: auto;
   }
   .lead {
     margin-bottom: 0.45rem;

@@ -455,6 +455,7 @@ test("Menumoir keeps the app and sample distinct and explains AI setup", async (
     "utf8",
   );
   assert.match(captions, /^WEBVTT/);
+  assert.match(captions, /Menumoir by OpenDoers/);
   for (const step of [
     "Google Drive",
     "API key",
@@ -575,6 +576,38 @@ test("snack choices match the journal and the published example totals", async (
     [1635, 72, 40],
     [1695, 73, 41],
   ]);
+});
+
+test("Menumoir keeps the complete by OpenDoers artwork", async () => {
+  const logo = "/media/menumoir/menumoir-header.svg";
+  for (const route of ["/", "/everyday-ai/"]) {
+    const html = pages.get(route);
+    assert.ok(html.includes('src="' + logo + '"'));
+    assert.ok(html.includes('alt="Menumoir by OpenDoers"'));
+  }
+  assert.match(
+    await readFile(staticFile(logo), "utf8"),
+    /<title>Menumoir by OpenDoers<\/title>/,
+  );
+  // The lower line of the approved header includes a green sprout and credit.
+  const { default: sharp } = await import("sharp");
+  for (const [path, left, top, width, height] of [
+    ["/media/menumoir/poster.webp", 374, 264, 375, 48],
+    ["/media/menumoir/preview.webp", 187, 132, 187, 24],
+    ["/share/everyday-ai--meet-menumoir.png", 318, 570, 396, 52],
+  ]) {
+    const pixels = await sharp(staticFile(path))
+      .extract({ left, top, width, height })
+      .removeAlpha()
+      .raw()
+      .toBuffer();
+    let green = 0;
+    for (let i = 0; i < pixels.length; i += 3) {
+      if (pixels[i + 1] - pixels[i] > 40 && pixels[i + 1] - pixels[i + 2] > 15)
+        green++;
+    }
+    assert.ok(green > width * height * 0.08, path + " is missing the credit");
+  }
 });
 
 test("Menumoir carries the OpenDoers signature on covers and in the demo", async () => {

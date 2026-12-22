@@ -1,0 +1,19 @@
+# OpenDoers website
+
+Use the existing static Astro, TypeScript and Markdown architecture. See the [README](README.md) for setup, contribution and licensing. The MIT grant excludes brand assets, founder photography, original editorial content and participant material. Respect third-party licenses.
+
+## Content and navigation
+
+- Follow the [brand guide](docs/brand.md). Keep the approved sprout, wordmark, homepage illustration with the sprout at its center and distinct 2027 campaign mark in the site and previews.
+- Follow the [editorial guide](docs/editorial.md). Preserve approved Blogs, RSS, original redirects and published identities. Keep drafts out of routes, sitemap and feeds. Verify time-sensitive founder details against [his site](https://www.zhengxiang-wang.me/) and get approval for substantive founder copy.
+- Keep search and Discovery in the browser. Keep the site free of accounts, server-handled forms, analytics and trackers. Exclude fundraising, paid services, fees, speculative programs, Marketplace, Learn and Our Work. Keep standalone 2027 and Field Lab pages out of navigation, search and the sitemap.
+
+## Menumoir
+
+Use [Meet Menumoir](https://weopendoers.org/everyday-ai/meet-menumoir/) as the only article URL, RSS link and GUID. Keep retired routes, redirects and legacy aliases removed. Lead with [Open Menumoir](https://menumoir.weopendoers.org/) and offer [Explore sample meals](https://weopendoers.org/demos/menumoir/demo) second on Home and EverydayAI. Use contextual links in the article. Verify the [fictional demo](public/demos/menumoir/demo.html) from the website revision independently of PWA releases.
+
+## Verification and release
+
+Run the [README checks](README.md#run-locally) in order with Node 24. Build before running the smoke tests. Before release, review affected pages and states at relevant widths including 390, 768, 1280 and 1440 px as appropriate. Check links, assets, readability, contrast and image alternatives against WCAG 2.2 AA.
+
+Follow the [deployment runbook](docs/deployment.md). Confirm the Cloudflare Pages project and automation gate. Code publication does not authorize deployment. When automation is disabled, upload the verified static build through the dashboard only after release approval. A Git revert alone cannot roll back that deployment. Obtain approval for enabling automation, outbound mail and unrelated DNS changes. Verify the first automated release against its commit before relying on it.

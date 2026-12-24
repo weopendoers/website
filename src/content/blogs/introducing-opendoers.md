@@ -13,42 +13,14 @@ cover:
 shareImage: false
 ---
 
-_An independent community initiative dedicated to helping everyone use and benefit from AI in their everyday lives._
+What would make AI genuinely useful in your everyday life?
 
-AI is becoming more accessible than ever. But access alone does not guarantee meaningful impact.
-
-Many people still face a practical question: how can AI actually make their everyday lives better?
-
-OpenDoers was founded to help answer that question.
-
-## Start with real-world needs
-
-We believe meaningful AI adoption starts with people, not technology.
-
-A small business owner may want to simplify daily operations. A student may want to learn more effectively. A community organizer may want to reach more people with limited resources.
-
-These everyday challenges are where AI can make a difference. The goal is not simply to use AI, but to use it where it genuinely helps.
+OpenDoers is an independent community initiative starting in the San Francisco Bay Area. We’re here to explore that question with individuals, small businesses, and local organizations.
 
 ## Learn. Do. Share.
 
-OpenDoers is built around three principles:
+The people closest to a problem are the best judges of what would make a difference. We’ll start by listening, then try ideas together and see where AI helps.
 
-- **Learn.** Make practical AI knowledge accessible to everyone.
-- **Do.** Apply AI to real-world problems and evaluate its usefulness.
-- **Share.** Openly share knowledge, experiences, solutions, and lessons learned.
+We’ll share what works, what doesn’t, and how others can try it for themselves.
 
-We value practical results, transparency, and learning from both successes and failures.
-
-## Starting locally, thinking beyond
-
-Rooted in the San Francisco Bay Area, OpenDoers is starting with the everyday needs of individuals, businesses, and communities.
-
-Through practical experimentation and open knowledge sharing, we aim to help more people benefit from AI while identifying opportunities to make AI systems more useful and accessible.
-
-## An open invitation
-
-OpenDoers welcomes everyone, regardless of their technical background or experience with AI.
-
-Bring a question. Explore a solution. Share what you learn.
-
-Together, we can make AI work for everyone.
+[What’s one task you’d like to make easier?](/get-involved/#explore)

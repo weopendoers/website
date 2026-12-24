@@ -1,5 +1,5 @@
 ---
-import { menumoirApp, menumoirDemo } from "../everyday";
+import { menumoirApp, nutritionPath } from "../everyday";
 import { externalLinkAttributes } from "../links.mjs";
 ---
 
@@ -7,11 +7,7 @@ import { externalLinkAttributes } from "../links.mjs";
   <a class="button" href={menumoirApp} {...externalLinkAttributes(menumoirApp)}>
     Open Menumoir <span aria-hidden="true">↗</span>
   </a>
-  <a
-    class="textlink"
-    href={menumoirDemo}
-    {...externalLinkAttributes(menumoirDemo)}
-  >
-    Explore sample meals <span aria-hidden="true">↗</span>
+  <a class="textlink" href={nutritionPath}>
+    Meet Menumoir <span aria-hidden="true">→</span>
   </a>
 </div>

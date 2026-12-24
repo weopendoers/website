@@ -11,7 +11,7 @@ export const featurePages = {
   "/everyday-ai/": {
     title: everydayAIName,
     summary:
-      "Start a food journal in Menumoir or explore 90 days of fictional meals.",
+      "Start a food journal in Menumoir or read how you can choose what to share with AI.",
     section: everydayAIName,
   },
   [nutritionPath]: {

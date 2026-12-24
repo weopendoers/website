@@ -24,20 +24,17 @@ const { detailed = false } = Astro.props;
         entire food history.
       </p>
       <MenumoirActions />
-      <p class="story">
-        <a class="textlink" href={nutritionPath}>
-          Meet Menumoir →
-        </a>
-      </p>
     </div>
-    <ProductCover>
-      <img
-        src={nutritionMedia + "/preview.webp?v=e3e6edcc"}
-        width="1440"
-        height="810"
-        alt="Menumoir by OpenDoers showing a meal overview on desktop and 30-day fiber trends on mobile."
-      />
-    </ProductCover>
+    <a class="cover-link" href={nutritionPath} aria-label="Read Meet Menumoir">
+      <ProductCover>
+        <img
+          src={nutritionMedia + "/preview.webp?v=e3e6edcc"}
+          width="1440"
+          height="810"
+          alt="Menumoir by OpenDoers showing a meal overview on desktop and 30-day fiber trends on mobile."
+        />
+      </ProductCover>
+    </a>
   </div>
   {detailed && (
     <dl>
@@ -63,9 +60,13 @@ const { detailed = false } = Astro.props;
   )}
 </section>
 <style>
-  .story {
-    margin: 1rem 0 0;
-    font-size: 1rem;
+  .cover-link {
+    border-radius: var(--radius);
+    text-decoration: none;
+  }
+  .cover-link:hover {
+    outline: 2px solid var(--green);
+    outline-offset: 4px;
   }
   .split {
     border-top: var(--rule);

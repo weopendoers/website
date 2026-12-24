@@ -10,7 +10,7 @@ Use the existing static Astro, TypeScript and Markdown architecture. See the [RE
 
 ## Menumoir
 
-Use [Meet Menumoir](https://weopendoers.org/everyday-ai/meet-menumoir/) as the only article URL, RSS link and GUID. Keep retired article routes and aliases removed. Lead with [Open Menumoir](https://menumoir.weopendoers.org/) and offer [Explore sample meals](https://menumoir.weopendoers.org/demo) second on Home and EverydayAI. Use contextual links in the article. The PWA owns the sample journal. Keep the former website demo URL working through [redirects](public/_redirects) and check the article’s snack totals against the PWA sample when changing the example.
+Use [Meet Menumoir](https://weopendoers.org/everyday-ai/meet-menumoir/) as the only article URL, RSS link and GUID. Keep retired article routes and aliases removed. On Home and EverydayAI, lead with [Open Menumoir](https://menumoir.weopendoers.org/). Link both the secondary text and the entire cover to Meet Menumoir. Keep the [sample journal](https://menumoir.weopendoers.org/demo) link in the article. The PWA owns the sample journal. Preserve the former website demo [redirects](public/_redirects) and check the article’s breakfast examples against the PWA sample when changing them.
 
 ## Verification and release
 

@@ -427,14 +427,26 @@ test("Blogs links to the article without product actions", () => {
   }
 });
 
-test("Menumoir leads with the app and offers the sample second", () => {
+test("Menumoir leads with the app and keeps the sample in the article", () => {
   for (const route of ["/", "/everyday-ai/", menumoir]) {
     const page = pages.get(route);
     const primary = page.indexOf('href="https://menumoir.weopendoers.org/"');
-    assert.ok(
-      primary >= 0 && primary < page.indexOf('href="' + sample + '"'),
-      route,
-    );
+    assert.ok(primary >= 0, route);
+    if (route === menumoir) {
+      assert.ok(primary < page.indexOf('href="' + sample + '"'), route);
+    } else {
+      assert.ok(!page.includes(sample), route);
+      assert.doesNotMatch(page, /Explore sample meals/);
+      const links = [...page.matchAll(/<a\b[^>]*>.*?<\/a>/gs)]
+        .map(([link]) => link)
+        .filter((link) => link.includes(`href="${menumoir}"`));
+      assert.equal(links.length, 2, route);
+      assert.ok(primary < page.indexOf(links[0]), route);
+      assert.match(links[0], /Meet Menumoir/);
+      assert.match(links[1], /class="product-cover"/);
+      assert.match(links[1], /preview\.webp/);
+      for (const link of links) assert.doesNotMatch(link, /target="_blank"/);
+    }
     assert.doesNotMatch(
       page,
       /menumoir[.]weopendoers[.]org\/vip|github[.]com\/weopendoers\/menumoir|Codex/,

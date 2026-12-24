@@ -1,0 +1,66 @@
+---
+import sharp from "sharp";
+
+// Sample the approved silhouette once at build time on staggered rows.
+const alpha = await sharp("public/brand/icon.svg")
+  .resize(800, 550)
+  .extractChannel("alpha")
+  .raw()
+  .toBuffer();
+const rows = Array.from({ length: 57 }, (_, row) => {
+  const y = Math.floor(275 + (row - 28) * 0.866 * 11);
+  return Array.from({ length: 73 }, (_, col) => {
+    const x = Math.floor(400 + (col - 36 + (row % 2) * 0.5) * 11);
+    return alpha[y * 800 + x] >= 128 ? "1" : "0";
+  }).join("");
+});
+---
+
+<button
+  type="button"
+  id="lift"
+  disabled
+  aria-label="Send a ripple through the OpenDoers sprout"
+>
+  <canvas width="1120" height="820" data-rows={rows.join(" ")}></canvas>
+</button>
+<script>
+  import { createRenderer } from "./lift-renderer";
+  import { connectLift } from "./lift-motion";
+
+  const button = document.querySelector<HTMLButtonElement>("#lift")!;
+  const word = document.querySelector<HTMLButtonElement>("#everyone")!;
+  const canvas = button.querySelector("canvas")!;
+  const draw = createRenderer(canvas);
+  if (draw) {
+    connectLift(word, button, draw);
+    canvas.dataset.ready = "";
+  }
+</script>
+<style>
+  button {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    touch-action: pan-y pinch-zoom;
+  }
+  button:disabled {
+    opacity: 1;
+    cursor: default;
+  }
+  canvas:not([data-ready]) {
+    background: url("/brand/icon.svg") center / 82% auto no-repeat;
+  }
+  button:focus-visible {
+    outline: 3px solid #a34b22;
+    outline-offset: 2px;
+  }
+  canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+</style>

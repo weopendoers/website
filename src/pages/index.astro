@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import Example from "../components/Example.astro";
+import Lift from "../components/Lift.astro";
 import { campaign } from "../campaign";
 import { site } from "../site";
 const intro =
@@ -12,7 +13,13 @@ const intro =
     <div class="hero-copy">
       <p class="eyebrow">Independent initiative · Bay Area</p>
       <h1>
-        Making AI work <span class="hero-emphasis">for everyone.</span>
+        Making AI work{" "}
+        <span class="hero-emphasis">
+          for{" "}
+          <button type="button" disabled id="everyone">
+            everyone.
+          </button>
+        </span>
       </h1>
       <p class="lead">
         OpenDoers helps people try AI on everyday tasks and check whether it
@@ -28,100 +35,7 @@ const intro =
       </div>
     </div>
     <figure class="hero-art">
-      <svg
-        viewBox="0 0 520 440"
-        xmlns="http://www.w3.org/2000/svg"
-        aria-hidden="true"
-      >
-        <defs>
-          <pattern
-            id="grid"
-            width="24"
-            height="24"
-            patternUnits="userSpaceOnUse"
-          >
-            <path
-              d="M24 0H0v24"
-              fill="none"
-              stroke="#aac4ad"
-              stroke-opacity=".54"
-            />
-          </pattern>
-        </defs>
-        <path fill="url(#grid)" d="M0 0h520v440H0z" />
-        <circle
-          cx="260"
-          cy="217"
-          r="175"
-          fill="none"
-          stroke="#82a48b"
-          stroke-dasharray="3 7"
-        />
-        <path
-          d="M33 341C99 336 99 135 189 135S273 337 359 337s78-119 131-135"
-          fill="none"
-          stroke="#176642"
-          stroke-width="3"
-        />
-        <path
-          d="M48 102c59 2 88 218 181 218 83 0 89-221 172-221 39 0 58 34 85 32"
-          fill="none"
-          stroke="#a96131"
-          stroke-width="3"
-        />
-        <path
-          d="M39 246c109 0 108-78 191-78s96 74 246 74"
-          fill="none"
-          stroke="#326c68"
-          stroke-width="2"
-          stroke-dasharray="5 6"
-        />
-        <circle
-          cx="94"
-          cy="281"
-          r="33"
-          fill="#f5ce93"
-          stroke="#6c461b"
-          stroke-width="2"
-        />
-        <path d="M82 285h24m-12-12v24" stroke="#6c461b" stroke-width="2" />
-        <circle
-          cx="410"
-          cy="100"
-          r="27"
-          fill="#faf6ed"
-          stroke="#a96131"
-          stroke-width="2"
-        />
-        <path d="M399 101h22m-11-11v22" stroke="#a96131" stroke-width="2" />
-        <circle
-          cx="351"
-          cy="333"
-          r="38"
-          fill="#b6d5bf"
-          stroke="#176642"
-          stroke-width="2"
-        />
-        <circle
-          cx="351"
-          cy="333"
-          r="13"
-          fill="none"
-          stroke="#176642"
-          stroke-width="2"
-        />
-        <circle
-          cx="260"
-          cy="218"
-          r="82"
-          fill="#f7f8f4"
-          stroke="#176642"
-          stroke-width="2"
-        />
-        <image href="/brand/icon.svg" x="205" y="181" width="110" height="76" />
-        <circle cx="49" cy="102" r="5" fill="#a96131" />
-        <circle cx="474" cy="242" r="5" fill="#326c68" />
-      </svg>
+      <Lift />
     </figure>
   </section>
   <section class="annual wrap">
@@ -216,12 +130,82 @@ const intro =
   }
   .hero-art {
     border: 0;
-    background:
-      radial-gradient(ellipse at 64% 33%, #f8e5c68c, transparent 52%),
-      radial-gradient(ellipse at 38% 65%, #cbe4d1a6, transparent 58%);
-    max-width: 28rem;
+    background: none;
+    max-width: 33rem;
     justify-self: center;
-    width: 100%;
+    width: 103%;
+  }
+  #everyone {
+    font: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    /* Keep the y inside the gradient without changing the heading's line box. */
+    padding: 0 0 0.1em;
+    margin-bottom: -0.1em;
+    border: 0;
+    background: none;
+    position: relative;
+    cursor: pointer;
+  }
+  #everyone:disabled {
+    cursor: default;
+    opacity: 1;
+  }
+  #everyone:focus-visible {
+    outline: 3px solid #a34b22;
+    outline-offset: 3px;
+  }
+  #everyone.lit {
+    background: linear-gradient(
+        105deg,
+        currentColor 38%,
+        #ae6c12 50%,
+        currentColor 62%
+      )
+      var(--shine) 50% / 300% 100% no-repeat;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  #everyone.lit::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 0.045em;
+    transform: scaleX(var(--trace));
+    transform-origin: left;
+    border-radius: 100%;
+    background: linear-gradient(90deg, #d89532, #ffcc71);
+  }
+  @media (hover: none) {
+    #everyone:enabled:not(.lit)::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: radial-gradient(circle, #bd842f 1px, transparent 1.4px) left
+        center / 7px 4px repeat-x;
+      height: 4px;
+    }
+  }
+  @media (forced-colors: active) {
+    #everyone.lit {
+      -webkit-text-fill-color: currentColor;
+    }
+    #everyone.lit::after {
+      background: Highlight;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #everyone.lit {
+      -webkit-text-fill-color: currentColor;
+    }
+    #everyone.lit::after {
+      display: none;
+    }
   }
   .hero {
     padding-block: clamp(2.6rem, 5.7vw, 5.6rem);
@@ -243,11 +227,45 @@ const intro =
     text-wrap: balance;
   }
   @media (max-width: 48rem) {
-    .hero-art {
-      max-width: 19rem;
+    .hero {
+      padding-top: clamp(1.65rem, 6vw, 2.5rem);
+      row-gap: 0;
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .hero-copy {
+      display: contents;
+    }
+    .hero .eyebrow {
+      order: -2;
+      margin-bottom: 1rem;
     }
     .hero h1 {
-      font-size: min(13.7cqi, 4rem);
+      order: -1;
+      font-size: min(12.5vw, 4rem);
+      margin-bottom: 0;
+      text-wrap: initial;
+    }
+    .hero-art {
+      max-width: 23rem;
+      width: 100%;
+      margin: 0.4rem auto 0.5rem;
+    }
+    .hero .lead {
+      order: 1;
+      margin: 0;
+    }
+    .hero .actions {
+      order: 2;
+      margin-top: 1.25rem;
+    }
+  }
+  @media (max-width: 355px) {
+    .hero .actions {
+      gap: 0.7rem;
+      font-size: 0.92rem;
+    }
+    .hero .button {
+      padding-inline: 0.85rem;
     }
   }
   .demo-band :global(.example .split) {

@@ -631,6 +631,22 @@ test("Menumoir covers show the full journal navigation", async () => {
     const header = sharp(
       resolve(root, "media/menumoir", name + ".webp"),
     ).resize(1440);
+    // The space just below each toolbar should be clear of the sample reset banner.
+    for (const [screen, left, top, width, height] of [
+      ["desktop", 420, 138, 350, 19],
+      ["phone", 1120, 194, 250, 9],
+    ]) {
+      const strip = await header
+        .clone()
+        .extract({ left, top, width, height })
+        .greyscale()
+        .raw()
+        .toBuffer();
+      assert.ok(
+        strip.every((pixel) => pixel > 230),
+        name + " has content in the " + screen + " banner area",
+      );
+    }
     for (const [label, [x, width]] of Object.entries(controls)) {
       const pixels = await header
         .clone()

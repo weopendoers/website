@@ -34,7 +34,7 @@ export async function blogIndex() {
     date: nutritionDate,
     feedId: undefined,
     cover: {
-      src: nutritionMedia + "/preview.webp?v=e3e6edcc",
+      src: nutritionMedia + "/preview.webp?v=9841f058",
       alt: "Menumoir by OpenDoers showing a meal overview on desktop and 30-day fiber trends on mobile.",
       width: 1440,
       height: 810,

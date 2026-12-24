@@ -2,7 +2,7 @@ import { everydayAIName } from "./site";
 
 export const nutritionPath = "/everyday-ai/meet-menumoir/";
 export const menumoirApp = "https://menumoir.weopendoers.org/";
-export const menumoirDemo = "/demos/menumoir/demo";
+export const menumoirDemo = menumoirApp + "demo";
 export const nutritionDate = new Date("2026-12-17T18:00:00Z");
 export const nutritionMedia = "/media/menumoir";
 
@@ -10,7 +10,7 @@ export const featurePages = {
   "/everyday-ai/": {
     title: everydayAIName,
     summary:
-      "Start a food journal in Menumoir or use fictional meals to check a nutrient estimate.",
+      "Start a food journal in Menumoir or explore 90 days of fictional meals.",
     section: everydayAIName,
   },
   [nutritionPath]: {

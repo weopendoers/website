@@ -1,14 +1,38 @@
 ---
 const choices = [
-  "No snack",
-  "Apple and peanut butter",
-  "Hummus and carrots",
-  "Orange and almonds",
+  {
+    name: "No snack",
+    portion: "Oats, a chickpea bowl, and tofu with vegetables.",
+    kcal: 0,
+    protein: 0,
+    fiber: 0,
+  },
+  {
+    name: "Apple and peanut butter",
+    portion: "A medium apple and a tablespoon of peanut butter.",
+    kcal: 190,
+    protein: 4,
+    fiber: 5,
+  },
+  {
+    name: "Hummus and carrots",
+    portion: "Carrot sticks with hummus.",
+    kcal: 165,
+    protein: 6,
+    fiber: 6,
+  },
+  {
+    name: "Orange and almonds",
+    portion: "An orange and a handful of almonds.",
+    kcal: 225,
+    protein: 7,
+    fiber: 7,
+  },
 ];
 const metrics = [
-  ["kcal", "Calories", "kcal"],
-  ["protein", "Protein", "g"],
-  ["fiber", "Fiber", "g"],
+  ["kcal", "Calories", "kcal", 1470],
+  ["protein", "Protein", "g", 66],
+  ["fiber", "Fiber", "g", 34],
 ];
 ---
 
@@ -19,13 +43,17 @@ const metrics = [
       Keep the three meals the same. Pick a snack to compare daily totals.
     </p>
     <div class="choices">
-      {choices.map((name, i) => (
+      {choices.map(({ name, portion, kcal, protein, fiber }, i) => (
         <label>
           <input
             type="radio"
             name="snack"
             aria-label={name}
             value={name}
+            data-portion={portion}
+            data-kcal={kcal}
+            data-protein={protein}
+            data-fiber={fiber}
             checked={i === 1}
           />
           <svg aria-hidden="true" viewBox="0 0 104 74" width="104" height="74">
@@ -172,8 +200,8 @@ const metrics = [
   <div class="result" role="status" aria-atomic="true">
     <p class="portion"></p>
     <dl>
-      {metrics.map(([key, title, unit]) => (
-        <div data-key={key}>
+      {metrics.map(([key, title, unit, baseline]) => (
+        <div data-key={key} data-baseline={baseline}>
           <dt>{title}</dt>
           <dd>
             <strong></strong> {unit}
@@ -189,32 +217,17 @@ const metrics = [
 </div>
 
 <script is:inline type="module">
-  import {
-    exampleEstimate,
-    examples,
-    sampleMeals,
-  } from "/demos/menumoir/fixtures.mjs";
   const card = document.querySelector("#snack-comparison");
-  const date = "2026-12-17";
-  const meals = sampleMeals(date).filter((meal) => meal.local.startsWith(date));
   const render = () => {
-    const option = card.querySelector("input:checked");
-    const snack =
-      option.value === "No snack" ? null : exampleEstimate(option.value);
-    card.querySelector(".portion").textContent = snack
-      ? examples.find((item) => item.name === snack.name).notes
-      : "Oats, a chickpea bowl, and tofu with vegetables.";
+    const snack = card.querySelector("input:checked").dataset;
+    card.querySelector(".portion").textContent = snack.portion;
     for (const item of card.querySelectorAll("[data-key]")) {
-      const key = item.dataset.key;
-      const baseline = meals.reduce(
-        (total, meal) => total + meal.nutrients[key],
-        0,
-      );
-      const change = snack?.nutrients[key] ?? 0;
+      const { key, baseline } = item.dataset;
+      const change = Number(snack[key]);
       item.querySelector("strong").textContent = (
-        baseline + change
+        Number(baseline) + change
       ).toLocaleString("en-US");
-      item.querySelector("small").textContent = snack
+      item.querySelector("small").textContent = change
         ? "+" + change + (key === "kcal" ? " kcal" : " g")
         : "Starting total";
     }

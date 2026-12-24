@@ -7,7 +7,11 @@ import { externalLinkAttributes } from "../links.mjs";
   <a class="button" href={menumoirApp} {...externalLinkAttributes(menumoirApp)}>
     Open Menumoir <span aria-hidden="true">↗</span>
   </a>
-  <a class="textlink" href={menumoirDemo}>
-    Explore sample meals
+  <a
+    class="textlink"
+    href={menumoirDemo}
+    {...externalLinkAttributes(menumoirDemo)}
+  >
+    Explore sample meals <span aria-hidden="true">↗</span>
   </a>
 </div>

@@ -10,3 +10,8 @@
 
 /search /#search 301
 /search/ /#search 301
+
+# Existing sample journal links open the guest session in Menumoir.
+/demos/menumoir/demo https://menumoir.weopendoers.org/demo 301
+/demos/menumoir/demo/ https://menumoir.weopendoers.org/demo 301
+/demos/menumoir/demo.html https://menumoir.weopendoers.org/demo 301

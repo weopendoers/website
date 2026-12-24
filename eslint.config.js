@@ -4,12 +4,7 @@ import tsParser from "@typescript-eslint/parser";
 
 export default [
   {
-    ignores: [
-      "dist/**",
-      ".astro/**",
-      "node_modules/**",
-      "public/demos/menumoir/**",
-    ],
+    ignores: ["dist/**", ".astro/**", "node_modules/**"],
   },
   js.configs.recommended,
   ...astro.configs.recommended,

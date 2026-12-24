@@ -20,7 +20,7 @@ const privacy = menumoirApp + "privacy.html";
   title={page.title}
   description={page.summary}
   type="article"
-  imageAlt="Meet Menumoir by OpenDoers. A fictional journal entry for an apple and peanut butter."
+  imageAlt="Meet Menumoir by OpenDoers. A meal overview on desktop and 30-day fiber trends on mobile."
 >
   <article class="launch wrap">
     <header class="headline">
@@ -51,7 +51,7 @@ const privacy = menumoirApp + "privacy.html";
           controls
           playsinline
           preload="none"
-          poster={media + "/poster.webp?v=88ad54eb"}
+          poster={media + "/poster.webp?v=7a7a410e"}
           aria-label="Menumoir walkthrough with a fictional meal, 60 seconds, instrumental music"
         >
           <source src={walkthrough} type="video/mp4" />
@@ -105,17 +105,16 @@ const privacy = menumoirApp + "privacy.html";
       <p>
         We recommend <strong>Google Drive</strong> so you can log lunch on your
         phone and review it on your computer. Select{" "}
-        <strong>Connect Google Drive</strong>, sign in, and create a unique
-        journal passphrase. Choose <strong>Create on Drive</strong> and wait for{" "}
-        <strong>Synced</strong>. Your encrypted journal lives in a hidden app
-        folder in your Drive. Use the same Google account and passphrase on your
-        other devices.
+        <strong>Connect Google Drive</strong>, sign in, and follow the steps to
+        set up your recovery key. Keep a copy of the key offline. Wait for{" "}
+        <strong>Synced</strong> before opening the journal on another device
+        with the same Google account and recovery key.
       </p>
       <p>
         Prefer to keep everything on one device? Choose{" "}
         <strong>This browser only</strong>. Clearing browser data can erase a
         local journal. Export an encrypted backup from{" "}
-        <strong>Storage and AI</strong>.
+        <strong>Settings → Backups &amp; export</strong>.
       </p>
     </section>
     <section>
@@ -126,12 +125,12 @@ const privacy = menumoirApp + "privacy.html";
         provider estimates the nutrients and bills you separately for API use.
       </p>
       <p>
-        In <strong>Storage and AI</strong>, choose <strong>OpenAI API</strong>{" "}
-        or <strong>Google Gemini API</strong>. Paste a dedicated key from the
+        In <strong>Settings → AI</strong>, choose <strong>OpenAI API</strong> or{" "}
+        <strong>Google Gemini API</strong>. Paste a dedicated key from the
         provider you selected. Keep <strong>Use for this session only</strong>
         selected unless you want a separate encrypted copy of the key in Drive.
-        Select <strong>Use key</strong>, then <strong>Save settings</strong>.
-        With a session key, you’ll need to enter it again after a reload.
+        Select <strong>Use key</strong>. With a session key, you’ll need to
+        enter it again after a reload.
       </p>
       <p>
         You can also skip AI setup. Choose <strong>Log food</strong> and{" "}
@@ -147,10 +146,10 @@ const privacy = menumoirApp + "privacy.html";
         a note like “I used 1 tbsp of peanut butter.”
       </p>
       <p>
-        When you select <strong>Analyze</strong>, your browser sends the
-        description and selected photos directly to your AI provider. Check the
-        draft against the serving size on the jar, edit any amounts that look
-        off, then choose <strong>Save entry</strong>.
+        Select <strong>Analyze</strong> and review the description and photos
+        before sending them to your AI provider. Check the draft against the
+        serving size on the jar, edit any amounts that look off, then choose{" "}
+        <strong>Save entry</strong>.
       </p>
     </section>
     <figure class="example">
@@ -178,21 +177,24 @@ const privacy = menumoirApp + "privacy.html";
         </div>
       </div>
       <figcaption>
-        The photo is AI-generated. The images below the video show the separate
-        sample journal. It uses 18 preset examples and doesn’t analyze photos or
-        portions.
+        The photo is AI-generated. These screenshots show an earlier version of
+        Menumoir. You can try the same snack using a saved meal in the sample
+        journal.
       </figcaption>
     </figure>
 
     <section id="compare-snacks">
       <h2>More than counting calories</h2>
       <p>
-        To follow along, <a href={menumoirDemo}>open the fictional journal</a>.
-        Choose <strong>Log food</strong>, then{" "}
-        <strong>Estimate from text or photos</strong>. Under{" "}
-        <strong>Try a sample meal</strong>, pick{" "}
-        <strong>Apple and peanut butter</strong>. Select{" "}
-        <strong>Analyze</strong>, review the preset, and save it.
+        To follow along,{" "}
+        <a href={menumoirDemo} {...externalLinkAttributes(menumoirDemo)}>
+          open the sample journal
+        </a>
+        . Choose <strong>Log food</strong>. In{" "}
+        <strong>Search past meals</strong>, type “apple” and select{" "}
+        <strong>Apple and peanut butter</strong>. Choose{" "}
+        <strong>Save entry</strong> and check today’s totals in{" "}
+        <strong>Overview</strong>.
       </p>
       <p>
         The apple and peanut butter bring the day from 1,470 to 1,660 calories
@@ -316,10 +318,10 @@ const privacy = menumoirApp + "privacy.html";
         which targets to save.
       </p>
       <p>
-        In the sample journal, open <strong>Yummary</strong> for nutrition
-        summaries. Choose yesterday’s example and expand the goal that was in
-        place at the time. The summary points to a specific food you can check
-        in the log. In this case, it’s the lentil soup again.
+        In the sample journal, open <strong>Yummary</strong> to review
+        yesterday’s meals. The app calculates the summary in your browser.
+        Return to <strong>Food log</strong> to check how much fiber came from
+        the lentil soup.
       </p>
     </section>
     <figure class="phones">
@@ -340,8 +342,7 @@ const privacy = menumoirApp + "privacy.html";
         />
       </div>
       <figcaption>
-        Set a goal and revisit it beside a sample summary. The demo reports are
-        snapshots of the starting journal.
+        An example goal and daily summary from an earlier version of Menumoir.
       </figcaption>
     </figure>
 
@@ -349,8 +350,8 @@ const privacy = menumoirApp + "privacy.html";
       <h2>Try it yourself</h2>
       <p>
         Start a journal with one meal, or explore 90 days of fictional entries
-        first. The sample runs without an account or AI service. Reloading
-        resets your changes there.
+        first. The sample opens in Menumoir without an account or AI service.
+        Changes stay in the sample tab and disappear when you reload.
       </p>
       <p class="note">
         Menumoir is experimental. Nutrition estimates can be wrong. The sample

@@ -7,14 +7,9 @@ import { resolve } from "node:path";
 const root = resolve("dist");
 const origin = "https://weopendoers.org";
 const menumoir = "/everyday-ai/meet-menumoir/";
-const sample = "/demos/menumoir/demo";
-// Cloudflare Pages serves the standalone HTML file at its extensionless URL.
+const sample = "https://menumoir.weopendoers.org/demo";
 function staticFile(pathname) {
-  return resolve(
-    root,
-    "." +
-      (pathname === sample ? sample + ".html" : decodeURIComponent(pathname)),
-  );
+  return resolve(root, "." + decodeURIComponent(pathname));
 }
 const introduction = "/blogs/introducing-opendoers/";
 const htmlEntities = {
@@ -470,7 +465,7 @@ test("Menumoir keeps the app and sample distinct and explains AI setup", async (
   assert.match(captions, /menumoir.weopendoers.org/);
 });
 
-test("the product story has a single URL, accessible video and a working demo", async () => {
+test("the product story has a single URL, accessible video and guest instructions", async () => {
   const path = menumoir;
   for (const route of ["/", "/blogs/", "/everyday-ai/"]) {
     assert.ok(pages.get(route).includes(`href="${path}"`), route);
@@ -481,16 +476,28 @@ test("the product story has a single URL, accessible video and a working demo", 
   assert.match(html, /<video[^>]+controls/);
   assert.doesNotMatch(html, /<video[^>]+autoplay/);
   for (const [, file] of html.matchAll(
-    /(?:src|srcset|poster|href)="(\/(?:media|demos)\/menumoir\/[^"]+)"/g,
+    /(?:src|srcset|poster|href)="(\/media\/menumoir\/[^"]+)"/g,
   )) {
     await access(staticFile(new URL(file, origin).pathname));
   }
-  const demo = await readFile(
-    resolve(root, "demos/menumoir/demo.html"),
-    "utf8",
+  assert.match(html, /Search past meals/);
+  assert.doesNotMatch(html, /Try a sample meal|18 preset examples/);
+});
+
+test("old sample links redirect to Menumoir without shipping a second app", async () => {
+  const redirects = (await readFile(resolve(root, "_redirects"), "utf8")).split(
+    "\n",
   );
-  assert.match(demo, /connect-src 'none'/);
-  assert.match(demo, /noindex/);
+  for (const suffix of ["", "/", ".html"]) {
+    assert.ok(
+      redirects.includes(`/demos/menumoir/demo${suffix} ${sample} 301`),
+    );
+  }
+  await assert.rejects(access(resolve(root, "demos/menumoir")), {
+    code: "ENOENT",
+  });
+  for (const html of pages.values())
+    assert.doesNotMatch(html, /\/demos\/menumoir\//);
 });
 
 test("Menumoir media URLs change with the files they reference", async () => {
@@ -545,29 +552,31 @@ test("Menumoir uses high-resolution media for both layouts", async () => {
   assert.match(story, /id="image-viewer"/);
 });
 
-test("snack choices match the journal and the published example totals", async () => {
-  const { exampleEstimate, sampleMeals } =
-    await import("../dist/demos/menumoir/fixtures.mjs");
+test("snack choices match the published example totals", () => {
   const story = pages.get(menumoir);
-  const options = Array.from(
-    story.matchAll(/<input[^>]*name="snack"[^>]*value="([^"]+)"/g),
-    (match) => match[1],
+  const options = [
+    ...story.matchAll(/<input[^>]*name="snack"[^>]*value="([^"]+)"[^>]*>/g),
+  ];
+  assert.deepEqual(
+    options.map(([, name]) => name),
+    [
+      "No snack",
+      "Apple and peanut butter",
+      "Hummus and carrots",
+      "Orange and almonds",
+    ],
   );
-  assert.deepEqual(options, [
-    "No snack",
-    "Apple and peanut butter",
-    "Hummus and carrots",
-    "Orange and almonds",
-  ]);
   const note = "I used 1 tbsp of peanut butter.";
   assert.ok(story.includes(note));
-  assert.equal(exampleEstimate(note).name, options[1]);
-  const date = "2026-12-17";
-  const meals = sampleMeals(date).filter((m) => m.local.startsWith(date));
-  const values = options.map((name, i) => {
-    const extra = i ? exampleEstimate(name).nutrients : {};
-    return ["kcal", "protein", "fiber"].map((key) =>
-      meals.reduce((sum, m) => sum + m.nutrients[key], extra[key] ?? 0),
+  const metrics = [
+    ...story.matchAll(/data-key="(\w+)" data-baseline="(\d+)"/g),
+  ];
+  const values = options.map(([tag]) => {
+    assert.match(tag, /data-portion="[^"]+"/);
+    return metrics.map(
+      ([, key, baseline]) =>
+        Number(baseline) +
+        Number(tag.match(new RegExp(`data-${key}="([0-9]+)"`))[1]),
     );
   });
   assert.deepEqual(values, [
@@ -592,8 +601,11 @@ test("Menumoir keeps the complete by OpenDoers artwork", async () => {
   // The lower line of the approved header includes a green sprout and credit.
   const { default: sharp } = await import("sharp");
   for (const [path, left, top, width, height] of [
+    // Desktop Overview and mobile Trends each carry the full signature.
     ["/media/menumoir/poster.webp", 288, 214, 180, 22],
     ["/media/menumoir/preview.webp", 144, 107, 90, 11],
+    ["/media/menumoir/poster.webp", 2296, 336, 136, 16],
+    ["/media/menumoir/preview.webp", 1148, 168, 68, 8],
     ["/share/everyday-ai--meet-menumoir.png", 318, 570, 396, 52],
   ]) {
     const pixels = await sharp(staticFile(path))
@@ -641,7 +653,7 @@ test("Menumoir covers show the full journal navigation", async () => {
   }
 });
 
-test("Menumoir carries the OpenDoers signature on covers and in the demo", async () => {
+test("Menumoir carries the OpenDoers signature on covers", () => {
   for (const path of ["/", "/blogs/", "/everyday-ai/"]) {
     const html = pages.get(path);
     assert.equal(html.match(/class="product-cover"/g)?.length, 1);
@@ -651,22 +663,6 @@ test("Menumoir carries the OpenDoers signature on covers and in the demo", async
     );
   }
   assert.doesNotMatch(pages.get(menumoir), /class="product-cover"/);
-  const demo = await readFile(
-    resolve(root, "demos/menumoir/shared/app.mjs"),
-    "utf8",
-  );
-  assert.ok(demo.includes('href="#daily" aria-label="Menumoir"'));
-  assert.ok(
-    demo.includes(
-      'href="https://weopendoers.org/" target="_blank" rel="noopener noreferrer"',
-    ),
-  );
-  assert.ok(demo.includes('src="./shared/opendoers.svg"'));
-  assert.ok(demo.includes("Yummary"));
-  assert.doesNotMatch(
-    demo,
-    /Daily Nutritions|workers[.]dev|localStorage|fetch\(/,
-  );
 });
 
 test("only the current Menumoir story and sharing card are published", async () => {

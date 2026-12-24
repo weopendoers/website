@@ -34,7 +34,7 @@ export async function blogIndex() {
     date: nutritionDate,
     feedId: undefined,
     cover: {
-      src: nutritionMedia + "/preview.webp?v=19d3dcfd",
+      src: nutritionMedia + "/preview.webp?v=e3e6edcc",
       alt: "Menumoir by OpenDoers showing a meal overview on desktop and 30-day fiber trends on mobile.",
       width: 1440,
       height: 810,
@@ -109,7 +109,7 @@ export async function publicPages() {
       ...page,
       keywords:
         url === nutritionPath
-          ? "food log meals diet nutrition calories protein fiber nutrient estimates Yummary health summaries goals photos manual offline install encrypted Google Drive OpenAI Gemini video demo"
+          ? "food log meals diet nutrition calories protein fiber nutrient estimates photos manual journal trends meal timeline demo Yummary reports Chat targets privacy encryption offline Google Drive OpenAI Gemini export"
           : "",
     })),
   ];

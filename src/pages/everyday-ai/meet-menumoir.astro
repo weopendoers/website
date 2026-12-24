@@ -1,19 +1,24 @@
 ---
-import SnackComparison from "../../components/SnackComparison.astro";
 import Base from "../../layouts/Base.astro";
 import {
   featurePages,
   nutritionDate,
   menumoirApp,
   menumoirDemo,
+  menumoirPromise,
   nutritionMedia as media,
   nutritionPath,
 } from "../../everyday";
 import { externalLinkAttributes } from "../../links.mjs";
 
 const page = featurePages[nutritionPath];
-const walkthrough = media + "/walkthrough.mp4?v=ed1b3915";
-const privacy = menumoirApp + "privacy.html";
+const privacy = menumoirApp + "privacy";
+const verify = privacy + "#verify";
+const breakfasts = [
+  { name: "Blueberry oats", grams: 15, selected: true },
+  { name: "Eggs and toast", grams: 19, selected: false },
+  { name: "Yogurt and pear", grams: 18, selected: true },
+] as const;
 ---
 
 <Base
@@ -34,337 +39,360 @@ const privacy = menumoirApp + "privacy.html";
         <span aria-hidden="true">·</span>
         <a href="/everyday-ai/">EverydayAI</a>
       </p>
-      <h1>
-        Meet <span>Menumoir</span>
-      </h1>
+      <h1>Meet Menumoir</h1>
       <p class="deck">
-        What can a photo tell you about a meal, and what do you still need to
-        check?
+        The power of AI. <span>The privacy of a personal journal.</span>
       </p>
     </header>
 
-    <figure class="film">
-      <div class="player">
-        <video
-          width="2560"
-          height="1440"
-          controls
-          playsinline
-          preload="none"
-          poster={media + "/poster.webp?v=7a7a410e"}
-          aria-label="Menumoir walkthrough with a fictional meal, 60 seconds, instrumental music"
-        >
-          <source src={walkthrough} type="video/mp4" />
-          <track
-            kind="captions"
-            label="English"
-            srclang="en"
-            src={media + "/walkthrough.vtt?v=54e26b4a"}
-          />
-          <a href={walkthrough}>Watch the walkthrough</a>
-        </video>
-        <button
-          class="watch"
-          type="button"
-          hidden
-          aria-label="Play the 60-second walkthrough with music"
-        >
-          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
-            <path fill="currentColor" d="M4 2 18 10 4 18Z" />
-          </svg>
-          <span class="watch-label">Watch the walkthrough</span>{" "}
-          <span class="duration">1:00</span>
-        </button>
-      </div>
-      <figcaption>
-        60 seconds · Fictional meal, simulated Drive sync and AI response. The
-        key shown is a placeholder.
-      </figcaption>
+    <figure class="cover">
+      <img
+        src={media + "/poster.webp?v=8834691b"}
+        width="2880"
+        height="1620"
+        fetchpriority="high"
+        alt="Menumoir’s sample journal shows one day’s meals on a computer and 30 days of fiber intake on a phone."
+      />
     </figure>
 
-    <section>
-      <h2>What did you eat yesterday?</h2>
+    <div class="opening">
+      <p>Ask AI about breakfast without sharing a lifetime of meals.</p>
       <p>
-        You might remember the lentil soup at lunch. But was it yesterday or
-        Monday? And how much fiber did you get from the rest of the day’s meals?
-        Menumoir pairs “menu” with “memoir.” Start with a few words about lunch
-        and you’ll have something to look back on.
-      </p>
-      <p>
-        You can open{" "}
+        We built{" "}
         <a href={menumoirApp} {...externalLinkAttributes(menumoirApp)}>
           Menumoir
-        </a>{" "}
-        in your browser. If you'd like to install it, choose{" "}
-        <strong>Install Menumoir</strong> before you start. An installed app can
-        have its own storage.
+        </a>
+        , an open-source food journal that helps you log what you eat, spot
+        patterns and choose exactly what AI gets to see.
       </p>
-    </section>
-    <section>
-      <h2>One journal on your phone and computer</h2>
-      <p>
-        We recommend <strong>Google Drive</strong> so you can log lunch on your
-        phone and review it on your computer. Select{" "}
-        <strong>Connect Google Drive</strong>, sign in, and follow the steps to
-        set up your recovery key. Keep a copy of the key offline. Wait for{" "}
-        <strong>Synced</strong> before opening the journal on another device
-        with the same Google account and recovery key.
-      </p>
-      <p>
-        Prefer to keep everything on one device? Choose{" "}
-        <strong>This browser only</strong>. Clearing browser data can erase a
-        local journal. Export an encrypted backup from{" "}
-        <strong>Settings → Backups &amp; export</strong>.
-      </p>
-    </section>
-    <section>
-      <h2>What powers the estimate?</h2>
-      <p>
-        AI food logging requires your own{" "}
-        <strong>OpenAI or Gemini API key</strong>. Drive handles sync. Your AI
-        provider estimates the nutrients and bills you separately for API use.
-      </p>
-      <p>
-        In <strong>Settings → AI</strong>, choose <strong>OpenAI API</strong> or{" "}
-        <strong>Google Gemini API</strong>. Paste a dedicated key from the
-        provider you selected. Keep <strong>Use for this session only</strong>
-        selected unless you want a separate encrypted copy of the key in Drive.
-        Select <strong>Use key</strong>. With a session key, you’ll need to
-        enter it again after a reload.
-      </p>
-      <p>
-        You can also skip AI setup. Choose <strong>Log food</strong> and{" "}
-        <strong>Enter manually</strong> to record meals without a key.
-      </p>
-    </section>
-    <section>
-      <h2>How much peanut butter?</h2>
-      <p>
-        A photo shows the apple slices. It’s harder to tell how much peanut
-        butter is on the plate. Under <strong>Log food</strong>, choose{" "}
-        <strong>Estimate from text or photos</strong>. Attach the photo and add
-        a note like “I used 1 tbsp of peanut butter.”
-      </p>
-      <p>
-        Select <strong>Analyze</strong> and review the description and photos
-        before sending them to your AI provider. Check the draft against the
-        serving size on the jar, edit any amounts that look off, then choose{" "}
-        <strong>Save entry</strong>.
-      </p>
-    </section>
-    <figure class="example">
-      <div class="stage pair">
+    </div>
+
+    <nav class="chapters" aria-label="In this article">
+      <a href="#log">Food log</a>
+      <a href="#chat">AI Chat</a>
+      <a href="#patterns">Insights</a>
+      <a href="#sync">Sync</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#transparency">Transparency</a>
+    </nav>
+
+    <section class="split" id="log">
+      <div>
+        <p class="eyebrow">AI food log</p>
+        <h2>
+          Your history becomes <em>your menu.</em>
+        </h2>
+        <p>
+          Start with a photo, a few words or both. AI can ask about portions,
+          account for leftovers and estimate up to 44 measures, from protein to
+          vitamin D.
+        </p>
+        <details name="logging" open>
+          <summary>
+            Copy <span>“The usual.”</span>
+          </summary>
+          <p>
+            Bring back yesterday’s oats with the notes and nutrients already
+            filled in. Edit and save. No AI needed.
+          </p>
+        </details>
+        <details name="logging">
+          <summary>
+            Reference <span>“Same oats, add a pear.”</span>
+          </summary>
+          <p>
+            Choose up to three past meals as references. AI can use your usual
+            portions to estimate today’s variation.
+          </p>
+        </details>
+        <details name="logging">
+          <summary>
+            Follow up <span>“I only ate half.”</span>
+          </summary>
+          <p>
+            Correct an estimate even after saving. See what changed, keep the
+            update or undo it, all in the same entry.
+          </p>
+        </details>
+      </div>
+      <figure class="still">
         <img
-          src={media + "/apple-snack.webp"}
-          width="1254"
-          height="1254"
-          alt="Red apple slices and a spoonful of peanut butter on a plate."
+          src={media + "/log-again.webp?v=20201e85"}
+          width="968"
+          height="1100"
+          loading="lazy"
+          alt="Log again lists recent meals including blueberry oats, ready to copy into a new entry."
         />
+      </figure>
+    </section>
+
+    <section class="split" id="chat">
+      <div>
+        <p class="eyebrow">AI Chat</p>
+        <h2>
+          Ask anything.
+          <br />
+          <em>Share selectively.</em>
+        </h2>
+        <p>
+          New chats start with no journal data. Set the context yourself. Share
+          a few breakfasts, your goal or a month of nutrient totals without meal
+          names or notes.
+        </p>
+        <p>
+          Choose a model from OpenAI or Gemini for each task. Start a temporary
+          chat whenever you like. Chat can’t edit your journal.
+        </p>
+      </div>
+
+      <div class="example" hidden>
+        <p class="question">Which breakfast had the most protein?</p>
+        <fieldset>
+          <legend>Choose the meals Chat can see</legend>
+          {breakfasts.map(({ name, grams, selected }) => (
+            <label>
+              <input
+                type="checkbox"
+                value={grams}
+                data-meal={name}
+                checked={selected}
+              />
+              {name}
+              <span>{grams} g</span>
+            </label>
+          ))}
+        </fieldset>
+        <output aria-live="polite"></output>
+        <small>Fictional meals · No AI request</small>
+      </div>
+    </section>
+
+    <section id="patterns">
+      <p class="eyebrow">Trends &amp; Yummary</p>
+      <h2>
+        A year of habits. <em>A day in detail.</em>
+      </h2>
+      <div class="reports">
         <div>
-          <img
-            src={media + "/describe.webp?v=cd422595"}
-            width="608"
-            height="235"
-            alt="With apple-snack.png attached, the note reads “I used 1 tbsp of peanut butter.”"
-          />
-          <p class="step">Review the estimate</p>
-          <img
-            src={media + "/estimate.webp"}
-            width="604"
-            height="260"
-            alt="Editable sample values include 190 kcal, 4 g of protein, and 5 g of fiber."
-          />
+          <h3>Tap a day. See the meals.</h3>
+          <p>
+            Make fiber the first thing you see. Set your own targets, track how
+            often you eat and go from a spike on the chart to the meals behind
+            it.
+          </p>
+          <figure class="still">
+            <img
+              src={media + "/fiber.webp?v=ccab4726"}
+              width="1040"
+              height="1290"
+              loading="lazy"
+              alt="The sample journal’s 30-day fiber chart shows a daily average of 28.9 grams and a high of 35 grams."
+            />
+          </figure>
+        </div>
+        <div>
+          <h3>Meet Yummary.</h3>
+          <p>
+            Compare weeks, months or years. Generate reports on demand or on a
+            schedule. Your AI Food Profile shows which foods you often eat
+            together.
+          </p>
+          <figure class="still">
+            <img
+              src={media + "/weekly.webp?v=8d4ef31f"}
+              width="1160"
+              height="1572"
+              loading="lazy"
+              alt="Yummary compares average calories and protein for two weeks, with 25 meals logged in the latest week."
+            />
+          </figure>
         </div>
       </div>
-      <figcaption>
-        The photo is AI-generated. These screenshots show an earlier version of
-        Menumoir. You can try the same snack using a saved meal in the sample
-        journal.
-      </figcaption>
-    </figure>
+      <p class="guide">
+        Offline guides cover 44 measures and 80 common foods in English and
+        Chinese.
+      </p>
+    </section>
 
-    <section id="compare-snacks">
-      <h2>More than counting calories</h2>
-      <p>
-        To follow along,{" "}
-        <a href={menumoirDemo} {...externalLinkAttributes(menumoirDemo)}>
-          open the sample journal
-        </a>
-        . Choose <strong>Log food</strong>. In{" "}
-        <strong>Search past meals</strong>, type “apple” and select{" "}
-        <strong>Apple and peanut butter</strong>. Choose{" "}
-        <strong>Save entry</strong> and check today’s totals in{" "}
-        <strong>Overview</strong>.
-      </p>
-      <p>
-        The apple and peanut butter bring the day from 1,470 to 1,660 calories
-        and from 34 to 39 grams of fiber. What if you’d reached for carrots and
-        hummus instead?
-      </p>
-    </section>
-    <SnackComparison />
-    <section>
-      <p>
-        In <strong>Overview</strong>, you can see the day’s meals alongside
-        protein, carbohydrates, fat, and other nutrients. Tap fiber to read a
-        short explanation in English or Chinese. If a number looks surprising,
-        open the meal that caught your eye and check what was recorded.
-      </p>
-    </section>
-    <figure>
-      <div class="stage">
-        <picture>
-          <source
-            media="(max-width: 38rem)"
-            width="390"
-            height="844"
-            srcset={media + "/phone.webp"}
-          />
-          <img
-            src={media + "/four.webp"}
-            width="1280"
-            height="960"
-            alt="Overview after saving the snack shows four entries and 1,660 kcal."
-          />
-        </picture>
+    <section class="split" id="sync">
+      <div>
+        <p class="eyebrow">Encrypted sync</p>
+        <h2>
+          One journal.
+          <br />
+          <em>Across your devices.</em>
+        </h2>
+        <p>
+          Log lunch on your phone. Review the week on your laptop. Use Menumoir
+          in your browser or install it as an app.
+        </p>
+        <p>
+          Sync encrypted files through your own Google Drive. Keep logging
+          offline and sync when you reconnect.
+        </p>
       </div>
-      <figcaption>
-        Overview with the apple and peanut butter saved. Select any screenshot
-        to see the details.
-      </figcaption>
-    </figure>
-
-    <section>
-      <h2>Was yesterday typical?</h2>
-      <p>
-        Open <strong>Trends</strong>, switch the metric to fiber, and choose{" "}
-        <strong>30D</strong>. Look at the tallest bars. What did those days have
-        in common?
-      </p>
-      <p>
-        Select a bar to return to that day. In this example, the chickpea grain
-        bowl alone accounts for 15 grams of the 39 grams of fiber logged today.
-        The apple and peanut butter account for another five. You can follow the
-        number all the way back to lunch and a snack.
-      </p>
-    </section>
-    <figure>
-      <div class="stage">
-        <picture>
-          <source
-            media="(max-width: 38rem)"
-            width="390"
-            height="844"
-            srcset={media + "/phone-trends.webp"}
-          />
-          <img
-            src={media + "/trends.webp"}
-            width="1280"
-            height="748"
-            alt="A 30-day fiber chart with a daily average of 29.07 grams and a high of 39 grams in the example journal."
-          />
-        </picture>
-      </div>
-      <figcaption>
-        Choose a day in Trends to see the meals behind the bar.
-      </figcaption>
-    </figure>
-    <section>
-      <p>
-        Sometimes you remember the food and forget the date. Try searching for
-        “lentil” in <strong>Food log</strong>. You’ll find the soup from
-        yesterday, along with the other times it appeared in the journal. Each
-        entry keeps its ingredient notes, so you can revisit what went into the
-        bowl.
-      </p>
-      <p>
-        There’s a limit to what the chart can tell you. A low bar could mean you
-        forgot to log dinner. Checking the entries underneath it can change how
-        you read the whole week.
-      </p>
-    </section>
-
-    <figure>
-      <div class="stage log">
-        <picture>
-          <source
-            media="(max-width: 38rem)"
-            width="390"
-            height="844"
-            srcset={media + "/phone-soup.webp"}
-          />
-          <img
-            src={media + "/soup.webp"}
-            width="1280"
-            height="684"
-            alt="Food log filtered to show the days with lentil soup."
-          />
-        </picture>
-      </div>
-      <figcaption>Search by food or ingredient to find past meals.</figcaption>
-    </figure>
-    <section>
-      <h2>Set a goal you can revisit</h2>
-      <p>
-        Maybe you want to know how often you eat beans or whole grains. Write
-        that down in <strong>Goal</strong>. You can keep it in plain language,
-        or set daily targets for individual nutrients if you already have
-        amounts in mind.
-      </p>
-      <p>
-        In your own journal, <strong>Suggest daily targets</strong> lets you
-        send your goal to your chosen AI provider for a separate paid request.
-        Review the suggestions, change any values or deselect them, then confirm
-        which targets to save.
-      </p>
-      <p>
-        In the sample journal, open <strong>Yummary</strong> to review
-        yesterday’s meals. The app calculates the summary in your browser.
-        Return to <strong>Food log</strong> to check how much fiber came from
-        the lentil soup.
-      </p>
-    </section>
-    <figure class="phones">
-      <div class="stage">
-        <img
-          src={media + "/phone-goal.webp"}
-          width="390"
-          height="844"
-
-          alt="Goal with a reminder to include beans or whole grains and a link to edit daily targets."
+      <svg
+        viewBox="0 0 480 278"
+        fill="none"
+        aria-hidden="true"
+        stroke-linejoin="round"
+        stroke-linecap="round"
+      >
+        <circle cx="234" cy="135" r="131" fill="#e4eedb" />
+        <circle
+          cx="234"
+          cy="135"
+          r="108"
+          stroke="#a7c6a7"
+          stroke-dasharray="3 6"
         />
-        <img
-          src={media + "/phone-reports.webp"}
-          width="390"
-          height="844"
-
-          alt="Yesterday’s fictional summary identifies lentil soup as a source of fiber."
+        <g stroke="#244b3c" stroke-width="2.6">
+          <rect
+            x="193"
+            y="78"
+            width="253"
+            height="158"
+            rx="12"
+            fill="#fdfcf6"
+          />
+          <path d="M174 231h291q-1 14-20 14H194q-18 0-20-14Z" fill="#a9c9a2" />
+          <rect x="22" y="96" width="85" height="162" rx="14" fill="#fdfcf6" />
+          <path d="M54 104h21m-21 146h21" />
+        </g>
+        <path
+          d="M217 103h55m-55 10h32M37 127h35m-35 9h21"
+          stroke="#669476"
+          stroke-width="5"
         />
-      </div>
-      <figcaption>
-        An example goal and daily summary from an earlier version of Menumoir.
-      </figcaption>
-    </figure>
+        <path
+          d="M394 137a32 32 0 1 0 0 64a32 32 0 1 0 0-64"
+          stroke="#e4eedb"
+          stroke-width="13"
+        />
+        <path
+          d="M394 137a32 32 0 0 1 22.6 54.6"
+          stroke="#d69844"
+          stroke-width="13"
+        />
+        <path
+          d="M416.6 191.6A32 32 0 0 1 362 169"
+          stroke="#518260"
+          stroke-width="13"
+        />
+        {[24, 48, 37, 68, 46, 59, 40].map((h, i) => (
+          <g fill={i === 3 ? "#d69844" : "#669476"}>
+            <rect x={215 + i * 18} y={207 - h} width="11" height={h} rx="4" />
+            <rect
+              x={36 + i * 8.5}
+              y={210 - h * 0.72}
+              width="5.6"
+              height={h * 0.72}
+              rx="2.8"
+            />
+          </g>
+        ))}
+        <path
+          d="M64 81Q80 46 135 46M188 46h103q30 0 30 21"
+          stroke="#357452"
+          stroke-width="2"
+          stroke-dasharray="3 6"
+        />
+        <path
+          d="m59 71 4 11 11-4m238-18 9 8 7-9"
+          stroke="#357452"
+          stroke-width="2"
+        />
+        <circle cx="161" cy="46" r="31" fill="#2e6047" />
+        <g stroke="#fff8e6" stroke-width="2.3">
+          <rect x="150" y="43" width="22" height="17" rx="4" />
+          <path d="M154 42v-4a7 7 0 0 1 14 0v4m-7 8v3" />
+        </g>
+      </svg>
+    </section>
 
-    <section class="closing">
-      <h2>Try it yourself</h2>
-      <p>
-        Start a journal with one meal, or explore 90 days of fictional entries
-        first. The sample opens in Menumoir without an account or AI service.
-        Changes stay in the sample tab and disappear when you reload.
-      </p>
-      <p class="note">
-        Menumoir is experimental. Nutrition estimates can be wrong. The sample
-        values are illustrative, and the journal does not provide medical
-        advice. Read about{" "}
-        <a href={privacy} {...externalLinkAttributes(privacy)}>
-          privacy and data use
-        </a>{" "}
-        before adding personal details.
-      </p>
-      <a class="textlink" href="/everyday-ai/">
-        Explore EverydayAI →
+    <section id="privacy">
+      <p class="eyebrow">Privacy</p>
+      <h2>{menumoirPromise}</h2>
+      <div class="protections">
+        <div>
+          <h3>Private from day one.</h3>
+          <p>
+            Your journal is encrypted on your device. Keep it entirely local,
+            with no account. Unlock with Face ID on supported devices.
+          </p>
+        </div>
+        <div>
+          <h3>Maximum Privacy.</h3>
+          <p>
+            One setting turns off Drive sync and new photo caching in this
+            browser. New chats are temporary. AI stays off until you opt in.
+          </p>
+        </div>
+        <div>
+          <h3>Yours to keep.</h3>
+          <p>
+            Back up your encrypted journal or export CSV or JSON. Cached photos
+            stay encrypted on your device, separate from sync and backups.
+          </p>
+        </div>
+      </div>
+      <a href={privacy} {...externalLinkAttributes(privacy)}>
+        Explore privacy controls ↗
       </a>
+    </section>
+
+    <section class="split" id="transparency">
+      <div>
+        <p class="eyebrow">Transparency</p>
+        <h2>
+          See what you share.
+          <br />
+          <em>Know what it costs.</em>
+        </h2>
+        <p>
+          <strong>Before you send,</strong> inspect the prompt, photos, context
+          and destination. With your own API key, AI requests go directly to
+          your provider at its rates. Automatic AI reports require separate
+          approval.
+        </p>
+        <p>
+          <strong>After you send,</strong> review tokens and estimated costs per
+          request. Set a monthly budget. Trace data flows in the Privacy Center
+          and turn on an encrypted local activity log.
+        </p>
+        <p>
+          <strong>Check our work.</strong> Read the source, review privacy
+          changes and{" "}
+          <a href={verify} {...externalLinkAttributes(verify)}>
+            verify your installed version
+          </a>{" "}
+          against a signed release.
+        </p>
+      </div>
+      <figure class="still">
+        <img
+          src={media + "/review.webp?v=7b4176a9"}
+          width="992"
+          height="1170"
+          loading="lazy"
+          alt="Review before sending shows the exact question, provider and model for a temporary chat with no journal data, prior messages or photos."
+        />
+      </figure>
+    </section>
+
+    <section class="try">
+      <h2>A lifetime of meals, one day at a time.</h2>
+      <a href={menumoirApp} {...externalLinkAttributes(menumoirApp)}>
+        Start your journal
+      </a>{" "}
+      or{" "}
+      <a href={menumoirDemo} {...externalLinkAttributes(menumoirDemo)}>
+        explore 90 days of fictional meals
+      </a>
+      .
+      <span>
+        No sign-in or AI requests in the demo. Reloading resets the sample.
+      </span>
     </section>
     <dialog id="image-viewer" aria-label="Full-size image">
       <form method="dialog">
@@ -380,25 +408,42 @@ const privacy = menumoirApp + "privacy.html";
 </Base>
 
 <script>
+  const example = document.querySelector<HTMLElement>("#chat .example");
+  const answer = example?.querySelector("output");
+  if (example && answer) {
+    const choices = [...example.querySelectorAll("input")];
+    const compare = () => {
+      const selected = choices.filter((item) => item.checked);
+      const [top] = selected.sort((a, b) => Number(b.value) - Number(a.value));
+      answer.textContent = !top
+        ? "No meals shared. Choose two or more to compare."
+        : selected.length === 1
+          ? `${top.dataset.meal} · ${top.value} g. Add another meal to compare.`
+          : `${top.dataset.meal} had the most protein at ${top.value} g.`;
+    };
+    example.addEventListener("change", compare);
+    compare();
+    example.hidden = false;
+  }
+
   const viewer = document.querySelector<HTMLDialogElement>("#image-viewer");
   const expanded = viewer?.querySelector("img");
   if (viewer && expanded && typeof viewer.showModal === "function") {
     for (const image of document.querySelectorAll<HTMLImageElement>(
-      ".stage img",
+      ".launch figure img",
     )) {
-      const target = image.closest("picture") ?? image;
       const zoom = document.createElement("button");
       zoom.type = "button";
       zoom.className = "open-image";
       zoom.setAttribute("aria-label", "Enlarge image. " + image.alt);
       zoom.setAttribute("aria-haspopup", "dialog");
-      target.replaceWith(zoom);
-      zoom.append(target);
+      image.replaceWith(zoom);
+      zoom.append(image);
       zoom.addEventListener("click", () => {
         expanded.alt = image.alt;
         expanded.width = image.naturalWidth;
         expanded.height = image.naturalHeight;
-        expanded.src = image.currentSrc || image.src;
+        expanded.src = image.src;
         viewer.showModal();
         viewer.querySelector(".image-scroll")?.scrollTo(0, 0);
       });
@@ -407,39 +452,30 @@ const privacy = menumoirApp + "privacy.html";
       if (event.target === viewer || event.target === expanded) viewer.close();
     });
   }
-  const video = document.querySelector<HTMLVideoElement>(".player video");
-  const play = document.querySelector<HTMLButtonElement>(".watch");
-  if (video && play && video.canPlayType("video/mp4")) {
-    video.controls = false;
-    play.hidden = false;
-    video.addEventListener(
-      "click",
-      () => {
-        if (!video.controls) play.click();
-      },
-      { once: true },
-    );
-    play.addEventListener("click", () => {
-      play.hidden = true;
-      video.controls = true;
-      video.focus({ preventScroll: true });
-      video.scrollIntoView({ block: "center", inline: "nearest" });
-      video.play().catch(() => {
-        if (video.paused) play.hidden = false;
-      });
-    });
-  }
 </script>
 
 <style>
   .launch {
-    max-width: 78rem;
-    padding-block: clamp(3rem, 5vw, 5rem) var(--space);
+    --green: #2e6047;
+    --sage: #d8e8d5;
+    --cream: #f1f2df;
+    --apricot: #f9e4c6;
+    --panel: linear-gradient(
+      35deg,
+      var(--sage),
+      var(--cream) 62%,
+      var(--apricot)
+    );
+    --gap: clamp(3.5rem, 7vw, 6.3rem);
+    padding-block: clamp(2.6rem, 4.6vw, 4.6rem) var(--gap);
+    font-size: clamp(1.045rem, 1.4vw, 1.17rem);
+    line-height: 1.55;
+    text-wrap: pretty;
   }
-  #compare-snacks {
-    scroll-margin-block-start: 2rem;
-  }
-  .headline {
+  .headline,
+  .try,
+  #privacy,
+  #patterns {
     text-align: center;
   }
   .byline {
@@ -447,176 +483,414 @@ const privacy = menumoirApp + "privacy.html";
     gap: 0.7rem;
     align-items: center;
     justify-content: center;
-    font-size: 0.96rem;
+    font-size: 0.94rem;
     color: var(--muted);
-    margin-bottom: 1.25rem;
+    margin-bottom: 1.2rem;
   }
   .byline a {
-    font-weight: 680;
     text-decoration: none;
   }
   .byline a:hover {
     text-decoration: underline;
   }
+  .launch a {
+    font-weight: 650;
+  }
   h1 {
-    font-size: clamp(2.85rem, 5.7vw, 5.25rem);
-    font-weight: 660;
-    margin-bottom: 0.3em;
-  }
-  h1 span {
-    display: inline-block;
-  }
-  @media (min-width: 60rem) and (max-height: 49rem) {
-    .launch {
-      padding-top: 2.15rem;
-    }
-    .headline h1 {
-      font-size: 3.9rem;
-    }
-    .headline .byline,
-    .headline .deck {
-      margin-bottom: 1rem;
-    }
-    .launch .film {
-      margin-top: 1.7rem;
-      max-width: 58rem;
-    }
-  }
-  @media (max-width: 38rem) {
-    .headline h1 {
-      font-size: clamp(2rem, 10.8vw, 2.95rem);
-    }
-    .watch-label {
-      display: none;
-    }
-    .watch:not([hidden]) .duration {
-      font-size: 1rem;
-    }
+    font-size: clamp(2rem, 11vw, 5.4rem);
+    letter-spacing: -0.06em;
+    margin-bottom: 0.2em;
   }
   .deck {
-    font-size: clamp(1.16rem, 2vw, 1.6rem);
-    line-height: 1.35;
+    font-size: clamp(1.2rem, 2.12vw, 1.7rem);
+    font-weight: 510;
+    letter-spacing: -0.035em;
+    line-height: 1.3;
     text-wrap: balance;
-  }
-
-  section,
-  figcaption {
-    max-width: 42.5rem;
-    margin-inline: auto;
-  }
-  section {
-    font-size: clamp(1.08rem, 1.5vw, 1.21rem);
-    line-height: 1.7;
-  }
-  section + section,
-  .closing {
-    margin-top: 3.5rem;
-  }
-  h2 {
-    font-size: clamp(1.9rem, 3vw, 2.55rem);
-    line-height: 1.13;
-    margin-bottom: 0.6em;
-    letter-spacing: -0.034em;
-  }
-  blockquote {
-    font-size: clamp(1.45rem, 2.6vw, 2rem);
-    line-height: 1.35;
-    font-weight: 580;
+    margin: 0;
     color: var(--green);
-    letter-spacing: -0.02em;
-    margin: 1em 0;
-    padding-left: 1em;
-    border-left: 3px solid #a6c79a;
   }
   figure {
-    margin: clamp(2rem, 4vw, 3.3rem) auto clamp(3rem, 6vw, 5rem);
-    max-width: 65rem;
+    margin: 0;
   }
-  .film {
-    margin-top: clamp(1.8rem, 3.3vw, 2.8rem);
+  .cover {
+    margin-top: clamp(2rem, 3.7vw, 3rem);
   }
-  video,
   img {
     display: block;
     width: 100%;
     height: auto;
+    border-radius: var(--radius);
   }
-  .player {
-    position: relative;
-    border-radius: 1.25rem;
-    background: #e2eedc;
-  }
-  video {
-    border-radius: inherit;
-  }
-  video:not([controls]) {
-    cursor: pointer;
-  }
-  .watch:not([hidden]) {
-    display: flex;
-    gap: 0.65rem;
-    align-items: center;
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    color: white;
-    background: #132c23f7;
-    white-space: nowrap;
-    border: 1px solid #ffffff70;
-    font: 650 clamp(0.92rem, 1.5vw, 1.12rem)/1 var(--body);
-    border-radius: 3rem;
-    cursor: pointer;
-    padding: 1rem 1.3rem;
-    box-shadow: 0 0.5rem 2rem #14322240;
-  }
-  .watch:hover {
-    background: var(--green);
-  }
-  .watch .duration {
-    font-size: 0.88em;
-    color: #d7eaca;
-    font-variant-numeric: tabular-nums;
-  }
-  .watch:focus-visible,
-  video:focus-visible {
-    outline: 3px solid #a34b22;
-    outline-offset: 4px;
-  }
-  figcaption,
-  .note {
-    font-size: 0.96rem;
-    color: var(--muted);
-    line-height: 1.55;
-  }
-  figcaption {
-    margin-top: 1rem;
+  .opening {
+    max-width: 42rem;
+    margin: clamp(2.5rem, 5vw, 4.5rem) auto;
     text-align: center;
-    text-wrap: pretty;
   }
-  .stage {
-    padding: clamp(1rem, 4vw, 3.75rem);
-    border-radius: 1.25rem;
-    background: linear-gradient(135deg, #d7e9d8, #ecf0da 78%, #ffedce);
+  .opening p:first-child {
+    font-size: clamp(1.55rem, 2.6vw, 2.1rem);
+    font-weight: 570;
+    line-height: 1.24;
+    letter-spacing: -0.036em;
+    text-wrap: balance;
+    margin-bottom: 0.65em;
   }
-  .stage img {
-    border-radius: 0.85rem;
-    box-shadow: 0 0.75rem 2.5rem #1f43201c;
+  .opening p:last-child {
+    color: var(--muted);
+    text-wrap: balance;
+    margin: 0;
   }
-  .pair,
-  .phones .stage {
+  .chapters {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 0;
+    border-block: var(--rule);
+    text-align: center;
+    padding-block: 0.5rem;
+  }
+  .chapters a {
+    padding: 0.75rem 0;
+    font-size: clamp(0.85rem, 1.5vw, 1rem);
+  }
+  section {
+    margin-top: var(--gap);
+    scroll-margin-block-start: 2rem;
+  }
+  .split {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: center;
-    gap: clamp(1rem, 3.6vw, 3rem);
+    gap: clamp(2rem, 6vw, 5.25rem);
   }
-  .pair {
-    background: #f5e8d4;
+  .eyebrow {
+    margin-block-end: 1.05rem;
   }
-  .log {
-    background: #f5e8d4;
+  h2 {
+    font-size: clamp(2.05rem, 3.75vw, 3.2rem);
+    margin-bottom: 0.52em;
+    letter-spacing: -0.052em;
+    line-height: 1.07;
   }
-  .stage :global(.open-image) {
+  h2 em {
+    color: var(--green);
+    font-style: normal;
+  }
+  h3 {
+    font-size: clamp(1.3rem, 2vw, 1.54rem);
+    line-height: 1.18;
+    letter-spacing: -0.038em;
+    margin: 0 0 0.45em;
+    font-weight: 660;
+  }
+  .split p:last-child,
+  .protections p {
+    margin-bottom: 0;
+  }
+  .still {
+    background: var(--panel);
+    display: grid;
+    place-items: center;
+    padding: clamp(1.25rem, 3.4vw, 3.3rem);
+    border-radius: var(--radius);
+  }
+  .still img,
+  .example {
+    border-radius: 0.85rem;
+    box-shadow:
+      0 10px 32px #222e1d1c,
+      0 1px 4px #222e1d15;
+  }
+  details {
+    border-top: var(--rule);
+    font-size: 1rem;
+  }
+  details:last-child {
+    border-bottom: var(--rule);
+  }
+  summary {
+    cursor: pointer;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+    padding: 1em 0;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary span {
+    font-weight: 440;
+    color: var(--muted);
+  }
+  summary::after {
+    content: "+";
+    margin-left: auto;
+    font-size: 1.4rem;
+    line-height: 1;
+    font-weight: 460;
+    color: var(--green);
+  }
+  details[open] summary::after {
+    content: "−";
+  }
+  details p {
+    padding: 0 1.2rem 1rem 0;
+    margin-top: -0.45em;
+  }
+  #chat,
+  #privacy {
+    padding: clamp(1.4rem, 4.7vw, 4rem);
+    border-radius: var(--radius);
+  }
+  #chat {
+    background: linear-gradient(115deg, #cee2cf, #e1ecd9 55%, var(--cream));
+    gap: clamp(2rem, 4vw, 4rem);
+  }
+  .example {
+    background: #fcfcf6;
+    padding: clamp(1.1rem, 2.6vw, 2rem);
+    border-radius: 1.05rem;
+    font-size: 1rem;
+  }
+  .question {
+    font-weight: 650;
+    font-size: clamp(1.28rem, 2.02vw, 1.65rem);
+    line-height: 1.18;
+    letter-spacing: -0.035em;
+    margin-bottom: 0.9em;
+    text-wrap: balance;
+  }
+  fieldset {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    min-inline-size: 0;
+  }
+  legend {
+    padding: 0;
+    font-size: 0.94rem;
+    color: var(--muted);
+    margin-bottom: 0.35rem;
+  }
+  label {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    min-height: 3rem;
+    border-top: var(--rule);
+    cursor: pointer;
+  }
+  input {
+    width: 1.13rem;
+    height: 1.13rem;
+    margin: 0;
+    accent-color: var(--green);
+    cursor: pointer;
+  }
+  label span {
+    margin-left: auto;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  label:has(:checked) {
+    font-weight: 650;
+  }
+  label:hover {
+    background: #edf3e8;
+  }
+  output {
+    display: block;
+    background: #e3eddc;
+    color: #254f3b;
+    padding: 0.9rem 1rem;
+    border-radius: 0.7rem;
+    font-weight: 610;
+    margin: 0.65rem 0 1rem;
+    line-height: 1.4;
+    min-height: 4.6rem;
+  }
+  small {
+    font-size: 0.82rem;
+    display: block;
+    color: var(--muted);
+  }
+  #patterns h2 {
+    margin-bottom: clamp(1.75rem, 3.8vw, 3.2rem);
+  }
+  .reports {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 clamp(1.75rem, 4vw, 3rem);
+    text-align: left;
+  }
+  .reports > div {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+  }
+  .reports p {
+    margin-bottom: 1.3em;
+  }
+  .reports .still {
+    background: linear-gradient(35deg, var(--sage), var(--cream));
+  }
+  .reports > div:last-child .still {
+    background: linear-gradient(35deg, var(--cream), var(--apricot));
+  }
+  .reports > div:last-child img {
+    width: 91.8%;
+    margin: auto;
+  }
+  .guide,
+  .try span {
+    display: block;
+    color: var(--muted);
+    font-size: 0.96rem;
+    margin: 1.2rem 0 0;
+  }
+  #sync {
+    border-top: var(--rule);
+    padding-top: var(--gap);
+  }
+  #sync svg {
+    width: 100%;
+    order: -1;
+  }
+  #privacy {
+    background: var(--panel);
+  }
+  .protections {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(1.25rem, 3vw, 2.9rem);
+    margin: 2.5rem 0 2rem;
+    text-align: left;
+    font-size: 1.04rem;
+  }
+  .protections div {
+    border-top: 1px solid #2e60474d;
+    padding-top: 1.5rem;
+  }
+  #privacy a {
+    font-size: 1rem;
+  }
+  #transparency .still {
+    order: -1;
+  }
+  .try {
+    padding-top: var(--gap);
+    border-top: var(--rule);
+  }
+  .try span {
+    text-wrap: balance;
+  }
+  .try h2 {
+    max-width: 17ch;
+    margin-inline: auto;
+  }
+  summary:focus-visible,
+  input:focus-visible {
+    outline: 3px solid #a34b22;
+    outline-offset: 3px;
+  }
+  @media (max-width: 56rem) {
+    .protections {
+      grid-template-columns: 1fr;
+      gap: 1.4rem;
+      margin: 1.6rem 0;
+    }
+    .protections div {
+      padding-top: 1.25rem;
+    }
+    #chat {
+      padding: 1.5rem;
+      gap: 1.5rem;
+    }
+    #chat h2 {
+      font-size: 1.9rem;
+    }
+  }
+  @media (max-width: 48rem) {
+    .split,
+    .reports {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.75rem;
+    }
+    .split,
+    #patterns,
+    .opening,
+    #privacy {
+      max-width: 34rem;
+      margin-inline: auto;
+    }
+    .chapters {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .chapters a {
+      font-size: clamp(0.76rem, 3.4vw, 0.95rem);
+    }
+    .deck {
+      font-size: clamp(1rem, 4.85vw, 1.25rem);
+    }
+    .deck span {
+      display: block;
+    }
+    .still {
+      padding: 6.5%;
+    }
+    #transparency .still,
+    #sync svg {
+      order: 0;
+    }
+    #sync svg {
+      max-width: 25rem;
+      margin: auto;
+    }
+    #chat {
+      padding: clamp(0.8rem, 4vw, 2rem);
+    }
+    #chat > div:first-child {
+      padding: 0.65rem 0.35rem 0;
+    }
+    .example {
+      font-size: 0.94rem;
+    }
+    .reports > div {
+      display: block;
+    }
+    .reports > div:last-child img {
+      width: 100%;
+    }
+    .reports {
+      gap: 2.5rem;
+    }
+    .guide {
+      text-align: left;
+    }
+    .try {
+      font-size: 1rem;
+    }
+    .try a {
+      display: block;
+      width: fit-content;
+      margin: auto;
+    }
+    .try a:last-of-type {
+      display: inline;
+    }
+  }
+  @media (max-width: 24rem) {
+    summary,
+    label {
+      font-size: 0.875rem;
+    }
+    .example {
+      padding: 1rem 0.75rem;
+    }
+  }
+  figure :global(.open-image) {
     border: 0;
     padding: 0;
     width: 100%;
@@ -625,7 +899,7 @@ const privacy = menumoirApp + "privacy.html";
     background: none;
     cursor: zoom-in;
   }
-  .stage :global(.open-image:focus-visible),
+  figure :global(.open-image:focus-visible),
   dialog button:focus-visible {
     outline: 3px solid #a34b22;
     outline-offset: 5px;
@@ -663,62 +937,20 @@ const privacy = menumoirApp + "privacy.html";
   }
   .image-scroll img {
     width: auto;
-    height: auto;
     max-width: 100%;
+    border-radius: 0;
     cursor: zoom-out;
   }
   @media (max-width: 50rem) {
     .image-scroll img {
       max-width: none;
-      width: min(140vw, 60rem);
+      width: min(230vw, 65rem);
+    }
+    .image-scroll img:not([src*="poster.webp"]) {
+      width: min(135vw, 42rem);
     }
   }
   :global(body:has(#image-viewer[open])) {
     overflow: hidden;
-  }
-  .pair .step {
-    margin: 1.15rem 0 0.6rem;
-    line-height: 1.2;
-    font-size: clamp(1.2rem, 2.2vw, 1.6rem);
-    font-weight: 650;
-    letter-spacing: -0.02em;
-  }
-  .phones .stage {
-    background: #e2eee8;
-    grid-template-columns: repeat(2, minmax(0, 19rem));
-    justify-content: center;
-  }
-  .phones img {
-    border-radius: 1.7rem;
-    border: 4px solid white;
-  }
-  .closing {
-    border-top: var(--rule);
-    padding-top: 3rem;
-  }
-  @media (max-width: 38rem) {
-    .pair,
-    .phones .stage {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 1.5rem;
-    }
-    .stage img {
-      max-width: 22rem;
-      margin-inline: auto;
-    }
-    .player,
-    .stage {
-      border-radius: 0.8rem;
-    }
-    .watch:not([hidden]) {
-      padding: 0.82rem 1rem;
-    }
-    .byline {
-      font-size: 0.9rem;
-    }
-    .pair .step {
-      max-width: 22rem;
-      margin-inline: auto;
-    }
   }
 </style>

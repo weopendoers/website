@@ -3,6 +3,7 @@ import { everydayAIName } from "./site";
 export const nutritionPath = "/everyday-ai/meet-menumoir/";
 export const menumoirApp = "https://menumoir.weopendoers.org/";
 export const menumoirDemo = menumoirApp + "demo";
+export const menumoirPromise = "Your meals. Your data. Your rules.";
 export const nutritionDate = new Date("2026-12-17T18:00:00Z");
 export const nutritionMedia = "/media/menumoir";
 
@@ -16,7 +17,8 @@ export const featurePages = {
   [nutritionPath]: {
     title: "Meet Menumoir",
     summary:
-      "Sync your encrypted food journal with Google Drive. Use your own OpenAI or Gemini API key for photo estimates, or log meals by hand.",
+      menumoirPromise +
+      " An open-source, encrypted food journal. Ask AI about one meal without sharing your entire food history.",
     section: everydayAIName,
   },
   "/discovery/": {

@@ -427,7 +427,7 @@ test("Blogs links to the article without product actions", () => {
   }
 });
 
-test("Menumoir keeps the app and sample distinct and explains AI setup", async () => {
+test("Menumoir leads with the app and offers the sample second", () => {
   for (const route of ["/", "/everyday-ai/", menumoir]) {
     const page = pages.get(route);
     const primary = page.indexOf('href="https://menumoir.weopendoers.org/"');
@@ -440,48 +440,68 @@ test("Menumoir keeps the app and sample distinct and explains AI setup", async (
       /menumoir[.]weopendoers[.]org\/vip|github[.]com\/weopendoers\/menumoir|Codex/,
     );
   }
-  const story = pages.get(menumoir);
-  assert.match(
-    story,
-    /<track[^>]+kind="captions"[^>]+srclang="en"[^>]+walkthrough.vtt/,
-  );
-  const captions = await readFile(
-    resolve(root, "media/menumoir/walkthrough.vtt"),
-    "utf8",
-  );
-  assert.match(captions, /^WEBVTT/);
-  assert.match(captions, /Menumoir by OpenDoers/);
-  for (const step of [
-    "Google Drive",
-    "API key",
-    "Use key",
-    "Analyze",
-    "Save entry",
-  ]) {
-    assert.ok(story.includes(step), step);
-    assert.ok(captions.includes(step), step);
-  }
-  assert.match(captions, /00:01:00[.]000/);
-  assert.match(captions, /menumoir.weopendoers.org/);
 });
 
-test("the product story has a single URL, accessible video and guest instructions", async () => {
-  const path = menumoir;
-  for (const route of ["/", "/blogs/", "/everyday-ai/"]) {
-    assert.ok(pages.get(route).includes(`href="${path}"`), route);
+test("the launch story uses stills and links to the guest journal", async () => {
+  for (const route of ["/", "/blogs/", "/everyday-ai/", menumoir]) {
+    const page = pages.get(route);
+    assert.doesNotMatch(page, /<video\b|walkthrough/i);
+    if (route !== menumoir)
+      assert.ok(page.includes(`href="${menumoir}"`), route);
   }
-  const html = pages.get(path);
-  assert.match(html, /og:type" content="article"/);
-  assert.doesNotMatch(html, /Video transcript|Try 90 days of fictional meals/);
-  assert.match(html, /<video[^>]+controls/);
-  assert.doesNotMatch(html, /<video[^>]+autoplay/);
-  for (const [, file] of html.matchAll(
-    /(?:src|srcset|poster|href)="(\/media\/menumoir\/[^"]+)"/g,
-  )) {
-    await access(staticFile(new URL(file, origin).pathname));
+  for (const ext of ["mp4", "vtt"]) {
+    await assert.rejects(
+      access(resolve(root, "media/menumoir/walkthrough." + ext)),
+      { code: "ENOENT" },
+    );
   }
-  assert.match(html, /Search past meals/);
-  assert.doesNotMatch(html, /Try a sample meal|18 preset examples/);
+  const story = pages.get(menumoir);
+  assert.match(story, /og:type" content="article"/);
+  assert.equal(story.match(/<figure\b/g)?.length, 5);
+  assert.match(story, /90 days of fictional meals/);
+  assert.match(story, /Reloading resets the sample/);
+  assert.match(story, /44 measures/);
+  assert.match(story, /Yummary/);
+  assert.match(story, /New chats start with no journal data/);
+  assert.match(story, /Automatic AI reports require separate approval/);
+  for (const url of ["/", "/everyday-ai/"]) {
+    assert.match(
+      pages.get(url),
+      /<p class="(?:lead|deck)"[^>]*>Your meals\. Your data\. Your rules\.<\/p>/,
+    );
+  }
+  assert.match(story, /<h2[^>]*>Your meals\. Your data\. Your rules\.<\/h2>/);
+  assert.match(story, /A lifetime of meals, one day at a time/);
+  assert.match(story, /Privacy Center/);
+  assert.match(story, /Maximum Privacy/);
+  assert.match(story, /Transparency/);
+  assert.match(
+    story,
+    /href="https:\/\/menumoir\.weopendoers\.org\/privacy#verify"/,
+  );
+  assert.match(story, /encrypted files through your own Google Drive/);
+  assert.match(story, /href="https:\/\/menumoir\.weopendoers\.org\/privacy"/);
+  assert.doesNotMatch(story, /snack-comparison|Use key|Search past meals/);
+});
+
+test("the six Menumoir chapters include a local breakfast comparison", () => {
+  const story = pages.get(menumoir);
+  for (const id of [
+    "log",
+    "chat",
+    "patterns",
+    "sync",
+    "privacy",
+    "transparency",
+  ]) {
+    assert.ok(story.includes('href="#' + id + '"'));
+    assert.ok(story.includes('id="' + id + '"'));
+  }
+  assert.equal(story.match(/<details name="logging"/g)?.length, 3);
+  const example = story.match(/<fieldset[^>]*>(.*?)<\/fieldset>/s)?.[1];
+  assert.equal(example.match(/type="checkbox"/g)?.length, 3);
+  assert.match(story, /<output aria-live="polite"/);
+  assert.match(story, /Fictional meals · No AI request/);
 });
 
 test("old sample links redirect to Menumoir without shipping a second app", async () => {
@@ -504,8 +524,10 @@ test("Menumoir media URLs change with the files they reference", async () => {
   for (const [file, routes] of [
     ["preview.webp", ["/", "/blogs/", "/everyday-ai/"]],
     ["poster.webp", [menumoir]],
-    ["walkthrough.mp4", [menumoir]],
-    ["walkthrough.vtt", [menumoir]],
+    ["log-again.webp", [menumoir]],
+    ["fiber.webp", [menumoir]],
+    ["weekly.webp", [menumoir]],
+    ["review.webp", [menumoir]],
   ]) {
     const path = "/media/menumoir/" + file;
     const bytes = await readFile(staticFile(path));
@@ -526,65 +548,23 @@ test("Menumoir uses high-resolution media for both layouts", async () => {
   const { default: sharp } = await import("sharp");
   const story = pages.get(menumoir);
   const dir = resolve(root, "media/menumoir");
-  const minimumWidths = {
-    poster: 2560,
-    preview: 1440,
-    four: 2560,
-    trends: 2560,
-    soup: 2560,
-    "apple-snack": 1200,
-    describe: 1200,
-    estimate: 1200,
-    phone: 780,
-    "phone-soup": 780,
-    "phone-trends": 780,
-    "phone-reports": 780,
-    "phone-goal": 780,
-  };
-  for (const [name, minWidth] of Object.entries(minimumWidths)) {
-    const { width } = await sharp(resolve(dir, name + ".webp")).metadata();
-    assert.ok(width >= minWidth, name);
-    if (name !== "preview")
-      assert.ok(story.includes("/" + name + ".webp"), name);
+  for (const [name, width, height] of [
+    ["poster", 2880, 1620],
+    ["preview", 1440, 810],
+    ["log-again", 968, 1100],
+    ["fiber", 1040, 1290],
+    ["weekly", 1160, 1572],
+    ["review", 992, 1170],
+  ]) {
+    const meta = await sharp(resolve(dir, name + ".webp")).metadata();
+    assert.deepEqual([meta.width, meta.height], [width, height], name);
+    if (name === "preview") continue;
+    const tag = [...story.matchAll(/<img [^>]+>/g)].find(([html]) =>
+      html.includes("/" + name + ".webp"),
+    )?.[0];
+    assert.ok(tag && /alt="[^"]+"/.test(tag), name);
   }
-  assert.match(story, /1:00/);
-  assert.match(story, /instrumental music/);
   assert.match(story, /id="image-viewer"/);
-});
-
-test("snack choices match the published example totals", () => {
-  const story = pages.get(menumoir);
-  const options = [
-    ...story.matchAll(/<input[^>]*name="snack"[^>]*value="([^"]+)"[^>]*>/g),
-  ];
-  assert.deepEqual(
-    options.map(([, name]) => name),
-    [
-      "No snack",
-      "Apple and peanut butter",
-      "Hummus and carrots",
-      "Orange and almonds",
-    ],
-  );
-  const note = "I used 1 tbsp of peanut butter.";
-  assert.ok(story.includes(note));
-  const metrics = [
-    ...story.matchAll(/data-key="(\w+)" data-baseline="(\d+)"/g),
-  ];
-  const values = options.map(([tag]) => {
-    assert.match(tag, /data-portion="[^"]+"/);
-    return metrics.map(
-      ([, key, baseline]) =>
-        Number(baseline) +
-        Number(tag.match(new RegExp(`data-${key}="([0-9]+)"`))[1]),
-    );
-  });
-  assert.deepEqual(values, [
-    [1470, 66, 34],
-    [1660, 70, 39],
-    [1635, 72, 40],
-    [1695, 73, 41],
-  ]);
 });
 
 test("Menumoir keeps the complete by OpenDoers artwork", async () => {
@@ -602,8 +582,8 @@ test("Menumoir keeps the complete by OpenDoers artwork", async () => {
   const { default: sharp } = await import("sharp");
   for (const [path, left, top, width, height] of [
     // Desktop Overview and mobile Trends each carry the full signature.
-    ["/media/menumoir/poster.webp", 288, 214, 180, 22],
-    ["/media/menumoir/preview.webp", 144, 107, 90, 11],
+    ["/media/menumoir/poster.webp", 312, 206, 162, 20],
+    ["/media/menumoir/preview.webp", 156, 103, 81, 10],
     ["/media/menumoir/poster.webp", 2296, 336, 136, 16],
     ["/media/menumoir/preview.webp", 1148, 168, 68, 8],
     ["/share/everyday-ai--meet-menumoir.png", 318, 570, 396, 52],
@@ -626,13 +606,14 @@ test("Menumoir covers show the full journal navigation", async () => {
   const { default: sharp } = await import("sharp");
   // Check for visible lettering across the approved header in both sizes.
   const controls = {
-    Overview: [606, 222],
-    "Food log": [836, 174],
-    Trends: [1062, 132],
-    Yummary: [1264, 166],
-    Goal: [1500, 110],
-    Synced: [1680, 140],
-    "Storage and AI": [1900, 232],
+    Overview: [728, 156],
+    "Food log": [936, 138],
+    Trends: [1124, 124],
+    Yummary: [1296, 150],
+    Goal: [1496, 92],
+    Chat: [1638, 98],
+    Sample: [1944, 122],
+    Settings: [2098, 36],
   };
   for (const name of ["poster", "preview"]) {
     const header = sharp(

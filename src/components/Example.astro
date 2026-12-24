@@ -1,7 +1,7 @@
 ---
 import MenumoirActions from "./MenumoirActions.astro";
 import ProductCover from "./ProductCover.astro";
-import { nutritionMedia, nutritionPath } from "../everyday";
+import { menumoirPromise, nutritionMedia, nutritionPath } from "../everyday";
 const { detailed = false } = Astro.props;
 ---
 
@@ -17,22 +17,22 @@ const { detailed = false } = Astro.props;
           alt="Menumoir by OpenDoers"
         />
       </h2>
-      <p class="lead">A lifetime of meals, one day at a time.</p>
+      <p class="lead">{menumoirPromise}</p>
       <p>
-        We recommend Google Drive to sync your encrypted journal across devices.
-        Use your own OpenAI or Gemini API key for photo estimates, or log meals
-        by hand without a key.
+        An open-source food journal, encrypted on your device. Track 44
+        nutrition measures offline. Ask AI about one meal without sharing your
+        entire food history.
       </p>
       <MenumoirActions />
       <p class="story">
         <a class="textlink" href={nutritionPath}>
-          Meet Menumoir · Watch the walkthrough →
+          Meet Menumoir →
         </a>
       </p>
     </div>
     <ProductCover>
       <img
-        src={nutritionMedia + "/preview.webp?v=19d3dcfd"}
+        src={nutritionMedia + "/preview.webp?v=e3e6edcc"}
         width="1440"
         height="810"
         alt="Menumoir by OpenDoers showing a meal overview on desktop and 30-day fiber trends on mobile."

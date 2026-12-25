@@ -14,6 +14,14 @@ import { externalLinkAttributes } from "../../links.mjs";
 const page = featurePages[nutritionPath];
 const privacy = menumoirApp + "privacy";
 const verify = privacy + "#verify";
+const pricing = "https://developers.openai.com/api/docs/pricing";
+const monthlyEstimates = [
+  ["GPT-6 Luna", "$0.10", "$0.20", "$0.40–0.60"],
+  ["GPT-6.1 Terra", "$1", "$2", "$4–6"],
+  ["GPT-6.2 Sol", "$2", "$4", "$8–12"],
+  ["GPT-6.2 Astra", "$8", "$16", "$32–48"],
+  ["GPT-6.3 Astra", "$8", "$16", "$32–48"],
+];
 const breakfasts = [
   { name: "Blueberry oats", grams: 15, selected: true },
   { name: "Eggs and toast", grams: 19, selected: false },
@@ -357,8 +365,9 @@ const breakfasts = [
         </p>
         <p>
           <strong>After you send,</strong> review tokens and estimated costs per
-          request. Set a monthly budget. Trace data flows in the Privacy Center
-          and turn on an encrypted local activity log.
+          request. <a href="#cost">Compare monthly estimates</a> and set a
+          budget. Trace data flows in the Privacy Center and turn on an
+          encrypted local activity log.
         </p>
         <p>
           <strong>Check our work.</strong> Read the source, review privacy
@@ -378,6 +387,55 @@ const breakfasts = [
           alt="Review before sending shows the exact question, provider and model for a temporary chat with no journal data, prior messages or photos."
         />
       </figure>
+    </section>
+
+    <section class="split" id="cost">
+      <div>
+        <p class="eyebrow">AI costs</p>
+        <h2>
+          About <em>$4 a month.</em>
+        </h2>
+        <p>
+          That’s our estimate with the default model, GPT-6.2 Sol. We counted
+          three meals with photos, one follow-up and one Chat question a day,
+          plus daily, weekly and monthly Yummary reports.
+        </p>
+        <p>
+          See your own estimate in{" "}
+          <strong>Settings → AI → Usage &amp; cost</strong>.
+        </p>
+      </div>
+      <div>
+        <table>
+          <caption>Estimated monthly API cost in USD</caption>
+          <thead>
+            <tr>
+              <th scope="col">Model</th>
+              <th scope="col">Light</th>
+              <th scope="col">Typical</th>
+              <th scope="col">Heavy</th>
+            </tr>
+          </thead>
+          <tbody>
+            {monthlyEstimates.map(([model, light, typical, heavy]) => (
+              <tr>
+                <th scope="row">{model}</th>
+                <td>{light}</td>
+                <td>{typical}</td>
+                <td>{heavy}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p class="guide">
+          Medium reasoning · December 2026{" "}
+          <a href={pricing} {...externalLinkAttributes(pricing)}>
+            OpenAI API rates
+          </a>
+          . Light assumes half the typical usage. Heavy assumes two to three
+          times as much.
+        </p>
+      </div>
     </section>
 
     <section class="try">
@@ -779,9 +837,41 @@ const breakfasts = [
   #transparency .still {
     order: -1;
   }
+  #cost,
   .try {
     padding-top: var(--gap);
     border-top: var(--rule);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: clamp(0.875rem, 1.32vw, 1.05rem);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+  caption {
+    text-align: left;
+    font-size: 1.15rem;
+    font-weight: 650;
+    margin-bottom: 0.65rem;
+  }
+  th,
+  td {
+    padding: 0.7em 0.35em;
+    border-bottom: var(--rule);
+  }
+  th:first-child {
+    padding-left: 0;
+    text-align: left;
+    font-weight: 550;
+  }
+  td {
+    white-space: nowrap;
+  }
+  tr > :nth-child(3) {
+    background: #e4eedb;
+    color: var(--green);
+    font-weight: 700;
   }
   .try span {
     text-wrap: balance;

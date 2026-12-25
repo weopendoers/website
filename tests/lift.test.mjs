@@ -165,3 +165,17 @@ test("built homepage pairs everyone with one Lift canvas and no legacy illustrat
   const mask = hero.match(/data-rows="([01 ]+)"/)?.[1];
   assert.ok(mask?.includes("1") && mask.includes("0"));
 });
+
+test("the everyone underline only appears during the highlight, even on touchscreens", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const home = await readFile("dist/index.html", "utf8");
+  const styles = [home];
+  for (const [, href] of home.matchAll(/href="(\/[^"]+\.css)"/g)) {
+    styles.push(await readFile(`dist${href}`, "utf8"));
+  }
+  const underlines = styles.join("\n").match(/#everyone[^{}]*?::?after/g);
+  assert.ok(underlines?.length);
+  for (const selector of underlines) {
+    assert.match(selector, /\.lit::?after$/);
+  }
+});

@@ -182,18 +182,6 @@ const intro =
     border-radius: 100%;
     background: linear-gradient(90deg, #d89532, #ffcc71);
   }
-  @media (hover: none) {
-    #everyone:enabled:not(.lit)::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: radial-gradient(circle, #bd842f 1px, transparent 1.4px) left
-        center / 7px 4px repeat-x;
-      height: 4px;
-    }
-  }
   @media (forced-colors: active) {
     #everyone.lit {
       -webkit-text-fill-color: currentColor;

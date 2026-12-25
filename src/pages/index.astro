@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import Example from "../components/Example.astro";
+import HolidayGreeting from "../components/HolidayGreeting.astro";
 import Lift from "../components/Lift.astro";
 import { campaign } from "../campaign";
 import { site } from "../site";
@@ -38,6 +39,7 @@ const intro =
       <Lift />
     </figure>
   </section>
+  <HolidayGreeting />
   <section class="annual wrap">
     <div class="section split">
       <div>
@@ -129,6 +131,7 @@ const intro =
     text-wrap: pretty;
   }
   .hero-art {
+    position: relative;
     border: 0;
     background: none;
     max-width: 33rem;

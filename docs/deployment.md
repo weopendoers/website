@@ -10,6 +10,8 @@ The live site uses the Cloudflare Pages Direct Upload project `opendoers` and th
 
 Record the source commit, build result, Cloudflare deployment status, and live verification. For canonical URLs, redirects, and indexing verification, use the [SEO and Search Console runbook](search-console.md).
 
+Production offers [optional usage counts](counts.md). For routine releases verify the collector first, then use `PUBLIC_USAGE_COUNTS=yes npm run build` and `PUBLIC_USAGE_COUNTS=yes npm test` from the verified commit. Upload that build. Ordinary CI artifacts omit the optional control. Keep automatic deployment disabled unless the production build also preserves the control. Check Privacy and the absence of injected analytics after deployment.
+
 ## Initial setup and gated automation
 
 1. Create a Cloudflare Pages **Direct Upload** project called `opendoers` with production branch `main`. Use a scoped Pages editing credential and store it as `CLOUDFLARE_API_TOKEN` in the GitHub `production` environment. Add `CLOUDFLARE_ACCOUNT_ID` as an environment variable. The GitHub workflow passes only the static build output and does not expose credentials to PRs.

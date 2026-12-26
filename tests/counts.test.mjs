@@ -236,3 +236,49 @@ test("the published choice and notice follow the website release switch", () => 
   assert.equal(page.includes("turned off Cloudflare"), !enabled);
   assert.doesNotMatch(page, /static\.cloudflareinsights|googletagmanager\.com/);
 });
+
+test("reports exclude launch QA, open periods and cross-host browser sums", () => {
+  const db = new DatabaseSync(":memory:");
+  db.exec(readFileSync("counts/schema.sql", "utf8"));
+  db.exec(`INSERT INTO totals VALUES
+    ('2026-12-26','website','page_view',99),
+    ('2027-01-29','website','page_view',2),
+    ('2027-01-29','menumoir','page_view',3),
+    ('2027-01-29','website','active_day',2),
+    ('2027-01-29','website','first_seen',2),
+    ('2027-01-30','website','retained_d1',1),
+    ('2027-01-29','website','active_week',2),
+    ('2027-01-29','website','active_month',2),
+    ('2027-02-01','website','active_week',9),
+    ('2027-02-01','website','active_month',9),
+    ('2027-02-02','website','active_day',9)`);
+  const [overview, daily, weekly, monthly, cohorts, coverage] = readFileSync(
+    "counts/reports.sql",
+    "utf8",
+  )
+    .replaceAll("'now'", "'2027-02-02'")
+    .split(";")
+    .filter((s) => s.trim())
+    .map((s) => db.prepare(s).all());
+  assert.deepEqual(
+    overview
+      .filter((r) => r.product === "all")
+      .map((r) => [r.metric, r.observations]),
+    [["page_view", 5]],
+  );
+  assert.ok(daily.length && daily.every((r) => r.day === "2027-01-29"));
+  assert.deepEqual(
+    weekly.map((r) => r.wau),
+    [2],
+  );
+  assert.deepEqual(
+    monthly.map((r) => r.mau),
+    [2],
+  );
+  assert.deepEqual(
+    cohorts.map((r) => r.percent),
+    [50],
+  );
+  assert.equal(coverage[0].oldest, "2026-12-26");
+  db.close();
+});

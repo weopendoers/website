@@ -12,6 +12,7 @@ const output = client.replace(
   /\/\/ Site configuration[\s\S]*?\/\/ End configuration/,
   `// Product configuration
 const registered = "${product}";
+const appTabs = ${product === "menumoir" ? "/^#(goal|daily|trends|log|summaries|chat)$/" : "/^$/"};
 const actions = ["workflow_complete", "workflow_failed", "feature_used"];
 const pages = null;`,
 );

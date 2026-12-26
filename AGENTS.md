@@ -6,7 +6,7 @@ Use the existing static Astro, TypeScript and Markdown architecture. See the [RE
 
 - Follow the [brand guide](docs/brand.md). Keep the approved sprout, wordmark, homepage illustration with the sprout at its center and distinct 2027 campaign mark in the site and previews.
 - Follow the [editorial guide](docs/editorial.md). Preserve approved Blogs, RSS, original redirects and published identities. Keep drafts out of routes, sitemap and feeds. Verify time-sensitive founder details against [his site](https://www.zhengxiang-wang.me/) and get approval for substantive founder copy.
-- Keep search and Discovery in the browser. Keep the site free of accounts, server-handled forms and third-party tracking. Only [optional first-party counts](docs/counts.md) are approved. Keep automatic beacons off. Exclude fundraising, paid services, fees, speculative programs, Marketplace, Learn and Our Work. Keep standalone 2027 and Field Lab pages out of navigation, search and the sitemap.
+- Keep search and Discovery in the browser. Keep the site free of accounts, server-handled forms and third-party tracking. Use the approved [two levels of first-party counts](docs/counts.md). Keep third-party beacons off. Preserve regional restrictions, independent refusal and opt-in for return visits. Exclude fundraising, paid services, fees, speculative programs, Marketplace, Learn and Our Work. Keep standalone 2027 and Field Lab pages out of navigation, search and the sitemap.
 
 ## Menumoir
 

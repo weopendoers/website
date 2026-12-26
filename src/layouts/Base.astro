@@ -206,39 +206,66 @@ const structuredData = {
     <script>
       import { createCounts } from "../counts.mjs";
       if (import.meta.env.PUBLIC_USAGE_COUNTS === "yes") {
+        let changed = () => {};
         const counts = createCounts({
+          changed: () => changed(),
           product: "website",
           allowed: () =>
             Boolean(document.querySelector('link[rel="canonical"]')),
         });
         const box = document.querySelector<HTMLInputElement>("#usage-counts");
         const status = document.querySelector<HTMLElement>("#usage-status");
-        if (box && status) {
+        const returns =
+          document.querySelector<HTMLInputElement>("#return-counts");
+        const decline =
+          document.querySelector<HTMLButtonElement>("#counts-off");
+        if (box && status && returns && decline) {
           const refresh = () => {
-            box.checked = counts.optedIn();
-            box.disabled = !box.checked && !counts.canEnable();
-            status.textContent = box.disabled
-              ? "Unavailable on this page or with your privacy settings."
-              : box.checked
-                ? "On for this browser."
-                : "Off.";
+            const available = counts.canEnable();
+            decline.hidden = !counts.canDecline();
+            box.checked = counts.basic();
+            box.disabled = counts.pending() || (!box.checked && !available);
+            returns.checked = counts.optedIn();
+            returns.disabled = !returns.checked && (!available || !box.checked);
+            status.textContent = counts.clearFailed()
+              ? "Sharing is paused here. Check browser storage and turn it off again."
+              : !available
+                ? "No counts on this page or with these privacy settings."
+                : box.checked
+                  ? returns.checked
+                    ? "Basic and return counts are on."
+                    : "Only basic counts are on."
+                  : returns.checked
+                    ? "Your return setting is saved but paused. You can still turn it off."
+                    : counts.pending()
+                      ? "Checking which default applies…"
+                      : "Both counts are off.";
           };
-          refresh();
-          box.addEventListener("change", () => {
-            const on = box.checked;
-            counts.setEnabled(on);
+          changed = refresh;
+          decline.addEventListener("click", () => {
+            counts.clear();
             refresh();
-            if (counts.clearFailed())
-              status.textContent =
-                "Sharing is paused here. Check browser storage and turn it off again.";
-            else if (on !== box.checked)
-              status.textContent =
-                "Your browser could not save this change. Check your storage settings.";
           });
+          const update = (
+            control: HTMLInputElement,
+            save: typeof counts.setBasic,
+          ) => {
+            const on = control.checked;
+            save(on);
+            refresh();
+            if (!counts.clearFailed() && on !== control.checked)
+              status.textContent =
+                "Could not save this change. Check your browser storage settings.";
+          };
+          box.addEventListener("change", () => update(box, counts.setBasic));
+          returns.addEventListener("change", () =>
+            update(returns, counts.setEnabled),
+          );
           window.addEventListener("storage", refresh);
           window.addEventListener("pageshow", refresh);
         }
         counts.start();
+        changed();
         document.addEventListener("click", (event) => {
           if (!event.isTrusted || !(event.target instanceof Element)) return;
           const link = event.target.closest("a");

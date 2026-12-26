@@ -29,8 +29,18 @@ const actions = [
 const bot =
   /bot|spider|crawler|headless|lighthouse|synthetic|playwright|puppeteer|selenium|codex|chatgpt|curl|wget|automation|monitor/i;
 
+// A rollout allowlist, not a legal determination. Unknown and non-US edges require an explicit choice.
+const automaticRegions = new Set(
+  "AL AK AZ AR CA CO DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WV WI WY".split(
+    " ",
+  ),
+);
+function permitsDefault(cf) {
+  return cf?.country === "US" && automaticRegions.has(cf.regionCode);
+}
+
 // Parse the entire versioned grammar before any database access.
-function parse(body, site) {
+function parse(body, site, version) {
   const [event, ...rest] = body.split(" ");
   if (!(site ? ["page_view", "open_menumoir"] : actions).includes(event))
     return;
@@ -38,6 +48,14 @@ function parse(body, site) {
   const page = site && event === "page_view" ? rest.shift() : null;
   if (site && event === "page_view" && !pages.some((x) => page === "page_" + x))
     return;
+  if (version !== "1" && event === "page_view") {
+    const via = rest.shift();
+    if (!sources.some((x) => via === "via_" + x)) return;
+  }
+  if (version === "2-auto" || version === "2-basic") {
+    if (event === "install_observed" || rest.length) return;
+    return body.split(" ");
+  }
   if (!site && event === "page_view") take("standalone");
   if (take("session_start")) {
     const source = rest.shift();
@@ -73,19 +91,21 @@ export default {
     try {
       const url = new URL(req.url),
         product = hosts.get(url.origin),
-        h = req.headers;
+        h = req.headers,
+        version = h.get("x-od-count"),
+        policy = req.method === "GET" && version === "policy";
       if (
         !product ||
         env.COUNTS_ENABLED !== "yes" ||
         req.url !== url.origin + "/_od/count" ||
-        req.method !== "POST"
+        (!policy && req.method !== "POST")
       )
         return response(404);
       const ua = h.get("user-agent") || "";
       if (
-        ![url.origin, "null"].includes(h.get("origin")) ||
+        ((!policy || h.has("origin")) &&
+          ![url.origin, "null"].includes(h.get("origin"))) ||
         h.get("sec-fetch-site") !== "same-origin" ||
-        h.get("x-od-count") !== "1" ||
         h.has("cookie") ||
         h.has("authorization") ||
         h.has("referer") ||
@@ -93,7 +113,13 @@ export default {
         h.get("dnt") === "1" ||
         !ua ||
         bot.test(ua) ||
-        req.cf?.botManagement?.verifiedBot ||
+        req.cf?.botManagement?.verifiedBot
+      )
+        return response(403);
+      if (policy) return response(permitsDefault(req.cf) ? 204 : 403);
+      if (
+        !["1", "2-auto", "2-basic", "2-return"].includes(version) ||
+        (version === "2-auto" && !permitsDefault(req.cf)) ||
         !/^text\/plain(;charset=UTF-8)?$/i.test(h.get("content-type") || "") ||
         h.has("content-encoding") ||
         !/^\d{1,3}$/.test(h.get("content-length") || "") ||
@@ -101,11 +127,24 @@ export default {
       )
         return response(403);
       const site = product === "website",
-        metrics = parse(await req.text(), site);
+        metrics = parse(await req.text(), site, version);
       if (!metrics) return response(400);
-      if (site && metrics.includes("session_start")) {
+      const legacy = version === "1";
+      metrics.push(
+        legacy
+          ? "legacy_event"
+          : version === "2-return"
+            ? "return_event"
+            : "basic_event",
+      );
+      if (
+        legacy
+          ? site && metrics.includes("session_start")
+          : metrics[0] === "page_view"
+      ) {
         const country = req.cf?.country;
-        if (/^[A-Z]{2}$/.test(country)) metrics.push("country_" + country);
+        if (site && /^[A-Z]{2}$/.test(country))
+          metrics.push("country_" + country);
         metrics.push(
           /iPad|Tablet/i.test(ua)
             ? "device_tablet"

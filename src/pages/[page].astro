@@ -220,25 +220,11 @@ const { content } = Astro.props;
             </p>
             {import.meta.env.PUBLIC_USAGE_COUNTS === "yes" ? (
               <>
-                <h2>Optional usage counts</h2>
+                <h2 id="counts">Usage counts</h2>
                 <p>
-                  Help us see which pages people visit and how often they come
-                  back. If you opt in, this browser sends OpenDoers page
-                  categories, broad referral sources, return visits and clicks
-                  to open Menumoir. We also count sessions by country, device
-                  type and browser family. Cloudflare handles these requests for
-                  us.
-                </p>
-                <p>
-                  We keep separate daily totals for 90 days, without names,
-                  visitor IDs or full addresses of pages you visit. We use no
-                  advertising trackers. Each app has its own choice.
-                </p>
-                <p>
-                  Your choice expires after 180 days. This browser clears the
-                  choice and activity times on your next visit after expiry.
-                  Uncheck the box to clear them and stop sharing. Past counts
-                  stay in the totals.
+                  We use daily totals to improve this site. You can turn either
+                  option off here. Each app has its own settings. Use the latest
+                  version to manage both options.
                 </p>
                 <label class="usage-choice">
                   <input
@@ -246,11 +232,56 @@ const { content } = Astro.props;
                     id="usage-counts"
                     disabled
                     autocomplete="off"
+                    aria-describedby="basic-info"
                   />
-                  Share website usage counts
+                  Basic usage counts
                 </label>
+                <p id="basic-info">
+                  We count page views, broad referral groups and clicks to open
+                  Menumoir. For views, we also count countries, device types and
+                  browser families separately. This uses no visitor ID, cookies
+                  or saved activity history.
+                </p>
+                <p>
+                  Basic counts now start on in parts of the US. Without a saved
+                  choice, a request to this site checks which default applies
+                  before sending any counts. Cloudflare uses the connection’s
+                  estimated region and returns only whether basic counts can
+                  start on. Elsewhere, or if the check fails, they start off.
+                  Our earlier switch left no record when turned off. If you
+                  turned it off before this change, please check your choice
+                  here.
+                </p>
+                <label class="usage-choice">
+                  <input
+                    type="checkbox"
+                    id="return-counts"
+                    disabled
+                    autocomplete="off"
+                    aria-describedby="returns-info"
+                  />
+                  Return visits
+                </label>
+                <p id="returns-info">
+                  Only if you turn this on, we also count sessions and repeat
+                  visits. This browser saves the time you agreed and activity
+                  times and periods for up to 180 days. Turning this off clears
+                  them. After expiry, the next check clears them.
+                </p>
+                <button hidden type="button" id="counts-off">
+                  Keep counts off
+                </button>
                 <p id="usage-status" role="status">
-                  Off.
+                  Checking your settings…
+                </p>
+                <p>
+                  Turning off basic counts stops both. This browser remembers
+                  your choice until you change it or clear site data. We respect
+                  Global Privacy Control and Do Not Track. Cloudflare processes
+                  normal connection information, including IP addresses. We keep
+                  separate daily totals for 90 days without individual event
+                  logs, full page addresses or advertising trackers. Previous
+                  contributions stay in the totals.
                 </p>
               </>
             ) : (
@@ -404,6 +435,15 @@ const { content } = Astro.props;
 </style>
 
 <style>
+  #counts-off {
+    min-height: 44px;
+    font: inherit;
+    text-decoration: underline;
+    color: #176642;
+    cursor: pointer;
+    border: 0;
+    background: transparent;
+  }
   .usage-choice {
     display: flex;
     gap: 0.65rem;

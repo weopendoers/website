@@ -62,7 +62,7 @@ function database() {
   };
   return { db, env };
 }
-function post(env, body, headers = {}, host = origin) {
+function post(env, body, headers = {}, host = origin, cf) {
   const req = new globalThis.Request(host + "/_od/count", {
     method: "POST",
     body,
@@ -75,36 +75,239 @@ function post(env, body, headers = {}, host = origin) {
       ...headers,
     },
   });
+  req.cf = cf;
   return worker.fetch(req, env).then((r) => r.status);
 }
-test("off before consent, one per document and no URLs or open fields", async () => {
-  const { requests, entries, c, init } = fixture();
+const tick = () => new Promise((resolve) => globalThis.setTimeout(resolve, 0));
+const california = { country: "US", regionCode: "CA" };
+function controlled(x, status = 204) {
+  x.w.fetch = async (url, options) => {
+    x.requests.push({ url, ...options });
+    return { status: options.method === "GET" ? status : 204 };
+  };
+}
+test("regional default is eventless until allowed, with no stored site activity", async () => {
+  const x = fixture();
+  controlled(x);
+  const { c, requests, entries, handlers } = x;
   c.start();
+  c.start();
+  assert(c.pending());
+  assert.equal(requests.length, 1);
+  assert.equal(requests[0].method, "GET");
+  assert.equal(requests[0].body, undefined);
+  await tick();
+  handlers.visibilitychange();
+  assert(c.basic());
+  assert(!c.enabled());
   c.record("open_menumoir");
-  assert.equal(entries.size + requests.length, 0);
-  assert(c.setEnabled(true));
-  c.start();
-  c.record("fictional secret");
-  c.record({});
-  init().start();
-  assert.equal(requests.length, 2);
-  assert.equal(
-    requests[0].body,
-    "page_view page_about session_start source_search landing_about active_day first_seen active_week active_month",
+  c.record("not a token");
+  assert.equal(entries.size, 0);
+  assert.deepEqual(
+    requests.map((r) => r.body),
+    [undefined, "page_view page_about via_search", "open_menumoir"],
   );
-  assert.equal(requests[1].body, "page_view page_about");
   for (const r of requests) {
     assert.equal(r.url, origin + "/_od/count");
     assert.equal(r.credentials, "omit");
+    assert.equal(r.mode, "same-origin");
+    assert.equal(r.cache, "no-store");
     assert.equal(r.referrerPolicy, "no-referrer");
     assert.equal(r.redirect, "error");
-    assert.equal(r.mode, "same-origin");
-    assert.deepEqual(r.headers, { "X-OD-Count": "1" });
+    assert.deepEqual(r.headers, {
+      "X-OD-Count": r.method === "GET" ? "policy" : "2-auto",
+    });
   }
+  assert(c.setEnabled(true));
+  assert.equal(requests.length, 3);
+  c.record("open_menumoir");
+  assert.match(
+    requests[3].body,
+    /open_menumoir session_start source_search landing_about active_day first_seen/,
+  );
+  c.setEnabled(false);
+  assert(c.basic());
+  assert(!c.enabled());
+  assert(!entries.has("od.counts.days.v1"));
+  c.clear();
+  x.init().start();
+  assert.equal(entries.get("od.basic.off.v2"), "1");
+  assert.equal(requests.length, 4);
+});
+test("manual sharing, no raw URLs, no view repeated on switching tiers", async () => {
+  const x = fixture();
+  controlled(x, 403);
+  const { requests, entries, c, init } = x;
+  c.start();
+  await tick();
+  assert(!c.basic());
+  assert(!c.setEnabled(true));
+  assert(c.setBasic(true));
+  c.record("fictional secret");
+  c.record({});
+  assert(c.setEnabled(true));
+  init().start();
+  assert.equal(requests.length, 3);
+  assert.equal(requests[1].body, "page_view page_about via_search");
+  assert.equal(requests[1].headers["X-OD-Count"], "2-basic");
+  assert.equal(
+    requests[2].body,
+    "page_view page_about via_search session_start source_search landing_about active_day first_seen active_week active_month",
+  );
+  assert.equal(requests[2].headers["X-OD-Count"], "2-return");
   c.clear();
   init().start();
-  assert.equal(entries.size, 0);
-  assert.equal(requests.length, 2);
+  assert.equal(entries.size, 1);
+  assert.equal(requests.length, 3);
+});
+test("policy failure, pending withdrawal and queued locks fail closed", async () => {
+  for (const status of [200, 403, 503, null]) {
+    const x = fixture();
+    if (status) controlled(x, status);
+    x.c.start();
+    await tick();
+    assert(!x.c.basic());
+    assert.equal(x.requests.length, 1);
+  }
+  const x = fixture();
+  controlled(x);
+  x.c.start();
+  x.init().clear();
+  await tick();
+  assert(!x.c.basic());
+  assert.equal(x.requests.length, 1);
+  let run;
+  x.w.navigator.locks = {
+    request: async (_k, fn) => {
+      run = fn;
+    },
+  };
+  x.c.setBasic(true);
+  x.c.setEnabled(true);
+  x.c.record("open_menumoir");
+  x.init().clear();
+  run();
+  x.init().start();
+  assert.equal(x.requests.length, 2);
+  assert.equal(x.entries.get("od.basic.off.v2"), "1");
+});
+test("new app, returning app, blocked mode and legacy consent are distinct", async () => {
+  for (const product of ["hairstills", "menumoir"]) {
+    const make = await productClient(product);
+    const x = fixture(make, product);
+    controlled(x);
+    const { requests, entries, w, handlers } = x;
+    x.c.start();
+    assert(!x.c.basic());
+    assert.equal(requests.length, 0);
+    const fresh = make(
+      { product, existing: () => false, allowed: () => true },
+      w,
+    );
+    if (product === "menumoir") w.location.hash = "#log";
+    fresh.start();
+    await tick();
+    fresh.record("workflow_complete");
+    handlers.appinstalled({ isTrusted: true });
+    assert.deepEqual(
+      requests.map((r) => r.body),
+      [undefined, "page_view via_search", "workflow_complete"],
+    );
+    assert.deepEqual([...entries], [["od.basic.v2", "auto"]]);
+    fresh.clear();
+    fresh.start();
+    x.init().start();
+    assert.equal(requests.length, 3);
+    entries.clear();
+    entries.set(
+      "od.counts.v1",
+      JSON.stringify({ yes: true, since: Date.now() }),
+    );
+    assert(x.init().enabled());
+    x.init().setEnabled(false);
+    assert(!x.init().enabled());
+    assert(x.init().basic());
+    x.init().clear();
+    assert(!x.init().basic());
+    entries.clear();
+    entries.set("od.counts.v1", "bad");
+    x.init().start();
+    assert.equal(requests.length, 3);
+  }
+});
+test("policy and automatic requests both require a recognized edge, basic grammar excludes all milestones", async () => {
+  const { env, db } = database();
+  for (const cf of [
+    undefined,
+    { country: "US" },
+    { country: "US", regionCode: "WA" },
+    { country: "DE", regionCode: "CA" },
+    california,
+  ]) {
+    const req = new globalThis.Request(origin + "/_od/count", {
+      headers: {
+        "Sec-Fetch-Site": "same-origin",
+        "X-OD-Count": "policy",
+        "User-Agent": "Mozilla/5.0",
+      },
+    });
+    req.cf = cf;
+    const res = await worker.fetch(req, env);
+    assert.equal(res.status, cf === california ? 204 : 403);
+    assert.equal(res.headers.get("Cache-Control"), "no-store");
+    assert.equal(
+      await post(
+        env,
+        "page_view page_home via_other",
+        { "X-OD-Count": "2-auto" },
+        origin,
+        cf,
+      ),
+      res.status,
+    );
+  }
+  const n = (metric) =>
+    db.prepare("SELECT n FROM totals WHERE metric=?").get(metric)?.n;
+  assert.equal(n("received"), 1);
+  assert.equal(n("page_view"), 1);
+  assert.equal(n("country_US"), 1);
+  assert.equal(n("active_day"), undefined);
+  const app = "https://menumoir.weopendoers.org";
+  for (const version of ["2-basic", "2-auto"]) {
+    for (const bad of [
+      "install_observed",
+      "workflow_complete activated",
+      "page_view via_search standalone",
+      "feature_used adopted",
+      "page_view via_other active_day first_seen",
+      "page_view via_https://invalid",
+      "workflow_failed secret",
+      "page_view via_direct session_start source_direct",
+    ]) {
+      assert.equal(
+        await post(env, bad, { "X-OD-Count": version }, app, california),
+        400,
+      );
+    }
+    assert.equal(
+      await post(
+        env,
+        "page_view via_direct",
+        { "X-OD-Count": version },
+        app,
+        california,
+      ),
+      204,
+    );
+  }
+  assert.equal(
+    db
+      .prepare(
+        "SELECT count(*) n FROM totals WHERE product='menumoir' AND metric LIKE 'country_%'",
+      )
+      .get().n,
+    0,
+  );
 });
 test("origin gates, test markers, privacy settings, bot filters and storage failures", () => {
   for (const change of [
@@ -128,15 +331,17 @@ test("origin gates, test markers, privacy settings, bot filters and storage fail
 });
 test("revocation during counter persistence cannot restore consent", () => {
   const { w, c, init, entries, requests } = fixture();
+  c.setBasic(true);
   c.setEnabled(true);
   const store = w.localStorage.setItem;
   w.localStorage.setItem = (k, v) => {
-    init().clear();
+    if (k === "od.counts.days.v1") init().clear();
     store(k, v);
   };
   c.start();
   assert(!init().enabled());
-  assert.equal(entries.size + requests.length, 0);
+  assert.equal(entries.size + requests.length, 1);
+  assert.equal(entries.get("od.basic.off.v2"), "1");
 });
 test("cold and resumed product sessions, standalone, activation, adoption and retention", async (t) => {
   const start = Date.UTC(2026, 0, 1);
@@ -149,7 +354,7 @@ test("cold and resumed product sessions, standalone, activation, adoption and re
     const { env } = database();
     const base = Date.now();
     w.navigator.standalone = true;
-    c.start();
+    c.setBasic(true);
     c.setEnabled(true);
     c.start();
     handlers.visibilitychange();
@@ -179,7 +384,7 @@ test("cold and resumed product sessions, standalone, activation, adoption and re
       );
     }
     for (const r of requests)
-      assert.equal(await post(env, r.body, {}, w.location.origin), 204);
+      assert.equal(await post(env, r.body, r.headers, w.location.origin), 204);
     t.mock.timers.setTime(base + 180 * 86400000);
     assert(!c.enabled());
   }
@@ -281,4 +486,106 @@ test("reports exclude launch QA, open periods and cross-host browser sums", () =
   );
   assert.equal(coverage[0].oldest, "2026-12-26");
   db.close();
+});
+
+test("an independent refusal survives automatic setup, a legacy downgrade and an in-flight grant", async () => {
+  const product = "menumoir",
+    make = await productClient(product);
+  for (const flow of ["setup", "downgrade", "upgrade"]) {
+    const x = fixture(make, product);
+    controlled(x);
+    const { w, entries, requests } = x;
+    const c = make({ product, allowed: () => true, existing: () => false }, w);
+    if (flow === "downgrade")
+      entries.set(
+        "od.counts.v1",
+        JSON.stringify({ yes: true, since: Date.now() }),
+      );
+    if (flow === "upgrade") c.setBasic(true);
+    const write = w.localStorage.setItem;
+    let interrupted = false;
+    w.localStorage.setItem = (k, v) => {
+      if (
+        k === (flow === "upgrade" ? "od.counts.v1" : "od.basic.v2") &&
+        !interrupted
+      ) {
+        interrupted = true;
+        x.init().clear();
+      }
+      write(k, v);
+    };
+    if (flow === "setup") c.start();
+    else c.setEnabled(flow === "upgrade");
+    x.init().start();
+    await tick();
+    assert(interrupted);
+    assert(!x.init().basic());
+    assert(!entries.has("od.counts.v1"));
+    assert.equal(requests.length, 0);
+  }
+});
+test("a pending check can be declined, a denied resume keeps withdrawal available", async () => {
+  const x = fixture();
+  controlled(x);
+  x.c.start();
+  assert(x.c.canDecline());
+  x.c.clear();
+  await tick();
+  assert(!x.c.canDecline());
+  assert.equal(x.requests.length, 1);
+  const y = fixture();
+  controlled(y);
+  y.c.start();
+  await tick();
+  y.c.setEnabled(true);
+  assert(y.c.enabled());
+  y.w.document.visibilityState = "hidden";
+  y.handlers.visibilitychange();
+  controlled(y, 403);
+  y.w.document.visibilityState = "visible";
+  y.handlers.visibilitychange();
+  await tick();
+  assert(!y.c.enabled());
+  assert(y.c.optedIn());
+  assert(!y.c.basic());
+  y.c.setEnabled(false);
+  assert(!y.c.optedIn());
+  assert.equal(y.requests.filter((r) => r.body).length, 1);
+});
+test("failed return storage never promotes the automatic default to explicit consent", async () => {
+  const x = fixture();
+  controlled(x);
+  x.c.start();
+  await tick();
+  const write = x.w.localStorage.setItem;
+  x.w.localStorage.setItem = (key, v) => {
+    if (key === "od.counts.v1") throw Error("quota");
+    write(key, v);
+  };
+  assert(!x.c.setEnabled(true));
+  controlled(x, 403);
+  const other = x.init();
+  other.start();
+  await tick();
+  assert(!other.basic());
+  assert.equal(x.requests.filter((r) => r.body).length, 1);
+});
+
+test("an event at expired regional eligibility is not replayed under a later choice", async (t) => {
+  t.mock.timers.enable({ apis: ["Date"], now: Date.UTC(2026, 11, 26) });
+  const x = fixture();
+  controlled(x);
+  x.c.start();
+  await tick();
+  assert(x.c.basic());
+  t.mock.timers.tick(301000);
+  x.c.record("open_menumoir");
+  const peer = x.init();
+  peer.clear();
+  peer.setBasic(true);
+  await tick();
+  assert.equal(
+    x.requests.filter((r) => r.body?.includes("open_menumoir")).length,
+    0,
+  );
 });

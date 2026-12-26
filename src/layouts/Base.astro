@@ -205,44 +205,47 @@ const structuredData = {
     </footer>
     <script>
       import { createCounts } from "../counts.mjs";
-      const counts = createCounts({
-        product: "website",
-        allowed: () => Boolean(document.querySelector('link[rel="canonical"]')),
-      });
-      const box = document.querySelector<HTMLInputElement>("#usage-counts");
-      const status = document.querySelector<HTMLElement>("#usage-status");
-      if (box && status) {
-        const refresh = () => {
-          box.checked = counts.optedIn();
-          box.disabled = !box.checked && !counts.canEnable();
-          status.textContent = box.disabled
-            ? "Unavailable on this page or with your privacy settings."
-            : box.checked
-              ? "On for this browser."
-              : "Off.";
-        };
-        refresh();
-        box.addEventListener("change", () => {
-          const on = box.checked;
-          counts.setEnabled(on);
-          refresh();
-          if (counts.clearFailed())
-            status.textContent =
-              "Sharing is paused here. Check browser storage and turn it off again.";
-          else if (on !== box.checked)
-            status.textContent =
-              "Your browser could not save this change. Check your storage settings.";
+      if (import.meta.env.PUBLIC_USAGE_COUNTS === "yes") {
+        const counts = createCounts({
+          product: "website",
+          allowed: () =>
+            Boolean(document.querySelector('link[rel="canonical"]')),
         });
-        window.addEventListener("storage", refresh);
-        window.addEventListener("pageshow", refresh);
+        const box = document.querySelector<HTMLInputElement>("#usage-counts");
+        const status = document.querySelector<HTMLElement>("#usage-status");
+        if (box && status) {
+          const refresh = () => {
+            box.checked = counts.optedIn();
+            box.disabled = !box.checked && !counts.canEnable();
+            status.textContent = box.disabled
+              ? "Unavailable on this page or with your privacy settings."
+              : box.checked
+                ? "On for this browser."
+                : "Off.";
+          };
+          refresh();
+          box.addEventListener("change", () => {
+            const on = box.checked;
+            counts.setEnabled(on);
+            refresh();
+            if (counts.clearFailed())
+              status.textContent =
+                "Sharing is paused here. Check browser storage and turn it off again.";
+            else if (on !== box.checked)
+              status.textContent =
+                "Your browser could not save this change. Check your storage settings.";
+          });
+          window.addEventListener("storage", refresh);
+          window.addEventListener("pageshow", refresh);
+        }
+        counts.start();
+        document.addEventListener("click", (event) => {
+          if (!event.isTrusted || !(event.target instanceof Element)) return;
+          const link = event.target.closest("a");
+          if (link?.href === "https://menumoir.weopendoers.org/")
+            counts.record("open_menumoir");
+        });
       }
-      counts.start();
-      document.addEventListener("click", (event) => {
-        if (!event.isTrusted || !(event.target instanceof Element)) return;
-        const link = event.target.closest("a");
-        if (link?.href === "https://menumoir.weopendoers.org/")
-          counts.record("open_menumoir");
-      });
     </script>
   </body>
 </html>

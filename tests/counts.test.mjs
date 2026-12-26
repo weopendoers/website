@@ -227,3 +227,12 @@ test("atomic aggregate-only insert, strict input, kill switch, quota and expirat
   await worker.scheduled(null, env);
   assert.equal(db.prepare("SELECT count(*) n FROM totals").get().n, 0);
 });
+
+test("the published choice and notice follow the website release switch", () => {
+  const page = readFileSync("dist/privacy/index.html", "utf8");
+  assert.match(page, /Google Search Console/);
+  const enabled = process.env.PUBLIC_USAGE_COUNTS === "yes";
+  assert.equal(page.includes('id="usage-counts"'), enabled);
+  assert.equal(page.includes("turned off Cloudflare"), !enabled);
+  assert.doesNotMatch(page, /static\.cloudflareinsights|googletagmanager\.com/);
+});

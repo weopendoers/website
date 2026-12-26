@@ -1,5 +1,9 @@
 # Optional usage counts
 
+## Release switch
+
+The default website build ships the hosting and search disclosure without optional collection. Use this build while the collector is unavailable. Only after verifying the three routes, binding, expiry job and logging settings, use `PUBLIC_USAGE_COUNTS=yes npm run build` and `PUBLIC_USAGE_COUNTS=yes npm test` for the opt-in release. The flag controls availability only. Each visitor still starts with sharing off. Record the flag with the release. If the collector fails later, disable ingestion while keeping the withdrawal control available on the site. Keep product releases behind their separate production gates until the collector works.
+
 ## Decisions and scope
 
 Use the [.org Domain property in Search Console](https://search.google.com/search-console/performance/search-analytics?resource_id=sc-domain%3Aweopendoers.org) for organic discovery across hosts. Use [Cloudflare](https://dash.cloudflare.com/) → weopendoers.org → Analytics → HTTP Traffic for request volume and Security → Analytics → Traffic for sampled automation. These remain independent of consent to the optional counter. Keep the previous Web Analytics property for historical comparisons only. Do not enable automatic injection, Zaraz, tag managers or duplicate manual beacons.

@@ -211,37 +211,55 @@ const { content } = Astro.props;
               addresses, to deliver and secure the site. Search and AI Discovery
               keep your entries and choices in your browser.
             </p>
-            <h2>Optional usage counts</h2>
+            <h2>Website traffic</h2>
             <p>
-              Help us see which pages people visit and how often they come back.
-              If you opt in, this browser sends OpenDoers page categories, broad
-              referral sources, return visits and clicks to open Menumoir. We
-              also count sessions by country, device type and browser family.
-              Cloudflare handles these requests for us.
+              We use Cloudflare’s traffic reports to check requests, including
+              visits from automated tools. Google Search Console shows how often
+              our pages appear in Google Search and how often someone clicks.
+              Neither report tells us exactly how many people visit.
             </p>
-            <p>
-              We keep separate daily totals for 90 days, without names, visitor
-              IDs or full addresses of pages you visit. We use no advertising
-              trackers. Each app has its own choice.
-            </p>
-            <p>
-              Your choice expires after 180 days. This browser clears the choice
-              and activity times on your next visit after expiry. Uncheck the
-              box to clear them and stop sharing. Past counts stay in the
-              totals.
-            </p>
-            <label class="usage-choice">
-              <input
-                type="checkbox"
-                id="usage-counts"
-                disabled
-                autocomplete="off"
-              />
-              Share website usage counts
-            </label>
-            <p id="usage-status" role="status">
-              Off.
-            </p>
+            {import.meta.env.PUBLIC_USAGE_COUNTS === "yes" ? (
+              <>
+                <h2>Optional usage counts</h2>
+                <p>
+                  Help us see which pages people visit and how often they come
+                  back. If you opt in, this browser sends OpenDoers page
+                  categories, broad referral sources, return visits and clicks
+                  to open Menumoir. We also count sessions by country, device
+                  type and browser family. Cloudflare handles these requests for
+                  us.
+                </p>
+                <p>
+                  We keep separate daily totals for 90 days, without names,
+                  visitor IDs or full addresses of pages you visit. We use no
+                  advertising trackers. Each app has its own choice.
+                </p>
+                <p>
+                  Your choice expires after 180 days. This browser clears the
+                  choice and activity times on your next visit after expiry.
+                  Uncheck the box to clear them and stop sharing. Past counts
+                  stay in the totals.
+                </p>
+                <label class="usage-choice">
+                  <input
+                    type="checkbox"
+                    id="usage-counts"
+                    disabled
+                    autocomplete="off"
+                  />
+                  Share website usage counts
+                </label>
+                <p id="usage-status" role="status">
+                  Off.
+                </p>
+              </>
+            ) : (
+              <p>
+                We have turned off Cloudflare’s automatic browser measurements.
+                This website does not send usage events or use advertising
+                trackers.
+              </p>
+            )}
             <h2>External services</h2>
             <p>
               Links to GitHub or other sites open services with their own

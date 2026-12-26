@@ -206,11 +206,41 @@ const { content } = Astro.props;
           <>
             <h2>This website</h2>
             <p>
-              This site serves static pages and includes no account, contact
-              form, analytics, advertising trackers, or site-set cookies. The
-              hosting provider may process ordinary request information to
-              deliver and secure the site. Search and AI Discovery work in your
-              browser. They do not send your entries or selections to OpenDoers.
+              You can use this site without an account or cookies from us.
+              Cloudflare processes ordinary connection information, including IP
+              addresses, to deliver and secure the site. Search and AI Discovery
+              keep your entries and choices in your browser.
+            </p>
+            <h2>Optional usage counts</h2>
+            <p>
+              Help us see which pages people visit and how often they come back.
+              If you opt in, this browser sends OpenDoers page categories, broad
+              referral sources, return visits and clicks to open Menumoir. We
+              also count sessions by country, device type and browser family.
+              Cloudflare handles these requests for us.
+            </p>
+            <p>
+              We keep separate daily totals for 90 days, without names, visitor
+              IDs or full addresses of pages you visit. We use no advertising
+              trackers. Each app has its own choice.
+            </p>
+            <p>
+              Your choice expires after 180 days. This browser clears the choice
+              and activity times on your next visit after expiry. Uncheck the
+              box to clear them and stop sharing. Past counts stay in the
+              totals.
+            </p>
+            <label class="usage-choice">
+              <input
+                type="checkbox"
+                id="usage-counts"
+                disabled
+                autocomplete="off"
+              />
+              Share website usage counts
+            </label>
+            <p id="usage-status" role="status">
+              Off.
             </p>
             <h2>External services</h2>
             <p>
@@ -352,5 +382,21 @@ const { content } = Astro.props;
     .origin {
       gap: 0.75rem;
     }
+  }
+</style>
+
+<style>
+  .usage-choice {
+    display: flex;
+    gap: 0.65rem;
+    align-items: center;
+    font-weight: 650;
+    min-height: 44px;
+  }
+  .usage-choice input {
+    width: 1.25rem;
+    height: 1.25rem;
+    accent-color: #176642;
+    flex-shrink: 0;
   }
 </style>

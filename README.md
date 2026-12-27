@@ -6,7 +6,7 @@ This is the English-language site for OpenDoers, an independent, community-drive
 
 ## Run locally
 
-Use Node 24 and npm. Confirm the worktree and source revision before following its instructions. Compare the local branch and edits with the intended GitHub branch. Preserve unrelated work and stop publication if any difference is unexplained.
+Use npm and Node 24.16.0 or later in the 24.x series. Confirm the worktree and source revision before following its instructions. Compare the local branch and edits with the intended GitHub branch. Preserve unrelated work and stop publication if any difference is unexplained.
 
 ```sh
 npm ci
@@ -22,7 +22,7 @@ Use `npm run build` followed by `npm run preview` to review the default static b
 - Review the [deployment runbook](docs/deployment.md) for CI, hosting, DNS, and rollback.
 - Review the [SEO audit and Search Console guide](docs/search-console.md) for discovery, indexing, and branded search monitoring.
 - Update the site configuration in `src/site.ts`. Add a social URL only after verifying the account. The inbox and founder section have explicit publication flags.
-- Edit SVG sources in `public/brand` and `scripts/export-brand.mjs`. Run `node scripts/export-brand.mjs` to regenerate PNGs and derived SVGs.
+- Check the [brand guide](docs/brand.md) before editing artwork. Running `node scripts/export-brand.mjs` overwrites the PNG exports and six generated SVGs, including all three horizontal lockups.
 
 The organization’s public profile belongs in `weopendoers/.github` under `profile/README.md`. This repository contains website source and deployment configuration.
 

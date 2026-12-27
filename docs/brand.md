@@ -2,7 +2,7 @@
 
 The supplied sprout mark set the direction. A simple open circle emphasized accessibility but looked generic by itself. A linked-node mark suggested community but leaned on familiar technology imagery. The selected sprout within a continuous open form ties participation to practical growth and remains legible at small sizes. The website’s original line illustration extends the mark without depicting participants.
 
-Use `horizontal.svg` on light backgrounds, `horizontal-dark.svg` on dark ones, and `horizontal-mono.svg` for one-color uses. The SVG originals are in `public/brand`. Use SVG on the site and for artwork that must scale cleanly. PNGs are rendered from those vectors at their export size.
+Use `horizontal.svg` on light backgrounds, `horizontal-dark.svg` on dark ones, and `horizontal-mono.svg` for one-color uses. The SVG files are in `public/brand`. Use SVG on the site and for artwork that must scale cleanly. PNGs are rendered from those vectors at their export size.
 
 | Asset                       |              PNG size |
 | --------------------------- | --------------------: |
@@ -15,7 +15,7 @@ Use `horizontal.svg` on light backgrounds, `horizontal-dark.svg` on dark ones, a
 
 The avatar works for GitHub and future social profiles. The 64-pixel favicon serves small browser and search contexts. Use the 256-pixel version when a larger square favicon is useful. The website uses upright DM Sans for headings and body copy and uses the color and layout tokens in `src/styles/site.css`.
 
-Regenerate exports with `node scripts/export-brand.mjs`. Brand assets are outside the website’s MIT code license.
+The [export script](../scripts/export-brand.mjs) reads `public/brand/icon.svg` and `public/brand/avatar.svg`. Edit those inputs or the designs in the script. Running `node scripts/export-brand.mjs` overwrites the PNG exports and six SVGs in `public/brand` (`favicon.svg`, `wordmark.svg`, `horizontal.svg`, `horizontal-dark.svg`, `horizontal-mono.svg` and `social.svg`). Brand assets are outside the website’s MIT code license.
 
 Regenerate the introduction’s 1600 × 900 WebP cover with
 `uv run scripts/export-introduction-cover.py`. The script uses the official

@@ -3,6 +3,8 @@ import { createHash } from "node:crypto";
 import assert from "node:assert/strict";
 import { access, readdir, readFile } from "node:fs/promises";
 import { resolve } from "node:path";
+import { parse } from "ultrahtml";
+import { querySelectorAll } from "ultrahtml/selector";
 
 const root = resolve("dist");
 const origin = "https://weopendoers.org";
@@ -116,7 +118,7 @@ test("archived libraries are absent from the website and its search index", asyn
     assert.doesNotMatch(html, archiveRoute, route);
     assert.doesNotMatch(
       html,
-      />\s*(?:Our Work|Learn|Marketplace)\s*<\/a>/,
+      />\s*(?:Our Work|Learn|Marketplace|Download Playbook PDF)\s*<\/a>/,
       route,
     );
   }
@@ -346,7 +348,7 @@ test("the OpenDoers introduction keeps its date and redirects and omits its shar
   );
 });
 
-test("generated sharing cards are unique and printable resources link to PDF files", async () => {
+test("generated sharing cards are unique", async () => {
   const cardUrls = new Set();
   for (const [route, html] of pages) {
     const card = html.match(/<meta property="og:image" content="([^"]+)"/)?.[1];
@@ -363,16 +365,20 @@ test("generated sharing cards are unique and printable resources link to PDF fil
       assert.match(html, /<meta property="og:image:width" content="2400"/);
       assert.match(html, /<meta property="og:image:height" content="1260"/);
     }
-    if (html.includes("Download Playbook PDF") || route === "/starter-kit/") {
-      const pdf = html.match(/href="(\/print\/[^"]+\.pdf)"/)?.[1];
-      assert.ok(pdf, route);
-      assert.match(
-        (await readFile(resolve(root, "." + pdf))).subarray(0, 8).toString(),
-        /^%PDF-/,
-      );
-    }
   }
   assert.ok(!cardUrls.has(origin + "/share/2027.png"));
+});
+
+test("the Starter Kit download links to its printable PDF", async () => {
+  const page = parse(pages.get("/starter-kit/"));
+  const downloads = querySelectorAll(page, "a[download]");
+  const pdf = "/print/starter-kit.pdf";
+  assert.deepEqual(
+    downloads.map((link) => link.attributes.href),
+    [pdf],
+  );
+  const file = await readFile(staticFile(pdf));
+  assert.equal(file.subarray(0, 5).toString(), "%PDF-");
 });
 
 test("external web links open in a separate tab and internal links stay in place", () => {

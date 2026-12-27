@@ -17,7 +17,7 @@ PUBLIC_USAGE_COUNTS=yes npm run build
 PUBLIC_USAGE_COUNTS=yes npm test
 ```
 
-Keep that exact `dist/` for upload. [The switch test](../tests/counts.test.mjs) expects the basic control when the flag is on. Also check both `usage-counts` and `return-counts` in `dist/privacy/index.html`. Stop if either is missing. After deployment confirm both choices in Privacy and check for injected analytics.
+Keep that exact `dist/` for upload. With the flag on, [the switch test](../tests/counts.test.mjs) requires exactly one of each ID in `dist/privacy/index.html`. Check both choices (`usage-counts` and `return-counts`), the refusal button (`counts-off`) and the status message (`usage-status`). Stop if any is missing. After deployment confirm both choices in Privacy and check for injected analytics.
 
 ## Initial setup and gated automation
 

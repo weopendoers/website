@@ -7,10 +7,9 @@ export const GET: APIRoute = async ({ site: origin }) => {
   const indexUrl = escapeXml(new URL("/blogs/", origin).href);
   const items = (await blogIndex()).map((data) => {
     const url = escapeXml(new URL(data.url, origin).href);
-    const guid =
-      "feedId" in data && data.feedId
-        ? `<guid isPermaLink="false">${escapeXml(data.feedId)}</guid>`
-        : `<guid>${url}</guid>`;
+    const guid = data.feedId
+      ? `<guid isPermaLink="false">${escapeXml(data.feedId)}</guid>`
+      : `<guid>${url}</guid>`;
     return `<item><title>${escapeXml(data.title)}</title><link>${url}</link>${guid}<description>${escapeXml(data.summary)}</description><pubDate>${data.date.toUTCString()}</pubDate></item>`;
   });
   return new Response(

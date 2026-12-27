@@ -7,6 +7,13 @@ export const menumoirPromise = "Your meals. Your data. Your rules.";
 export const nutritionDate = new Date("2026-12-17T18:00:00Z");
 export const nutritionMedia = "/media/menumoir";
 
+export const menumoirPreview = {
+  src: nutritionMedia + "/preview.webp?v=9841f058",
+  alt: "Menumoir by OpenDoers showing a meal overview on desktop and 30-day fiber trends on mobile.",
+  width: 1440,
+  height: 810,
+} as const;
+
 export const featurePages = {
   "/everyday-ai/": {
     title: everydayAIName,

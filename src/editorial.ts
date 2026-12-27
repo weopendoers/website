@@ -3,7 +3,7 @@ import { site } from "./site";
 import {
   featurePages,
   nutritionDate,
-  nutritionMedia,
+  menumoirPreview,
   nutritionPath,
 } from "./everyday";
 export const library = {
@@ -25,20 +25,15 @@ export async function blogIndex() {
     title: data.title,
     summary: data.summary,
     date: data.date,
-    feedId: "feedId" in data ? data.feedId : undefined,
-    cover: "cover" in data ? data.cover : undefined,
+    feedId: data.feedId,
+    cover: data.cover,
   }));
   articles.push({
     url: nutritionPath,
     ...featurePages[nutritionPath],
     date: nutritionDate,
     feedId: undefined,
-    cover: {
-      src: nutritionMedia + "/preview.webp?v=9841f058",
-      alt: "Menumoir by OpenDoers showing a meal overview on desktop and 30-day fiber trends on mobile.",
-      width: 1440,
-      height: 810,
-    },
+    cover: menumoirPreview,
   });
   return articles.sort((a, b) => b.date.getTime() - a.date.getTime());
 }
@@ -47,7 +42,6 @@ export const pages = {
   about: {
     title: "About",
     heading: "Why OpenDoers exists",
-    intro: site.mission,
     description:
       "Learn why OpenDoers started in the San Francisco Bay Area and how this independent initiative approaches practical AI, community work, and sharing.",
   },
@@ -60,8 +54,6 @@ export const pages = {
   contact: {
     title: "Contact",
     heading: "Contact OpenDoers",
-    intro:
-      "OpenDoers is an independent community initiative based in the San Francisco Bay Area.",
     description:
       "Email OpenDoers with a question, a correction, or an everyday task.",
   },

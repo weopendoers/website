@@ -4,6 +4,8 @@ import { readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 import { execFileSync } from "node:child_process";
 import process from "node:process";
+import { parse } from "ultrahtml";
+import { querySelectorAll } from "ultrahtml/selector";
 import { createCounts } from "../src/counts.mjs";
 import worker from "../counts/worker.mjs";
 const origin = "https://weopendoers.org";
@@ -433,11 +435,20 @@ test("atomic aggregate-only insert, strict input, kill switch, quota and expirat
   assert.equal(db.prepare("SELECT count(*) n FROM totals").get().n, 0);
 });
 
-test("the published choice and notice follow the website release switch", () => {
+test("the published choices and notice follow the website release switch", () => {
   const page = readFileSync("dist/privacy/index.html", "utf8");
   assert.match(page, /Google Search Console/);
   const enabled = process.env.PUBLIC_USAGE_COUNTS === "yes";
-  assert.equal(page.includes('id="usage-counts"'), enabled);
+  const document = parse(page);
+  for (const id of [
+    "usage-counts",
+    "return-counts",
+    "counts-off",
+    "usage-status",
+  ]) {
+    const matches = querySelectorAll(document, "#" + id);
+    assert.equal(matches.length, enabled ? 1 : 0, id);
+  }
   assert.equal(page.includes("turned off Cloudflare"), !enabled);
   assert.doesNotMatch(page, /static\.cloudflareinsights|googletagmanager\.com/);
 });

@@ -147,7 +147,7 @@ const { content } = Astro.props;
   {(page === "privacy" || page === "brand-usage") && (
     <section class="wrap inner">
       <h1>{content.heading}</h1>
-      <p class="lead">{pages[page].intro}</p>
+      <p class="lead">{content.intro}</p>
       <div class="prose">
         {page === "brand-usage" && (
           <>

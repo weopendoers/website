@@ -164,6 +164,12 @@ p {
   display: block;
   width: 100%;
 }
+.hero-art figcaption {
+  font-size: 0.75rem;
+  border-block-start: var(--rule);
+  padding: 0.65rem 1rem;
+  color: var(--muted);
+}
 .actions {
   display: flex;
   align-items: center;
@@ -221,6 +227,10 @@ p {
 }
 .quiet {
   color: var(--muted);
+}
+.values h3 {
+  font: 700 clamp(1.34rem, 1.16rem + 0.48vw, 1.65rem) / 1.2 var(--body);
+  margin: 0.6rem 0;
 }
 /* Footer links have room to grow without competing with the main navigation. */
 .site-footer {
@@ -328,8 +338,15 @@ p {
   padding-block: 1.3rem;
   border-block: var(--rule);
 }
+.entry-list + .entry-list {
+  margin-top: 0;
+  border-block-start: 0;
+}
 .entry-list h2[id] {
   scroll-margin-block-start: 1rem;
+}
+.entry-list > h2 {
+  margin-bottom: 0.55rem;
 }
 .entry-list > :last-child,
 .entry-item > :last-child {
@@ -523,6 +540,7 @@ p {
   display: block;
   font-weight: 700;
 }
+.tool-panel input,
 .tool-panel select {
   display: block;
   width: 100%;

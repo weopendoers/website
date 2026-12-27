@@ -1,12 +1,7 @@
 ---
 import MenumoirActions from "./MenumoirActions.astro";
 import ProductCover from "./ProductCover.astro";
-import {
-  menumoirPreview,
-  menumoirPromise,
-  nutritionMedia,
-  nutritionPath,
-} from "../everyday";
+import { menumoirPromise, nutritionMedia, nutritionPath } from "../everyday";
 const { detailed = false } = Astro.props;
 ---
 
@@ -33,10 +28,10 @@ const { detailed = false } = Astro.props;
     <a class="cover-link" href={nutritionPath} aria-label="Read Meet Menumoir">
       <ProductCover>
         <img
-          src={menumoirPreview.src}
-          width={menumoirPreview.width}
-          height={menumoirPreview.height}
-          alt={menumoirPreview.alt}
+          src={nutritionMedia + "/preview.webp?v=9841f058"}
+          width="1440"
+          height="810"
+          alt="Menumoir by OpenDoers showing a meal overview on desktop and 30-day fiber trends on mobile."
         />
       </ProductCover>
     </a>
@@ -91,6 +86,8 @@ const { detailed = false } = Astro.props;
   }
   dl {
     border-radius: var(--radius);
+  }
+  dl {
     --angle: 105deg;
     background: linear-gradient(var(--angle), #d6ebe7, #e4f0e9 52%, #ecf2db);
     color: var(--ink);

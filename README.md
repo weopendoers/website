@@ -6,18 +6,19 @@ This is the English-language site for OpenDoers, an independent, community-drive
 
 ## Run locally
 
-Use Node 24 and npm.
+Use Node 24 and npm. Confirm the worktree and source revision before following its instructions. Compare the local branch and edits with the intended GitHub branch. Preserve unrelated work and stop publication if any difference is unexplained.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Use `npm run build` followed by `npm run preview` to review the production build. Before opening a pull request, run `npm run format:check`, `npm run lint`, `npm run check`, `npm run build`, and `npm test` in that order. The smoke tests read the built files.
+Use `npm run build` followed by `npm run preview` to review the default static build. Production needs a [separate counts-enabled build](docs/deployment.md#current-production-releases). Before opening a pull request, run `npm run format:check`, `npm run lint`, `npm run check`, `npm run build`, and `npm test` in that order. The smoke tests read the built files.
 
 ## Maintain the site
 
 - Review the [editorial guide](docs/editorial.md) for Blogs and the Starter Kit. Use the [pilot runbook](docs/pilots.md) to document fieldwork and reproducible results.
+- Keep third-party tracking off. Check the two [first-party usage choices](docs/counts.md#data-flow-and-choices) and [exclude internal tests](docs/counts.md#internal-testing).
 - Review the [deployment runbook](docs/deployment.md) for CI, hosting, DNS, and rollback.
 - Review the [SEO audit and Search Console guide](docs/search-console.md) for discovery, indexing, and branded search monitoring.
 - Update the site configuration in `src/site.ts`. Add a social URL only after verifying the account. The inbox and founder section have explicit publication flags.

@@ -1,18 +1,23 @@
 # Editorial guide
 
-Add an English Markdown file in the matching directory under `src/content`. Use a stable, descriptive filename. The filename becomes part of the URL. Required common fields are `title`, `summary`, and `date` (YYYY-MM-DD). Use the actual publication date. Optional overrides are `seoTitle`, `seoDescription`, `shareImage`, and `shareImageAlt`. Supply alt text that describes any custom share image. Use level-two headings for Markdown sections because the page template supplies the level-one heading.
+## Blogs
 
-- **Blogs** — Add `author` and optionally `tags`, `related` blogs IDs, and a `cover` object with `src` and `alt`. Reading time comes from the Markdown body. Keep an existing `feedId` when moving a published post so subscribers do not see it as a new item.
-  Set `draft: false` only after review. Drafts stay out of the generated site, sitemap, and Blogs feed. GitHub history remains visible in a public repository. Keep confidential drafts and raw participant material outside it. Review generated pages and direct links after publishing.
+Add an English Markdown file under [src/content/blogs](../src/content/blogs/). A stable filename such as `checking-an-event-list.md` gives `/blogs/checking-an-event-list/`. Use level-two headings in the body. The template supplies the title and calculates reading time.
+
+The [collection schema](../src/content.config.ts) requires `title`, `summary`, `date` (the actual publication date in YYYY-MM-DD form) and `author`. Optional fields include `tags`, `related` blog IDs, `seoTitle`, `seoDescription` and a `cover` with `src` and `alt`. Preserve an existing `feedId` when moving a published post so subscribers do not see a new item.
+
+Set `draft: false` only after review. Drafts stay out of the generated site, sitemap and Blogs feed. GitHub history remains public. Keep confidential drafts and raw participant material outside it. Review the generated page, search results, feed and links after publishing.
+
+## Sharing cards
+
+Use the generated card or provide an approved `shareImage` with descriptive `shareImageAlt`. The [site tests](../tests/site.test.mjs) expect a sharing image for every listed route except [Introducing OpenDoers](../src/content/blogs/introducing-opendoers.md). Keep `shareImage: false` only on that article. Its visible cover remains separate.
 
 ## Starter Kit
 
-Regenerate the Starter Kit PDF from its Markdown and review the export before committing.
+The [Starter Kit page](../src/pages/starter-kit.astro) imports [its Markdown](../src/content/starter-kit.md) directly. Only Blogs uses the collection schema. Regenerate the Starter Kit PDF and review the export before committing.
 
 ```sh
 python3 -m venv /tmp/opendoers-print
 /tmp/opendoers-print/bin/pip install -r scripts/print-requirements.txt
 /tmp/opendoers-print/bin/python scripts/export-print.py
 ```
-
-Static builds generate sharing cards for public routes. Set `shareImage: false` to omit a collection entry’s sharing image. An approved custom `shareImage` and its `shareImageAlt` take precedence. Search runs in the browser and indexes public pages and published collection entries.

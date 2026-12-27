@@ -14,9 +14,9 @@ Keep private materials and permissions outside the public repository. A report c
 
 ## Share the results
 
-- Publish a **Project** with the question, approach, results, limitations, and reproduction instructions.
-- Publish a **Resource** with a small safe input, expected output, and check steps.
-- Publish a post in **Blogs** if the experience taught us something others can use.
+When the results can help others, write a [Blogs article](editorial.md#blogs) with the question, comparison, results, limitations and reproduction steps. Include a small safe input, the expected result and how to check it. Keep the retired Project and Resource routes out of the site.
+
+Separate observations of people from automated checks, agent trials and [aggregate traffic](counts.md#reading-the-numbers). Say where people needed help, what failed and whether the evidence supports another trial, a change or a pause.
 
 Record the number of pilots attempted and completed, the number of participants who agreed to follow-up, and the number who confirmed repeat use. Report the follow-up denominator and any missing responses alongside repeat-use results. Publish aggregate metrics when enough reviewed records exist to explain what the numbers represent.
 

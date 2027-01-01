@@ -4,6 +4,8 @@ import Base from "../../layouts/Base.astro";
 import { blogIndex, library } from "../../editorial";
 import SpeakingCover from "../../components/SpeakingCover.astro";
 import {
+  lookleafPath,
+  lookleafTopic,
   nutritionPath,
   nutritionTopic,
   speakingPath,
@@ -27,6 +29,7 @@ const copy = library.blogs;
                   timeZone: "UTC",
                 })}
               </time>
+              {url === lookleafPath && " · " + lookleafTopic}
               {url === nutritionPath && " · " + nutritionTopic}
               {url === speakingPath && " · " + speakingTopic}
             </p>

@@ -1,6 +1,11 @@
 import type { APIRoute } from "astro";
 import sharp from "sharp";
-import { nutritionPath, speakingPath } from "../../everyday";
+import {
+  nutritionPath,
+  speakingPath,
+  lookleafPath,
+  lookleafCover,
+} from "../../everyday";
 import { publicPages } from "../../editorial";
 import { shareImageFor, shareImageSize } from "../../social";
 import { site } from "../../site";
@@ -17,8 +22,12 @@ export const getStaticPaths = async () =>
     }));
 
 export const GET: APIRoute = async ({ props }) => {
-  if (props.url === speakingPath) {
-    const card = await sharp("public/media/speakrally/cover.svg")
+  if (props.url === speakingPath || props.url === lookleafPath) {
+    const card = await sharp(
+      props.url === lookleafPath
+        ? "public" + lookleafCover.src
+        : "public/media/speakrally/cover.svg",
+    )
       .resize(shareImageSize)
       .png()
       .toBuffer();

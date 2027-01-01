@@ -1,10 +1,15 @@
 ---
 import Base from "../../layouts/Base.astro";
 import Example from "../../components/Example.astro";
+import LookleafCover from "../../components/LookleafCover.astro";
 import SpeakingCover from "../../components/SpeakingCover.astro";
 import { externalLinkAttributes } from "../../links.mjs";
 import {
   featurePages,
+  lookleafPath,
+  lookleafTopic,
+  lookleafSubtitle,
+  lookleafApp,
   speakingPath,
   speakingApp,
   speakingTopic,
@@ -19,6 +24,45 @@ const page = featurePages["/everyday-ai/"];
     <h1>{page.title}</h1>
     <p class="lead">{page.summary}</p>
   </header>
+  <section class="example wrap" id="lookleaf" aria-labelledby="lookleaf-title">
+    <div class="split">
+      <div>
+        <p class="eyebrow">{lookleafTopic}</p>
+        <h2 id="lookleaf-title">
+          <a href={lookleafPath}>Lookleaf</a>
+        </h2>
+        <p class="lead">{lookleafSubtitle}</p>
+        <p>
+          Save photos in a private outfit journal. Find a favorite by date or
+          ask AI which of two outfits to wear to dinner.
+        </p>
+        <div class="actions">
+          <a
+            class="button"
+            href={lookleafApp}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Open Lookleaf <span aria-hidden="true">↗</span>
+          </a>
+          <a
+            class="textlink"
+            href={lookleafPath}
+            aria-label="Read the Lookleaf article"
+          >
+            Read the article <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+      <a
+        class="cover-link"
+        href={lookleafPath}
+        aria-label={"Read " + featurePages[lookleafPath].title}
+      >
+        <LookleafCover />
+      </a>
+    </div>
+  </section>
   <section class="example wrap" id="speakrally" aria-labelledby="rally-title">
     <div class="split">
       <div>
@@ -57,6 +101,54 @@ const page = featurePages["/everyday-ai/"];
   <Example />
 </Base>
 <style>
+  @font-face {
+    font-family: "Bodoni Moda";
+    src: url("/media/lookleaf/bodoni-moda.woff2") format("woff2");
+    font-display: swap;
+  }
+  #lookleaf {
+    scroll-margin-top: 1rem;
+  }
+  #lookleaf .split {
+    border-top: var(--rule);
+    padding-block: clamp(2.2rem, 5vw, 4.6rem);
+    grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+    gap: clamp(2rem, 4vw, 4rem);
+  }
+  #lookleaf .cover-link {
+    display: block;
+    border-radius: var(--radius);
+  }
+  #lookleaf .cover-link:hover {
+    outline: 2px solid var(--green);
+    outline-offset: 4px;
+  }
+  #lookleaf-title {
+    margin: 0;
+    font:
+      400 clamp(3rem, 5vw, 4rem)/1.12 "Bodoni Moda",
+      Georgia,
+      serif;
+    letter-spacing: -0.045em;
+  }
+  #lookleaf-title a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+  #lookleaf-title a:hover {
+    color: var(--green);
+  }
+  #lookleaf .lead {
+    margin: 0.9em 0 0.45rem;
+    font-weight: 610;
+    color: var(--ink);
+  }
+  @media (max-width: 48rem) {
+    #lookleaf .split {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
   .intro {
     display: grid;
     grid-template-columns: 1fr 1fr;

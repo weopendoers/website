@@ -1,13 +1,25 @@
 ---
 import Base from "../layouts/Base.astro";
+import LookleafCover from "../components/LookleafCover.astro";
 import NutritionCover from "../components/NutritionCover.astro";
 import SpeakingCover from "../components/SpeakingCover.astro";
-import { featurePages, speakingPath, nutritionPath } from "../everyday";
+import {
+  featurePages,
+  lookleafPath,
+  speakingPath,
+  nutritionPath,
+} from "../everyday";
 import HolidayGreeting from "../components/HolidayGreeting.astro";
 import Lift from "../components/Lift.astro";
 import { campaign } from "../campaign";
 import { site } from "../site";
 const tools = [
+  {
+    id: "lookleaf",
+    path: lookleafPath,
+    label: "Track your outfits with photos",
+    Cover: LookleafCover,
+  },
   {
     id: "speakrally",
     path: speakingPath,
@@ -120,9 +132,10 @@ const intro =
   .annual .section {
     --angle: 28deg;
     border-radius: var(--radius);
-    padding: clamp(1.75rem, 4vw, 3.5rem) clamp(1.25rem, 4.2vw, 3.75rem);
+    padding: clamp(1.25rem, 2.35vw, 2.1rem) clamp(1.25rem, 4.2vw, 3.75rem);
+    row-gap: 1rem;
     column-gap: clamp(2rem, 4vw, 4rem);
-    background: linear-gradient(var(--angle), #cfdfcc, #dfedda, #d3eee4);
+    background: linear-gradient(var(--angle), #e4eddf, #edf3e8, #e1f1eb);
     color: var(--ink);
   }
   @media (max-width: 48rem) {
@@ -130,7 +143,18 @@ const intro =
       --angle: 54deg;
     }
   }
+  .annual h2 {
+    max-width: 12ch;
+    font-size: clamp(1.75rem, 3.28vw, 2.88rem);
+    margin-bottom: 0.3em;
+  }
+  @media (max-width: 48rem) {
+    .annual h2 {
+      max-width: none;
+    }
+  }
   .annual .eyebrow {
+    margin-bottom: 0.72rem;
     color: var(--green);
     text-transform: none;
     letter-spacing: 0.035em;
@@ -145,8 +169,8 @@ const intro =
   .annual-question {
     border: 0;
     padding: 0;
-    gap: clamp(0.9rem, 1.6vw, 1.3rem);
-    grid-template-columns: clamp(3.75rem, 9.5vw, 8rem) minmax(0, 1fr);
+    gap: clamp(0.75rem, 1.35vw, 1.1rem);
+    grid-template-columns: clamp(3rem, 6.2vw, 5.25rem) minmax(0, 1fr);
   }
   .annual-mark {
     grid-row: auto;
@@ -221,8 +245,11 @@ const intro =
     }
   }
   .annual-question p {
-    font-weight: 580;
-    letter-spacing: -0.02em;
+    font-size: clamp(1rem, 1.6vw, 1.28rem);
+    font-weight: 490;
+    line-height: 1.4;
+    color: #32483e;
+    letter-spacing: -0.01em;
     text-wrap: balance;
   }
   @media (max-width: 48rem) {
@@ -280,18 +307,18 @@ const intro =
   }
   .home .demo-band.wrap {
     display: grid;
-    grid-template-columns: minmax(0, 0.74fr) repeat(2, minmax(0, 1fr));
-    gap: clamp(1.5rem, 2.6vw, 2.25rem);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.65rem, 3vw, 2.6rem) clamp(1.5rem, 2.6vw, 2.25rem);
     align-items: start;
     padding-block: clamp(4rem, 7.2vw, 7rem);
   }
   .tools-heading {
-    align-self: center;
-    padding-bottom: 2.25rem;
     display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 1.3rem;
+    grid-column: 1/-1;
+    flex-flow: row wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.4rem 1rem;
   }
   #tools-title {
     margin: 0;
@@ -368,7 +395,7 @@ const intro =
         background-color 200ms,
         border-color 200ms;
     }
-    .home-product:is(:hover, :focus-visible) .tool-art > * {
+    .home-product:not(#lookleaf):is(:hover, :focus-visible) .tool-art > * {
       transform: scale(1.025);
     }
     .home-product:is(:hover, :focus-visible) .topic path {
@@ -434,21 +461,6 @@ const intro =
   .home-foot .byline a:is(:hover, :focus-visible) {
     text-decoration: underline;
     text-underline-offset: 0.2em;
-  }
-  @media (max-width: 65rem) {
-    .home .demo-band.wrap {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      row-gap: 1.6rem;
-    }
-    .tools-heading {
-      grid-column: 1 / -1;
-      padding: 0;
-      flex-direction: row;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.3rem 1rem;
-    }
   }
   @media (max-width: 55rem) {
     .site-footer .home-foot {

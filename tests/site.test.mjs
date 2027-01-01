@@ -6,6 +6,7 @@ import { resolve } from "node:path";
 
 const root = resolve("dist");
 const origin = "https://weopendoers.org";
+const lookleaf = "/everyday-ai/lookleaf/";
 const speaking = "/everyday-ai/meet-speakrally/";
 const menumoir = "/everyday-ai/meet-menumoir/";
 const sample = "https://menumoir.weopendoers.org/demo";
@@ -37,6 +38,7 @@ const primaryPages = [
   "/everyday-ai/",
   menumoir,
   speaking,
+  lookleaf,
   "/discovery/",
   "/starter-kit/",
 ];
@@ -100,7 +102,7 @@ test("header search indexes public content without a search landing page", async
   );
   assert.match(
     entries.find((item) => item.url === "/everyday-ai/").text,
-    /SpeakRally.*Menumoir/,
+    /Lookleaf.*SpeakRally.*Menumoir/,
   );
   assert.doesNotMatch(
     JSON.stringify(entries),
@@ -285,7 +287,9 @@ test("the sitemap and RSS feed match the published routes and the error page is 
   );
   assert.deepEqual(
     items.sort(),
-    [...blogsRoutes, menumoir, speaking].map((route) => origin + route).sort(),
+    [...blogsRoutes, menumoir, speaking, lookleaf]
+      .map((route) => origin + route)
+      .sort(),
   );
   assert.match(
     pages.get("/blogs/"),
@@ -693,7 +697,7 @@ test("only the current Menumoir story and sharing card are published", async () 
   await access(resolve(root, "." + card));
 });
 
-test("the homepage links the two covers directly to their launch articles", () => {
+test("the homepage links the three covers directly to their launch articles", () => {
   const home = pages.get("/");
   assert.match(home, /Discover what AI can do for your everyday life/);
   assert.match(home, /<footer[^>]*>[\s\S]*?id="founder"/);
@@ -705,18 +709,19 @@ test("the homepage links the two covers directly to their launch articles", () =
   assert.match(band, />Free speaking test practice</);
   assert.match(band, />Your private food journal</);
   assert.doesNotMatch(band, /Education ·|Health ·/);
-  for (const path of [menumoir, speaking]) {
+  for (const path of [menumoir, speaking, lookleaf]) {
     assert.equal(band.split('href="' + path + '"').length, 2);
   }
   for (const path of ["/blogs/", "/everyday-ai/"]) {
     const text = decodeHtml(pages.get(path));
+    assert.ok(text.includes("Lifestyle · Fashion"));
     assert.ok(text.includes("Education · Language learning"));
     assert.ok(text.includes("Health · Food & Nutrition"));
     assert.doesNotMatch(text, /EverydayAI · (Education|Health) ·/);
   }
   const daily = pages.get("/everyday-ai/");
   assert.doesNotMatch(daily, /<dt[^>]*>(Ask|Do|Check)<\/dt>/);
-  assert.equal((daily.match(/>\s*Read the article\s*<span/g) || []).length, 2);
+  assert.equal((daily.match(/>\s*Read the article\s*<span/g) || []).length, 3);
 });
 test("SpeakRally shares an animated cover and a reduced-motion alternative", async () => {
   for (const route of ["/", "/blogs/", "/everyday-ai/", speaking]) {
@@ -752,4 +757,28 @@ test("all pages have the publication year and an updatable current year", async 
       ),
     );
   }
+});
+
+test("Lookleaf and SpeakRally keep their dates and order across articles, Blogs and RSS", async () => {
+  const blogs = pages.get("/blogs/");
+  const feed = await readFile(resolve(root, "blogs/rss.xml"), "utf8");
+  for (const [path, date] of [
+    [lookleaf, "2027-01-01"],
+    [speaking, "2026-12-24"],
+  ]) {
+    const stamp = new Date(date + "T20:45:00Z");
+    for (const html of [blogs, pages.get(path)])
+      assert.ok(html.includes('datetime="' + stamp.toISOString() + '"'));
+    const item = feed
+      .split("<item>")
+      .find((part) => part.includes("<link>" + origin + path + "</link>"));
+    assert.ok(item.includes("<pubDate>" + stamp.toUTCString() + "</pubDate>"));
+  }
+  for (const text of [blogs, feed])
+    assert.ok(text.indexOf(lookleaf) < text.indexOf(speaking));
+  for (const route of ["/", "/blogs/", "/everyday-ai/"])
+    assert.ok(pages.get(route).includes("/media/lookleaf/cover.svg"));
+  assert.match(pages.get("/"), /Track your outfits with photos/);
+  assert.doesNotMatch(pages.get(lookleaf), /Draft|localhost|127\.0\.0\.1/);
+  assert.match(pages.get(lookleaf), /Choose what to track/);
 });

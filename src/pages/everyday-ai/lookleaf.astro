@@ -1,0 +1,716 @@
+---
+import Base from "../../layouts/Base.astro";
+import {
+  featurePages,
+  lookleafDate,
+  lookleafPath,
+  lookleafApp,
+  lookleafCover,
+} from "../../everyday";
+const page = featurePages[lookleafPath];
+---
+
+<Base
+  title={page.title}
+  description={page.summary}
+  type="article"
+  imageAlt={lookleafCover.alt}
+>
+  <article class="launch wrap lookbook">
+    <header class="headline">
+      <p class="byline">
+        <a href="/everyday-ai/">EverydayAI</a> <span aria-hidden="true">/</span>{" "}
+        Lifestyle <span aria-hidden="true">/</span> Fashion{" "}
+        <time datetime={lookleafDate.toISOString()}>
+          {lookleafDate.toLocaleDateString("en-US", {
+            dateStyle: "long",
+            timeZone: "UTC",
+          })}
+        </time>
+      </p>
+      <div class="masthead">
+        <img
+          class="logo"
+          src="/media/lookleaf/logo.svg"
+          width="880"
+          height="1012"
+          alt=""
+        />
+        <h1>Lookleaf</h1>
+        <p class="deck">A private outfit journal you can talk to.</p>
+      </div>
+    </header>
+
+    <nav class="chapters" aria-label="In this article">
+      <a href="#journal">Journal</a>
+      <a href="#chat">AI Chat</a>
+      <a href="#pictures">Try on</a>
+      <a href="#patterns">Trends</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#cost">AI costs</a>
+    </nav>
+
+    <section class="split" id="journal">
+      <div>
+        <p class="eyebrow">Journal</p>
+        <h2>Find what you wore.</h2>
+        <p>
+          Save a photo and a note. Find the outfit later by date or keyword.
+        </p>
+        <blockquote>
+          <p>“Dinner for Tom’s birthday. Wear this more often.”</p>
+          <cite>December 23 · Sample journal</cite>
+        </blockquote>
+      </div>
+      <figure class="spread">
+        <img
+          class="calendar"
+          width="756"
+          height="1692"
+          src="/media/lookleaf/journal-hd.jpg"
+          alt="Lookleaf’s December calendar with a heart on the 23rd."
+        />
+        <img
+          class="favorite"
+          width="768"
+          height="1024"
+          src="/media/lookleaf/dinner.jpg"
+          alt="The favorite outfit from December 23, a burgundy blouse with black trousers."
+        />
+      </figure>
+    </section>
+
+    <section class="split" id="chat">
+      <div>
+        <p class="eyebrow">AI Chat</p>
+        <h2>Which outfit works better?</h2>
+        <p>Pick two photos and tell Chat where you’re going.</p>
+        <p>
+          For a team lunch and a gallery visit, Chat picks the denim jacket and
+          black dress.
+        </p>
+      </div>
+      <div class="choices">
+        <figure>
+          <img
+            width="768"
+            height="1024"
+            src="/media/lookleaf/blazer.jpg"
+            alt="Black blazer with tan trousers."
+          />
+          <figcaption>Blazer</figcaption>
+        </figure>
+        <figure>
+          <img
+            width="768"
+            height="1024"
+            src="/media/lookleaf/dress.jpg"
+            alt="Denim jacket over a black dress with white sneakers."
+          />
+          <figcaption>Denim jacket</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="split" id="pictures">
+      <div>
+        <p class="eyebrow">Try on</p>
+        <h2>Swap jeans for a skirt.</h2>
+        <p>
+          Tell Chat what to change in your photo. Here, it replaced the jeans
+          with a green pleated skirt.
+        </p>
+        <p class="guide">
+          AI can change your face or body. The preview can’t predict fit.
+        </p>
+      </div>
+      <div class="pair">
+        <figure>
+          <img
+            width="768"
+            height="1024"
+            src="/media/lookleaf/jeans.jpg"
+            alt="A white T-shirt and blue jeans."
+          />
+          <figcaption>Original</figcaption>
+        </figure>
+        <figure>
+          <img
+            width="768"
+            height="1024"
+            src="/media/lookleaf/skirt.jpg"
+            alt="The same outfit with a dark green pleated skirt."
+          />
+          <figcaption>AI preview</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="split" id="patterns">
+      <div>
+        <p class="eyebrow">Trends</p>
+        <h2>Choose what to track.</h2>
+        <p>
+          Open <strong>Journal → Trends → Add a trend</strong>. Name your scale.
+          You can define what 1 and 5 mean.
+        </p>
+        <p>Rate each outfit yourself or ask AI. You can edit any rating.</p>
+      </div>
+      <figure class="screen">
+        <img
+          width="756"
+          height="1296"
+          src="/media/lookleaf/custom-hd.jpg"
+          alt="Lookleaf’s New trend form. For Prints, 1 means solid colors and 5 means head-to-toe prints."
+        />
+      </figure>
+    </section>
+
+    <section id="privacy">
+      <p class="eyebrow">Privacy &amp; sync</p>
+      <h2>Where do your photos go?</h2>
+      <div class="protections">
+        <div>
+          <h3>On your device</h3>
+          <p>
+            Your password protects your journal. We can’t reset it. Back up
+            before clearing browser data.
+          </p>
+        </div>
+        <div>
+          <h3>Google Drive</h3>
+          <p>
+            Sync is optional. Notes and chats stay encrypted. You can encrypt
+            photos too.
+          </p>
+        </div>
+        <div>
+          <h3>OpenAI</h3>
+          <p>
+            Chat sends the looks you select, including dates and notes. Trends
+            sends photos as saved for AI ratings, including visible faces.
+          </p>
+        </div>
+      </div>
+      <a
+        target="_blank"
+        rel="noopener noreferrer"
+        href="https://lookleaf.weopendoers.org/privacy"
+      >
+        Privacy details ↗
+      </a>
+    </section>
+
+    <section class="split" id="cost">
+      <div>
+        <p class="eyebrow">AI costs</p>
+        <h2>Free journal. Optional AI.</h2>
+        <p>
+          AI uses your OpenAI API key. Lookleaf estimates the cost before you
+          send. OpenAI bills you directly.
+        </p>
+      </div>
+      <div>
+        <table>
+          <caption>Estimated costs from our tests</caption>
+          <thead>
+            <tr>
+              <th scope="col">Task</th>
+              <th scope="col">Estimated total</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">149 questions</th>
+              <td>$0.34</td>
+            </tr>
+            <tr>
+              <th scope="row">1,716 ratings</th>
+              <td>$1.70</td>
+            </tr>
+            <tr>
+              <th scope="row">9 demo pictures</th>
+              <td>$0.48</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="guide">
+          <a
+            target="_blank"
+            rel="noopener noreferrer"
+            href="https://github.com/weopendoers/lookleaf/blob/c90aab0f20f26eabaa13377bfc039a86cd7b03ba/docs/ai-costs.md"
+          >
+            December 2026 tests
+          </a>{" "}
+          in USD. Actual costs vary.
+        </p>
+      </div>
+    </section>
+
+    <section class="try">
+      <h2>Try Lookleaf.</h2>
+      <a target="_blank" rel="noopener noreferrer" href={lookleafApp}>
+        Open Lookleaf ↗
+      </a>{" "}
+      and choose <strong>Try the demo</strong>.
+      <span>12 outfits. No account or API key needed.</span>
+      <span class="credits">
+        The Lookleaf demo uses AI-generated photos of a fictional adult.
+      </span>
+    </section>
+  </article>
+</Base>
+<script>
+  import "../../lookleaf.js";
+</script>
+
+<style is:global>
+  /* Lookleaf's editorial typography and paper, confined to this article. */
+  @font-face {
+    font-family: "Bodoni Moda";
+    src: url("/media/lookleaf/bodoni-moda.woff2") format("woff2");
+    font-display: swap;
+  }
+  body:has(.lookbook) {
+    --paper: #fff;
+  }
+  .launch.lookbook {
+    --display: "Bodoni Moda", Didot, Georgia, serif;
+    --ink: #0e1412;
+    --green: #005d66;
+    --muted: #55605c;
+    --line: #d6ddd9;
+    --radius: 0;
+    --gap: clamp(2.6rem, 5.1vw, 4.5rem);
+    --gutter: clamp(2.25rem, 5.4vw, 4.75rem);
+    --photo-gap: clamp(0.85rem, 1.7vw, 1.5rem);
+    width: min(100% - clamp(2.25rem, 8vw, 6rem), 68rem);
+    max-width: none;
+    padding-inline: 0;
+    color: var(--ink);
+    counter-reset: chapter;
+    padding-top: clamp(2rem, 3.4vw, 3.25rem);
+  }
+
+  .lookbook {
+    padding-bottom: var(--gap);
+    font-size: clamp(1.045rem, 1.4vw, 1.17rem);
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+  .lookbook a {
+    font-weight: 650;
+  }
+  .lookbook .byline a {
+    text-decoration: none;
+  }
+  .lookbook .byline a:hover {
+    text-decoration: underline;
+  }
+  .lookbook figure {
+    margin: 0;
+  }
+  .lookbook img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .lookbook .chapters {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    border-block: var(--rule);
+    text-align: center;
+    padding-block: 0.5rem;
+  }
+  .lookbook .chapters a {
+    padding: 0.75rem 0;
+    font-size: clamp(0.85rem, 1.5vw, 1rem);
+  }
+  .lookbook section {
+    margin-top: var(--gap);
+    scroll-margin-block-start: 2rem;
+  }
+  .lookbook .eyebrow {
+    margin-block-end: 1.05rem;
+  }
+  .lookbook h3 {
+    font-size: clamp(1.3rem, 2vw, 1.54rem);
+    line-height: 1.18;
+    letter-spacing: -0.038em;
+    margin: 0 0 0.45em;
+    font-weight: 660;
+  }
+  .lookbook .split p:last-child,
+  .lookbook .protections p {
+    margin-bottom: 0;
+  }
+  .lookbook #privacy,
+  .lookbook .try {
+    text-align: center;
+  }
+  .lookbook .guide,
+  .lookbook .try span {
+    display: block;
+    color: var(--muted);
+    font-size: 0.96rem;
+    margin: 1.2rem 0 0;
+  }
+  .lookbook .protections {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(1.25rem, 3vw, 2.9rem);
+    margin: 2.5rem 0 2rem;
+    text-align: left;
+    font-size: 1.04rem;
+  }
+  .lookbook .protections div {
+    border-top: 1px solid var(--line);
+    padding-top: 1.5rem;
+  }
+  .lookbook #privacy a {
+    font-size: 1rem;
+  }
+  .lookbook table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: clamp(0.875rem, 1.32vw, 1.05rem);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+  .lookbook caption {
+    text-align: left;
+    font-size: 1.15rem;
+    font-weight: 650;
+    margin-bottom: 0.65rem;
+  }
+  .lookbook th,
+  .lookbook td {
+    padding: 0.7em 0.35em;
+    border-bottom: var(--rule);
+  }
+  .lookbook th:first-child {
+    padding-left: 0;
+    text-align: left;
+    font-weight: 550;
+  }
+  .lookbook td {
+    white-space: nowrap;
+  }
+  @media (max-width: 56rem) {
+    .lookbook .protections {
+      grid-template-columns: 1fr;
+      gap: 1.4rem;
+      margin: 1.6rem 0;
+    }
+  }
+  @media (max-width: 48rem) {
+    .lookbook .split,
+    .lookbook #privacy {
+      max-width: 34rem;
+      margin-inline: auto;
+    }
+    .lookbook .chapters a {
+      font-size: clamp(0.76rem, 3.4vw, 0.95rem);
+    }
+  }
+  .lookbook .headline {
+    text-align: left;
+  }
+  .lookbook .headline .byline,
+  .lookbook .eyebrow {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-size: 0.76rem;
+    letter-spacing: 0.115em;
+    font-weight: 600;
+    gap: 0.9rem;
+  }
+  .lookbook .headline .byline {
+    flex-wrap: wrap;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 0;
+  }
+  .lookbook .byline span[aria-hidden] {
+    font-weight: 400;
+    color: var(--edge, #707b77);
+  }
+  .lookbook .byline time {
+    margin-left: auto;
+    text-transform: none;
+    letter-spacing: 0;
+    font-weight: 450;
+  }
+  .lookbook .masthead {
+    display: grid;
+    justify-items: center;
+    padding-block: clamp(2.7rem, 5vw, 4.5rem);
+    text-align: center;
+  }
+  .lookbook .masthead .logo {
+    width: clamp(5.6rem, 10vw, 8rem);
+    height: auto;
+    margin: 0 0 1.25rem;
+  }
+  .lookbook h1,
+  .lookbook h2 {
+    font-family: var(--display);
+    font-weight: 400;
+    letter-spacing: -0.042em;
+    line-height: 1.12;
+    color: var(--ink);
+  }
+  .lookbook .masthead h1 {
+    font-size: clamp(3.3rem, 7vw, 5.5rem);
+    letter-spacing: -0.045em;
+    margin: 0;
+  }
+  .lookbook .deck {
+    color: var(--muted);
+    font-size: clamp(1.05rem, 1.7vw, 1.38rem);
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: -0.015em;
+    margin: 1rem 0 0;
+    text-wrap: balance;
+  }
+  .lookbook .chapters {
+    margin-top: 0;
+  }
+  .lookbook .chapters a,
+  .lookbook .byline a {
+    color: var(--ink);
+  }
+  .lookbook .chapters a:hover,
+  .lookbook .byline a:hover {
+    color: var(--green);
+  }
+  .lookbook .eyebrow::before {
+    color: var(--ink);
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: 1.05rem;
+    letter-spacing: 0;
+    font-variant-numeric: lining-nums;
+  }
+  .lookbook section:not(.try) {
+    counter-increment: chapter;
+  }
+  .lookbook .eyebrow::before {
+    content: counter(chapter, decimal-leading-zero);
+    border-right: 1px solid var(--line);
+    padding-right: 1rem;
+  }
+
+  .lookbook h2 {
+    font-size: clamp(2.05rem, 3.65vw, 3.12rem);
+    margin-bottom: 0.5em;
+    text-wrap: balance;
+    line-height: 1.15;
+  }
+  .lookbook .split p + p {
+    margin-top: 1rem;
+  }
+  .lookbook .split h2 {
+    max-width: 14ch;
+  }
+  .lookbook .split,
+  .lookbook #chat {
+    gap: var(--gutter);
+  }
+  .lookbook #chat,
+  .lookbook #pictures,
+  .lookbook #patterns,
+  .lookbook #cost,
+  .lookbook .try {
+    padding: var(--gap) 0 0;
+    border-top: 1px solid var(--line);
+    background: transparent;
+    margin-top: var(--gap);
+  }
+  .lookbook #patterns {
+    text-align: left;
+  }
+  .launch.lookbook #patterns h2 {
+    margin-bottom: 0.5em;
+  }
+  .lookbook .spread,
+  .lookbook .choices,
+  .lookbook .pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: var(--photo-gap);
+    width: 100%;
+    margin: 0 auto;
+  }
+  .lookbook .spread {
+    grid-template-columns: 7fr 9fr;
+    max-width: calc(682px + var(--photo-gap));
+  }
+  .lookbook .calendar {
+    aspect-ratio: 7/12;
+    object-fit: cover;
+    object-position: top;
+    outline: 1px solid var(--line);
+    outline-offset: -1px;
+  }
+  .lookbook blockquote {
+    margin: 1.75rem 0 0;
+    padding-left: 1.05rem;
+    border-left: 2px solid var(--line);
+  }
+  .lookbook blockquote p {
+    margin: 0 0 0.55rem;
+    color: var(--ink);
+    font: 400 clamp(1.2rem, 1.9vw, 1.45rem)/1.38 var(--display);
+    letter-spacing: -0.02em;
+    max-width: 22rem;
+    text-wrap: balance;
+  }
+  .lookbook cite,
+  .lookbook figcaption {
+    color: var(--muted);
+    font-size: 0.88rem;
+    font-style: normal;
+  }
+  .lookbook figcaption {
+    margin: 0.65rem 0 0;
+    line-height: 1.4;
+    text-align: center;
+  }
+  .lookbook .screen {
+    padding: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+  }
+  .lookbook .screen img {
+    max-width: 314px;
+    outline: 1px solid var(--line);
+  }
+  .lookbook .try .credits {
+    font-size: 0.83rem;
+    margin-top: 2rem;
+  }
+  .lookbook #privacy {
+    background: transparent;
+    padding: var(--gap) 0 0;
+    border-top: 1px solid var(--line);
+    margin-top: var(--gap);
+  }
+  .lookbook #privacy .eyebrow {
+    justify-content: center;
+  }
+  .lookbook .try h2 {
+    color: var(--ink);
+    max-width: none;
+  }
+  .lookbook img[data-zoom] {
+    cursor: zoom-in;
+  }
+  .lookbook img[data-zoom]:focus-visible {
+    outline: 3px solid var(--green);
+    outline-offset: 3px;
+  }
+  .lookleaf-view {
+    border: 0;
+    padding: 0;
+    background: transparent;
+    width: 100vw;
+    max-width: 100vw;
+    max-height: 100dvh;
+    height: 100dvh;
+    margin: 0;
+  }
+  .lookleaf-view[open] {
+    display: grid;
+    place-items: center;
+    cursor: zoom-out;
+  }
+  .lookleaf-view::backdrop {
+    background: rgb(11 21 19 / 90%);
+  }
+  .lookleaf-view img {
+    width: auto;
+    max-width: 96vw;
+    height: auto;
+    max-height: calc(100dvh - 6rem);
+    object-fit: contain;
+  }
+  .lookleaf-view button {
+    position: absolute;
+    right: 1rem;
+    top: 0.5rem;
+    background: white;
+    color: #16251f;
+    font: 500 1rem/1.2 system-ui;
+    border: none;
+    border-radius: 0;
+    padding: 0.7rem 1.25rem;
+    min-height: 44px;
+    cursor: pointer;
+  }
+  html:has(.lookleaf-view[open]) {
+    overflow: hidden;
+  }
+  @media (min-width: 48.01rem) {
+    .lookbook .split,
+    .lookbook #pictures {
+      grid-template-columns: minmax(0, 36fr) minmax(0, 64fr);
+    }
+    .lookbook #patterns {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+    .lookbook #chat {
+      grid-template-columns: minmax(0, 64fr) minmax(0, 36fr);
+    }
+    .lookbook #chat .choices,
+    .lookbook #patterns .screen {
+      order: -1;
+    }
+  }
+  @media (max-width: 48rem) {
+    .lookbook .headline .byline {
+      gap: 0.54rem;
+      font-size: clamp(0.59rem, 2.6vw, 0.71rem);
+      letter-spacing: 0.055em;
+    }
+    .lookbook .split h2 {
+      max-width: none;
+    }
+    .lookbook .split,
+    .lookbook #chat,
+    .lookbook #pictures {
+      max-width: 38rem;
+    }
+    .lookbook .chapters {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      text-align: center;
+      gap: 0.35rem;
+    }
+    .lookbook .chapters a {
+      padding: 0.65rem 0;
+    }
+    .lookbook .try a {
+      display: inline;
+    }
+    .lookbook figcaption {
+      font-size: 0.84rem;
+    }
+    .lookbook #chat > div:first-child {
+      padding: 0;
+    }
+    .lookbook blockquote {
+      margin-top: 1.25rem;
+    }
+    .lookbook .split,
+    .lookbook #chat {
+      gap: 2rem;
+    }
+  }
+</style>

@@ -1,8 +1,19 @@
 import { everydayAIName } from "./site";
 
+export const lookleafPath = "/everyday-ai/lookleaf/";
+export const lookleafDate = new Date("2027-01-01T20:45:00Z");
+export const lookleafTopic = "Lifestyle · Fashion";
+export const lookleafSubtitle = "Remember what you wore";
+export const lookleafApp = "https://lookleaf.weopendoers.org/";
+export const lookleafCover = {
+  src: "/media/lookleaf/cover.svg",
+  alt: "The Lookleaf logo on a soft green and cream background.",
+  width: 1600,
+  height: 900,
+};
 export const speakingPath = "/everyday-ai/meet-speakrally/";
 export const speakingApp = "https://speakrally.weopendoers.org/";
-export const speakingDate = new Date("2027-01-01T20:45:00Z");
+export const speakingDate = new Date("2026-12-24T20:45:00Z");
 export const speakingSubtitle = "Get ready for your speaking test";
 export const speakingTopic = "Education · Language learning";
 export const nutritionTopic = "Health · Food & Nutrition";
@@ -17,6 +28,12 @@ export const featurePages = {
   "/everyday-ai/": {
     title: everydayAIName,
     summary: "Explore practical ways to use AI in everyday life.",
+    section: everydayAIName,
+  },
+  [lookleafPath]: {
+    title: "Lookleaf: " + lookleafSubtitle,
+    summary:
+      "Keep a private outfit journal. Find past looks by date, compare outfits with AI and track trends you define.",
     section: everydayAIName,
   },
   [speakingPath]: {

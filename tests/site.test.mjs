@@ -702,13 +702,17 @@ test("the homepage links the two covers directly to their launch articles", () =
   )[1];
   assert.equal((band.match(/EverydayAI/g) || []).length, 1);
   assert.doesNotMatch(band, /Open Menumoir|Open SpeakRally|Read the article/);
+  assert.match(band, />Free speaking test practice</);
+  assert.match(band, />Your private food journal</);
+  assert.doesNotMatch(band, /Education ·|Health ·/);
   for (const path of [menumoir, speaking]) {
     assert.equal(band.split('href="' + path + '"').length, 2);
   }
   for (const path of ["/blogs/", "/everyday-ai/"]) {
     const text = decodeHtml(pages.get(path));
-    assert.ok(text.includes("EverydayAI · Education · Language learning"));
-    assert.ok(text.includes("EverydayAI · Health · Food & Nutrition"));
+    assert.ok(text.includes("Education · Language learning"));
+    assert.ok(text.includes("Health · Food & Nutrition"));
+    assert.doesNotMatch(text, /EverydayAI · (Education|Health) ·/);
   }
   const daily = pages.get("/everyday-ai/");
   assert.doesNotMatch(daily, /<dt[^>]*>(Ask|Do|Check)<\/dt>/);

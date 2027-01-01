@@ -2,13 +2,7 @@
 import Base from "../layouts/Base.astro";
 import NutritionCover from "../components/NutritionCover.astro";
 import SpeakingCover from "../components/SpeakingCover.astro";
-import {
-  featurePages,
-  speakingPath,
-  speakingTopic,
-  nutritionPath,
-  nutritionTopic,
-} from "../everyday";
+import { featurePages, speakingPath, nutritionPath } from "../everyday";
 import HolidayGreeting from "../components/HolidayGreeting.astro";
 import Lift from "../components/Lift.astro";
 import { campaign } from "../campaign";
@@ -17,13 +11,13 @@ const tools = [
   {
     id: "speakrally",
     path: speakingPath,
-    topic: speakingTopic,
+    label: "Free speaking test practice",
     Cover: SpeakingCover,
   },
   {
     id: "menumoir",
     path: nutritionPath,
-    topic: nutritionTopic,
+    label: "Your private food journal",
     Cover: NutritionCover,
   },
 ] as const;
@@ -81,18 +75,18 @@ const intro =
         Explore EverydayAI <span aria-hidden="true">→</span>
       </a>
     </div>
-    {tools.map(({ id, path, topic, Cover }) => (
+    {tools.map(({ id, path, label, Cover }) => (
       <a
         class="home-product"
         id={id}
         href={path}
-        aria-label={`${featurePages[path].title} · ${topic}`}
+        aria-label={`${featurePages[path].title} · ${label}`}
       >
         <span class="tool-art">
           <Cover />
         </span>
         <span class="topic">
-          <span>{topic}</span>
+          <span>{label}</span>
           <svg
             viewBox="0 0 24 24"
             width="20"

@@ -22,6 +22,7 @@ const {
   type = "website",
   noindex = false,
 } = Astro.props;
+const year = new Date().getUTCFullYear();
 const home = Astro.url.pathname === "/";
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const imageURL =
@@ -164,7 +165,9 @@ const structuredData = {
     </main>
     <footer class="site-footer">
       <div class="wrap">
-        <div class="foot">
+        <div
+          class:list={["foot", { "home-foot": home && site.founder.approved }]}
+        >
           <div class="foot-brand">
             <a class="wordmark" href="/">
               <img src="/brand/icon.svg" alt="" width="35" height="24" />
@@ -193,9 +196,20 @@ const structuredData = {
               </a>
             ))}
           </nav>
+          {home && site.founder.approved && (
+            <section class="byline" aria-labelledby="founder">
+              <img {...site.founder.portrait} loading="lazy" decoding="async" />
+              <h2 id="founder">{site.founder.name}</h2>
+              <a class="textlink" href="/about/#founder">
+                Meet the founder →
+              </a>
+            </section>
+          )}
         </div>
         <div class="foot-legal">
-          <p>© {new Date().getUTCFullYear()} OpenDoers</p>
+          <p>
+            © 2026–<span id="copyright-year">{year}</span> OpenDoers
+          </p>
           <nav aria-label="Site information">
             <a href="/privacy/">Privacy</a>
             <a href="/brand-usage/">Brand Usage</a>
@@ -205,6 +219,14 @@ const structuredData = {
     </footer>
     <script>
       import { createCounts } from "../counts.mjs";
+      function updateCopyright() {
+        const end = document.getElementById("copyright-year");
+        const year = new Date().getUTCFullYear();
+        if (end && year > Number(end.textContent))
+          end.textContent = String(year);
+      }
+      updateCopyright();
+      window.addEventListener("pageshow", updateCopyright);
       if (import.meta.env.PUBLIC_USAGE_COUNTS === "yes") {
         let changed = () => {};
         const counts = createCounts({

@@ -6,6 +6,7 @@ import { resolve } from "node:path";
 
 const root = resolve("dist");
 const origin = "https://weopendoers.org";
+const speaking = "/everyday-ai/meet-speakrally/";
 const menumoir = "/everyday-ai/meet-menumoir/";
 const sample = "https://menumoir.weopendoers.org/demo";
 function staticFile(pathname) {
@@ -35,6 +36,7 @@ const primaryPages = [
   "/brand-usage/",
   "/everyday-ai/",
   menumoir,
+  speaking,
   "/discovery/",
   "/starter-kit/",
 ];
@@ -98,7 +100,7 @@ test("header search indexes public content without a search landing page", async
   );
   assert.match(
     entries.find((item) => item.url === "/everyday-ai/").text,
-    /peanut butter/,
+    /SpeakRally.*Menumoir/,
   );
   assert.doesNotMatch(
     JSON.stringify(entries),
@@ -283,7 +285,7 @@ test("the sitemap and RSS feed match the published routes and the error page is 
   );
   assert.deepEqual(
     items.sort(),
-    [...blogsRoutes, menumoir].map((route) => origin + route).sort(),
+    [...blogsRoutes, menumoir, speaking].map((route) => origin + route).sort(),
   );
   assert.match(
     pages.get("/blogs/"),
@@ -428,7 +430,7 @@ test("Blogs links to the article without product actions", () => {
 });
 
 test("Menumoir leads with the app and keeps the sample in the article", () => {
-  for (const route of ["/", "/everyday-ai/", menumoir]) {
+  for (const route of ["/everyday-ai/", menumoir]) {
     const page = pages.get(route);
     const primary = page.indexOf('href="https://menumoir.weopendoers.org/"');
     assert.ok(primary >= 0, route);
@@ -442,7 +444,7 @@ test("Menumoir leads with the app and keeps the sample in the article", () => {
         .filter((link) => link.includes(`href="${menumoir}"`));
       assert.equal(links.length, 2, route);
       assert.ok(primary < page.indexOf(links[0]), route);
-      assert.match(links[0], /Meet Menumoir/);
+      assert.match(links[0], /Read the article/);
       assert.match(links[1], /class="product-cover"/);
       assert.match(links[1], /preview\.webp/);
       for (const link of links) assert.doesNotMatch(link, /target="_blank"/);
@@ -476,12 +478,10 @@ test("the launch story uses stills and links to the guest journal", async () => 
   assert.match(story, /Yummary/);
   assert.match(story, /New chats start with no journal data/);
   assert.match(story, /Automatic AI reports require separate approval/);
-  for (const url of ["/", "/everyday-ai/"]) {
-    assert.match(
-      pages.get(url),
-      /<p class="(?:lead|deck)"[^>]*>Your meals\. Your data\. Your rules\.<\/p>/,
-    );
-  }
+  assert.match(
+    pages.get("/everyday-ai/"),
+    /<p class="(?:lead|deck)"[^>]*>Your meals\. Your data\. Your rules\.<\/p>/,
+  );
   assert.match(story, /<h2[^>]*>Your meals\. Your data\. Your rules\.<\/h2>/);
   assert.match(story, /A lifetime of meals, one day at a time/);
   assert.match(story, /Privacy Center/);
@@ -581,11 +581,9 @@ test("Menumoir uses high-resolution media for both layouts", async () => {
 
 test("Menumoir keeps the complete by OpenDoers artwork", async () => {
   const logo = "/media/menumoir/menumoir-header.svg";
-  for (const route of ["/", "/everyday-ai/"]) {
-    const html = pages.get(route);
-    assert.ok(html.includes('src="' + logo + '"'));
-    assert.ok(html.includes('alt="Menumoir by OpenDoers"'));
-  }
+  const html = pages.get("/everyday-ai/");
+  assert.ok(html.includes('src="' + logo + '"'));
+  assert.ok(html.includes('alt="Menumoir by OpenDoers"'));
   assert.match(
     await readFile(staticFile(logo), "utf8"),
     /<title>Menumoir by OpenDoers<\/title>/,
@@ -693,4 +691,61 @@ test("only the current Menumoir story and sharing card are published", async () 
       .includes(`property="og:image" content="${origin}${card}"`),
   );
   await access(resolve(root, "." + card));
+});
+
+test("the homepage links the two covers directly to their launch articles", () => {
+  const home = pages.get("/");
+  assert.match(home, /Discover what AI can do for your everyday life/);
+  assert.match(home, /<footer[^>]*>[\s\S]*?id="founder"/);
+  const band = home.match(
+    /<section class="demo-band wrap"[^>]*>([\s\S]*?)<\/section>/,
+  )[1];
+  assert.equal((band.match(/EverydayAI/g) || []).length, 1);
+  assert.doesNotMatch(band, /Open Menumoir|Open SpeakRally|Read the article/);
+  for (const path of [menumoir, speaking]) {
+    assert.equal(band.split('href="' + path + '"').length, 2);
+  }
+  for (const path of ["/blogs/", "/everyday-ai/"]) {
+    const text = decodeHtml(pages.get(path));
+    assert.ok(text.includes("EverydayAI · Education · Language learning"));
+    assert.ok(text.includes("EverydayAI · Health · Food & Nutrition"));
+  }
+  const daily = pages.get("/everyday-ai/");
+  assert.doesNotMatch(daily, /<dt[^>]*>(Ask|Do|Check)<\/dt>/);
+  assert.equal((daily.match(/>\s*Read the article\s*<span/g) || []).length, 2);
+});
+test("SpeakRally shares an animated cover and a reduced-motion alternative", async () => {
+  for (const route of ["/", "/blogs/", "/everyday-ai/", speaking]) {
+    const page = pages.get(route);
+    assert.match(page, /prefers-reduced-motion: reduce/);
+    assert.match(page, /speakrally\/motion\.svg/);
+    assert.match(page, /speakrally\/cover\.svg/);
+    assert.doesNotMatch(page, /Draft preview|AI.generated voice/i);
+  }
+  const title = "SpeakRally: Get ready for your speaking test";
+  assert.ok(pages.get("/blogs/").includes(title));
+  const article = pages.get(speaking);
+  assert.ok(article.includes(title));
+  assert.match(article, /question\.wav/);
+  assert.match(article, /id="reviews"/);
+  const motion = await readFile(
+    staticFile("/media/speakrally/motion.svg"),
+    "utf8",
+  );
+  assert.match(motion, /repeatCount="indefinite"/);
+  assert.doesNotMatch(motion, /<script|<foreignObject/);
+});
+test("all pages have the publication year and an updatable current year", async () => {
+  for (const html of [
+    ...pages.values(),
+    await readFile(resolve(root, "404.html"), "utf8"),
+  ]) {
+    assert.ok(
+      html.includes(
+        '© 2026–<span id="copyright-year">' +
+          new Date().getUTCFullYear() +
+          "</span> OpenDoers",
+      ),
+    );
+  }
 });

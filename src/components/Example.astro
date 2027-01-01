@@ -1,14 +1,18 @@
 ---
 import MenumoirActions from "./MenumoirActions.astro";
-import ProductCover from "./ProductCover.astro";
-import { menumoirPromise, nutritionMedia, nutritionPath } from "../everyday";
-const { detailed = false } = Astro.props;
+import NutritionCover from "./NutritionCover.astro";
+import {
+  menumoirPromise,
+  nutritionMedia,
+  nutritionPath,
+  nutritionTopic,
+} from "../everyday";
 ---
 
 <section class="example wrap">
   <div class="split">
     <div>
-      <p class="eyebrow">EverydayAI · Food &amp; Nutrition</p>
+      <p class="eyebrow">EverydayAI · {nutritionTopic}</p>
       <h2>
         <img
           src={nutritionMedia + "/menumoir-header.svg"}
@@ -25,39 +29,14 @@ const { detailed = false } = Astro.props;
       </p>
       <MenumoirActions />
     </div>
-    <a class="cover-link" href={nutritionPath} aria-label="Read Meet Menumoir">
-      <ProductCover>
-        <img
-          src={nutritionMedia + "/preview.webp?v=9841f058"}
-          width="1440"
-          height="810"
-          alt="Menumoir by OpenDoers showing a meal overview on desktop and 30-day fiber trends on mobile."
-        />
-      </ProductCover>
+    <a
+      class="cover-link"
+      href={nutritionPath}
+      aria-label="Read the Menumoir article"
+    >
+      <NutritionCover />
     </a>
   </div>
-  {detailed && (
-    <dl>
-      <div>
-        <dt>Ask</dt>
-        <dd>How much fiber is in an apple with peanut butter?</dd>
-      </div>
-      <div>
-        <dt>Do</dt>
-        <dd>
-          Add a photo and a portion note. Select Analyze to request an estimate
-          from your AI provider.
-        </dd>
-      </div>
-      <div>
-        <dt>Check</dt>
-        <dd>
-          Compare the serving size with the jar label. Adjust the estimate
-          before saving.
-        </dd>
-      </div>
-    </dl>
-  )}
 </section>
 <style>
   .cover-link {
@@ -84,42 +63,9 @@ const { detailed = false } = Astro.props;
     font-weight: 610;
     color: var(--ink);
   }
-  dl {
-    border-radius: var(--radius);
-  }
-  dl {
-    --angle: 105deg;
-    background: linear-gradient(var(--angle), #d6ebe7, #e4f0e9 52%, #ecf2db);
-    color: var(--ink);
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    padding: clamp(1.5rem, 3vw, 3rem);
-    gap: 2rem;
-    margin: 0 0 var(--space);
-  }
-  dt {
-    font-weight: 660;
-    color: var(--green);
-    font-size: 1.45rem;
-    line-height: 1.2;
-  }
-  @media (min-width: 48.01rem) {
-    dl > div + div {
-      border-left: 1px solid #17664233;
-      padding-left: clamp(1.25rem, 2.5vw, 2rem);
-    }
-  }
-  dd {
-    margin: 0.75rem 0 0;
-  }
   @media (max-width: 48rem) {
-    .split,
-    dl {
+    .split {
       grid-template-columns: 1fr;
-    }
-    dl {
-      --angle: 165deg;
-      gap: 1.3rem;
     }
   }
 </style>

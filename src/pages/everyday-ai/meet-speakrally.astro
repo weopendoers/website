@@ -1,0 +1,960 @@
+---
+import Base from "../../layouts/Base.astro";
+import SpeakingCover from "../../components/SpeakingCover.astro";
+import {
+  featurePages,
+  speakingPath,
+  speakingDate,
+  speakingSubtitle,
+  speakingApp,
+} from "../../everyday";
+import { externalLinkAttributes } from "../../links.mjs";
+const page = featurePages[speakingPath];
+// Precomputed waveform heights for the local interview question.
+const waveform = [
+  58.39948627553322, 49.7157333542702, 28.85974286799682, 31.73612959415771,
+  56.57798638221654, 69.46745795126088, 42.123838801924045, 44.1126506346315,
+  37.478871905482634, 12.528788125129157, 37.163629547953676,
+  53.208520128415316, 50.81656538736765, 27.876966459309973, 11.695156458837184,
+  52.148721179058555, 59.978895524160926, 41.79804496573674, 12.314060312595924,
+  46.884946201149326, 45.17895738201369, 28.625801162038062, 17.523271573381518,
+  52.80059878839369, 35.75403139327537, 14.703893239205044, 37.4741060961625,
+  42.889319417081516, 29.544684867656315, 20.16942728777161, 9.651716599215304,
+  4.323370885080969, 4.144022934012234, 3.5374616503143397, 23.99401252920917,
+  65.0363826179894, 50.598877781337784, 19.394462275255634, 44.21118327718898,
+  76.12948225716475, 61.08266803856534, 16.341384870345045, 69.38997970384983,
+  65.9103605332911, 76.43034820609995, 77.4166339717408, 40.04799597399131,
+  49.221875203919424, 29.581092039059786, 17.59459328083466, 7.76364073886857,
+  4.017450924236305, 4.008387556850719, 3.9607214798152883, 3.9570805782309497,
+  3.911179254959772, 4.039910693545475, 59.24061875638537, 42.698795738653814,
+  70.12935433802191, 50.128134860802426, 77.6, 42.764534313720134,
+  7.901586563439208, 6.731426060921052, 3.9745945066277093, 3.996515971108259,
+  4.01967051678124, 4.362056642611615, 51.18067607365376, 71.65240373897389,
+  43.654882457859536, 56.928827763564186, 64.68892064518332, 61.630037878399655,
+  64.9677178135124, 53.555714226475594, 63.785374080959855, 40.35830565481506,
+  68.8794050992936, 49.917954533615664, 36.44247868097173, 16.58177225106165,
+  5.412228870963321, 4.1802437410550715, 4.217821603520639, 4.454618851743014,
+  4.365821830294712,
+];
+---
+
+<Base
+  title={page.title}
+  description={page.summary}
+  type="article"
+  imageAlt="SpeakRally by OpenDoers. A purple and teal logo between two sound waves."
+>
+  <article class="rally wrap">
+    <header class="headline">
+      <div>
+        <p class="byline">
+          <svg
+            width="28"
+            height="23"
+            viewBox="0 0 28 23"
+            aria-hidden="true"
+            fill="none"
+            stroke-width="3"
+            stroke-linecap="round"
+          >
+            <path stroke="#6b35b7" d="M2 10v3m5-7v11m5-15v19" />
+            <path stroke="#00756b" d="M17 7v9m5-12v15m5-10v5" />
+          </svg>
+          <a href="/everyday-ai/">EverydayAI</a>
+          <span aria-hidden="true">/</span>{" "}
+          <time datetime={speakingDate.toISOString()}>
+            {speakingDate.toLocaleDateString("en-US", {
+              dateStyle: "long",
+              timeZone: "UTC",
+            })}
+          </time>
+        </p>
+        <h1>SpeakRally</h1>
+        <p class="deck">{speakingSubtitle}</p>
+        <p class="intro">{page.summary}</p>
+        <a
+          class="start"
+          href={speakingApp}
+          {...externalLinkAttributes(speakingApp)}
+        >
+          Try SpeakRally <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <figure class="cover">
+        <SpeakingCover />
+      </figure>
+    </header>
+
+    <nav class="chapters" aria-label="In this article">
+      <a href="#practice">Practice</a>
+      <a href="#listen">Listen</a>
+      <a href="#compare">Compare</a>
+      <a href="#feedback">Feedback</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#cost">Cost</a>
+    </nav>
+
+    <figure id="practice">
+      <div class="frame">
+        <picture>
+          <source
+            media="(max-width: 42rem)"
+            srcset="/media/speakrally/practice-mobile.jpg"
+            width="390"
+            height="957"
+          />
+          <img
+            src="/media/speakrally/practice.jpg"
+            width="1280"
+            height="770"
+            alt="SpeakRally practice screen with quick practice, task selection and timed TOEFL iBT and CELPIP-General mock tests."
+          />
+        </picture>
+      </div>
+      <figcaption>Practice one task or take a timed mock test.</figcaption>
+    </figure>
+
+    <section class="split" id="listen">
+      <div>
+        <p class="eyebrow">Interview practice</p>
+        <h2>Listen and answer out loud</h2>
+        <p>Try this sample with your mic off.</p>
+        <div class="example">
+          <p class="question">
+            <span>Listen</span> Interview question
+          </p>
+          <audio
+            controls
+            preload="metadata"
+            aria-label="Practice interview question"
+            src="/media/speakrally/question.wav"
+          ></audio>
+          <div class="transport" hidden>
+            <button id="play" aria-label="Play question" type="button">
+              <svg
+                width="23"
+                height="23"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path class="play" d="M6 3L21 12 6 21Z" />
+                <path class="pause" d="M5 4h5v16H5zm9 0h5v16h-5z" />
+              </svg>
+            </button>
+            <div class="sound">
+              <svg
+                viewBox="0 0 440 80"
+                aria-hidden="true"
+                preserveAspectRatio="none"
+              >
+                <defs>
+                  <clipPath id="track">
+                    <rect id="elapsed" width="0" height="80" />
+                  </clipPath>
+                  <g id="bars">
+                    {waveform.map((height, i) => (
+                      <rect
+                        x={i * 5 + 1.2}
+                        y={(80 - height) / 2}
+                        width="2.6"
+                        height={height}
+                        rx="1.3"
+                      />
+                    ))}
+                  </g>
+                </defs>
+                <use href="#bars" fill="#b1a7cb" />
+                <use href="#bars" clip-path="url(#track)" fill="#54e2c5" />
+              </svg>
+              <input
+                type="range"
+                min="0"
+                max="7"
+                value="0"
+                step="0.1"
+                aria-label="Question playback position"
+              />
+            </div>
+            <span class="clock">0:07</span>
+          </div>
+          <details>
+            <summary>Read the question</summary>
+            <p>
+              Let’s start with a public place where you’ve spent time, like a
+              park or a library. What’s it like, and what do you usually do
+              there?
+            </p>
+          </details>
+        </div>
+      </div>
+      <figure class="replay">
+        <div class="frame">
+          <img
+            src="/media/speakrally/interview.jpg"
+            width="476"
+            height="392"
+            alt="SpeakRally interview screen after playback. Replay the question, read it or set up recording."
+          />
+        </div>
+        <figcaption>SpeakRally’s interview screen after playback.</figcaption>
+      </figure>
+    </section>
+
+    <section class="split" id="compare">
+      <div>
+        <p class="eyebrow">Sample answers</p>
+        <h2>Answer both parts</h2>
+        <details open>
+          <summary>
+            Take 1 <span>The place</span>
+          </summary>
+          <p>“There’s a park near my apartment with a small lake.”</p>
+        </details>
+        <details open>
+          <summary>
+            Take 2 <span>The place and the activity</span>
+          </summary>
+          <p>
+            “There’s a park near my apartment with a small lake.{" "}
+            <strong>I walk around it every Saturday.</strong>”
+          </p>
+        </details>
+        <p>
+          In SpeakRally, select <strong>Try again</strong> to record a second
+          answer, then <strong>Play both</strong> to compare.
+        </p>
+      </div>
+      <div class="example" id="retry">
+        <p class="question">Check your answer</p>
+        <fieldset>
+          <legend>Select what you mentioned.</legend>
+          <label>
+            <input type="checkbox" id="place" /> A detail about the place
+          </label>
+          <label>
+            <input type="checkbox" id="habit" /> Something I usually do there
+          </label>
+        </fieldset>
+        <output for="place habit" aria-live="polite">
+          Name a place you visit often.
+        </output>
+      </div>
+    </section>
+
+    <section class="split" id="feedback">
+      <div>
+        <p class="eyebrow">Listen and Repeat</p>
+        <h2>See which words match</h2>
+        <p>
+          SpeakRally counts words that match the original sentence in order. The
+          comparison runs in your browser.
+        </p>
+        <p>
+          Use <strong>Correct transcript</strong> to fix a transcription error
+          and recheck for free.
+        </p>
+      </div>
+      <div class="example wording">
+        <dl>
+          <dt>Target sentence</dt>
+          <dd>
+            Please do <mark>not</mark> park here.
+          </dd>
+          <dt>Transcript</dt>
+          <dd>Please do park here.</dd>
+        </dl>
+        <p class="match">4 of 5 words matched in order</p>
+        <p>Missing “not” reverses the meaning.</p>
+      </div>
+    </section>
+
+    <section id="privacy">
+      <p class="eyebrow">Privacy</p>
+      <h2>Recordings stay on your device by default</h2>
+      <div class="protections">
+        <div>
+          <h3>Local storage</h3>
+          <p>
+            Guest recordings stay in your browser profile. Anyone sharing it can
+            play them.
+          </p>
+        </div>
+        <div>
+          <h3>Encrypted backups</h3>
+          <p>
+            Save a password-protected file in{" "}
+            <strong>Storage &amp; backup</strong>. Deleting a session leaves
+            backups intact.
+          </p>
+        </div>
+        <div>
+          <h3>Optional AI feedback</h3>
+          <p>
+            Choose an answer and confirm before sending it to OpenAI. If a
+            transcript exists, the audio stays local.
+          </p>
+        </div>
+      </div>
+      <details>
+        <summary>Data sent for feedback</summary>
+        <p>
+          Your browser sends your API key and, if needed, the recording for
+          transcription. Interview reviews also include the transcript,
+          question, task details and time limit.
+        </p>
+      </details>
+    </section>
+
+    <section class="split" id="cost">
+      <div>
+        <p class="eyebrow">Cost</p>
+        <h2>Free practice. About 3¢ per AI review.</h2>
+        <p>
+          Recording, replay and mock tests are free during public testing.
+          Optional interview reviews quote your answer and suggest a change.
+        </p>
+        <p>
+          OpenAI bills your API account separately from ChatGPT. Costs vary by
+          answer length and current rates.
+        </p>
+      </div>
+      <div class="example estimate">
+        <p class="question">Cost for 10 answers</p>
+        <p class="base-cost">
+          Record, replay and retry <strong>$0.00</strong>
+        </p>
+        <label for="reviews">
+          Answers sent for AI feedback <strong id="count">1 of 10</strong>
+        </label>
+        <input type="range" id="reviews" min="0" max="10" value="1" step="1" />
+        <div class="total">
+          Estimated API cost{" "}
+          <output for="reviews" id="amount" aria-live="polite">
+            $0.03
+          </output>
+        </div>
+        <small>Estimate in USD. No request is sent.</small>
+      </div>
+    </section>
+
+    <section class="try">
+      <h2>Try your first question</h2>
+      <a href={speakingApp} {...externalLinkAttributes(speakingApp)}>
+        Start practicing for free ↗
+      </a>
+      <span>
+        Independent practice materials. Estimates are unofficial and don’t
+        assess pronunciation or fluency.
+      </span>
+    </section>
+  </article>
+</Base>
+<style is:global>
+  @scope (main) {
+    button {
+      cursor: pointer;
+      border: 0;
+      padding: 0;
+      font: inherit;
+    }
+    button:focus-visible,
+    summary:focus-visible,
+    input:focus-visible {
+      outline: 3px solid #a34b22;
+      outline-offset: 4px;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    .rally {
+      --purple: #6335a8;
+      --sea: #006e65;
+      --gap: clamp(3rem, 6vw, 5rem);
+      font-size: clamp(1.04rem, 1.4vw, 1.15rem);
+      text-wrap: pretty;
+      padding-block: clamp(2rem, 4.4vw, 4rem) var(--gap);
+    }
+    .rally a {
+      font-weight: 650;
+    }
+    .rally p:last-child {
+      margin-bottom: 0;
+    }
+    figure {
+      margin: 0;
+    }
+    .rally img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: var(--radius);
+    }
+    .headline,
+    .split {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: center;
+      gap: clamp(2rem, 5vw, 4.5rem);
+    }
+    .headline {
+      grid-template-columns: minmax(0, 0.93fr) minmax(0, 1.07fr);
+      gap: 4%;
+      margin-bottom: clamp(2rem, 4vw, 3.75rem);
+    }
+    .byline {
+      display: flex;
+      gap: 0.7rem;
+      align-items: center;
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 1.4rem;
+    }
+    .byline a {
+      text-decoration: none;
+      color: var(--sea);
+    }
+    .byline a:hover {
+      text-decoration: underline;
+    }
+    .byline svg {
+      overflow: visible;
+    }
+    .byline span {
+      color: #808b84;
+    }
+    h1 {
+      font-size: clamp(3rem, 7.1vw, 5.5rem);
+      line-height: 1.01;
+      font-weight: 710;
+      letter-spacing: -0.065em;
+      margin-bottom: 0.24em;
+      color: var(--purple);
+    }
+    .deck {
+      max-width: 34ch;
+      color: #344e49;
+      line-height: 1.42;
+      font-size: clamp(1.2rem, 2.1vw, 1.65rem);
+      letter-spacing: -0.022em;
+      text-wrap: balance;
+    }
+    .headline .deck {
+      margin-bottom: 0.6em;
+      font-weight: 590;
+      color: var(--sea);
+      letter-spacing: -0.032em;
+    }
+    .intro {
+      max-width: 44ch;
+      font-size: clamp(1rem, 1.38vw, 1.1rem);
+      color: var(--muted);
+      line-height: 1.52;
+    }
+    .cover {
+      aspect-ratio: 16/9;
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    #play {
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+    }
+    #play:not(.playing) .pause,
+    #play.playing .play {
+      display: none;
+    }
+    .chapters {
+      justify-content: space-between;
+      border-block: var(--rule);
+      padding-block: 0.55rem;
+      gap: 0 0.5rem;
+      counter-reset: chapter;
+    }
+    .chapters a {
+      font-size: clamp(0.84rem, 1.28vw, 1rem);
+      padding-block: 0.7rem;
+      counter-increment: chapter;
+    }
+    .chapters a::before {
+      content: counter(chapter, decimal-leading-zero) " ";
+      font-variant-numeric: tabular-nums;
+      font-size: 0.83em;
+      color: var(--purple);
+      margin-right: 0.3rem;
+    }
+    .chapters a:hover {
+      color: var(--purple);
+    }
+    section {
+      margin-top: var(--gap);
+      scroll-margin-top: 2rem;
+    }
+    .eyebrow {
+      color: var(--sea);
+      margin-bottom: 0.9rem;
+      letter-spacing: 0.13em;
+    }
+    h2 {
+      font-weight: 660;
+      font-size: clamp(2rem, 3.35vw, 2.87rem);
+      letter-spacing: -0.05em;
+      line-height: 1.1;
+      margin-bottom: 0.5em;
+    }
+    h3,
+    .question {
+      font-size: clamp(1.23rem, 1.87vw, 1.55rem);
+      line-height: 1.25;
+      letter-spacing: -0.03em;
+      margin: 0 0 0.55em;
+      font-weight: 660;
+    }
+    .example {
+      padding: clamp(1.25rem, 2.7vw, 2rem);
+      border-radius: var(--radius);
+      font-size: 1rem;
+    }
+    details {
+      border-top: var(--rule);
+      font-size: 1rem;
+    }
+    details:last-child {
+      border-bottom: var(--rule);
+    }
+    summary {
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      list-style: none;
+      font-weight: 670;
+      padding-block: 0.95rem;
+    }
+    summary::-webkit-details-marker {
+      display: none;
+    }
+    summary::after {
+      content: "+";
+      margin-left: auto;
+      font-size: 1.4rem;
+      font-weight: 480;
+      line-height: 1;
+    }
+    details[open] summary::after {
+      content: "−";
+    }
+    details p {
+      padding: 0 0 1rem;
+    }
+    #listen .example {
+      background: #242039;
+      color: #fffeff;
+      --rule: 1px solid #ffffff38;
+    }
+    #listen .question {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.35rem 0.8rem;
+      font-weight: 610;
+      font-size: 1.23rem;
+    }
+    #listen .question span {
+      color: #78e4cd;
+      letter-spacing: 0.12em;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      border-right: var(--rule);
+      padding-right: 0.8rem;
+    }
+    #listen details {
+      border-bottom: 0;
+    }
+    #listen summary {
+      padding-bottom: 0;
+    }
+    #listen details p {
+      padding: 1rem 0 0;
+    }
+    #listen summary::after {
+      color: #78e4cd;
+    }
+    #play {
+      color: #211932;
+      background: #79e7d2;
+      width: 52px;
+      height: 52px;
+    }
+    #play:hover {
+      background: #b4faec;
+    }
+    .transport {
+      display: flex;
+      align-items: center;
+      gap: clamp(0.7rem, 1.4vw, 1.2rem);
+      margin-block: 1.5rem 1rem;
+    }
+    audio {
+      width: 100%;
+    }
+    .sound {
+      position: relative;
+      flex: 1;
+      height: 3.5rem;
+    }
+    .sound svg,
+    .sound input {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .sound input {
+      opacity: 0;
+      margin: 0;
+      cursor: pointer;
+    }
+    .sound:focus-within,
+    #listen :focus-visible {
+      outline: 3px solid #ffe899;
+      outline-offset: 3px;
+    }
+    .clock {
+      font-variant-numeric: tabular-nums;
+      font-weight: 620;
+      font-size: 0.95rem;
+    }
+    figcaption,
+    footer,
+    small {
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+    figcaption {
+      margin-top: 0.75rem;
+    }
+    .start {
+      display: inline-block;
+      color: var(--sea);
+      font-size: 1.04rem;
+      text-underline-offset: 0.23em;
+    }
+    #practice {
+      margin-top: clamp(1.5rem, 3.5vw, 3rem);
+      scroll-margin-top: 1rem;
+      text-align: center;
+    }
+    .frame {
+      padding: clamp(0.85rem, 3vw, 2.5rem);
+      border-radius: var(--radius);
+      background: linear-gradient(125deg, #e5daf9, #eaeef8 48%, #c7eee3);
+    }
+    .frame img {
+      border-radius: calc(var(--radius) * 0.65);
+      box-shadow: 0 6px 24px #2c27521a;
+      outline: 1px solid #30254c0c;
+    }
+    .replay {
+      text-align: center;
+    }
+    .replay img {
+      max-width: 476px;
+      margin-inline: auto;
+    }
+    .replay .frame {
+      padding: clamp(1rem, 2.3vw, 1.7rem);
+    }
+    #listen .example {
+      margin-top: 1.5rem;
+    }
+    #compare {
+      border-top: var(--rule);
+      padding-top: var(--gap);
+    }
+    #compare summary {
+      color: var(--purple);
+    }
+    #compare details:last-of-type summary,
+    #compare strong {
+      color: var(--sea);
+    }
+    #compare details:last-of-type {
+      border-bottom: var(--rule);
+      margin-bottom: 1.15rem;
+    }
+    summary span {
+      color: var(--muted);
+      font-weight: 480;
+    }
+    #compare details p {
+      font-size: 1.06rem;
+      line-height: 1.55;
+    }
+    #privacy {
+      border-radius: var(--radius);
+      padding: clamp(1.5rem, 4.2vw, 3.8rem);
+    }
+    #retry {
+      background: #ede7f6;
+      --rule: 1px solid #d6cde3;
+    }
+    fieldset {
+      padding: 0;
+      margin: 0;
+      border: 0;
+      min-inline-size: 0;
+    }
+    legend {
+      padding: 0;
+      margin-bottom: 0.7rem;
+      color: var(--muted);
+    }
+    #retry label {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      border-top: var(--rule);
+      padding-block: 0.65rem;
+      cursor: pointer;
+    }
+    #retry label:hover {
+      background: #faf6ff;
+    }
+    #retry label:has(:checked) {
+      font-weight: 650;
+    }
+    #retry input {
+      flex-shrink: 0;
+      width: 1.15rem;
+      height: 1.15rem;
+      accent-color: var(--purple);
+      margin: 0;
+    }
+    #retry output {
+      display: block;
+      border-radius: 0.6rem;
+      padding: 0.8rem 1rem;
+      background: #f1edf8;
+      color: #442971;
+      font-weight: 590;
+      line-height: 1.42;
+      margin: 0.6rem 0 0.85rem;
+    }
+    #privacy h2 {
+      margin-bottom: clamp(1.65rem, 3vw, 2.5rem);
+    }
+    .protections {
+      display: grid;
+      gap: clamp(1.75rem, 4vw, 3rem);
+    }
+    .wording {
+      background: #fff;
+      border: var(--rule);
+    }
+    .wording dl {
+      margin: 0;
+    }
+    .wording dt {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+    .wording dd {
+      font-size: clamp(1.2rem, 2vw, 1.65rem);
+      font-weight: 580;
+      letter-spacing: -0.025em;
+      margin: 0.12em 0 0.85em;
+    }
+    .wording mark {
+      background: #e6dcff;
+      color: #4f2784;
+      border-radius: 0.2rem;
+      padding: 0 0.15em;
+    }
+    .match {
+      border-top: var(--rule);
+      padding-top: 1.2rem;
+      margin-bottom: 0.4rem;
+      font-weight: 690;
+      color: var(--purple);
+    }
+    #privacy details {
+      margin-top: 2rem;
+      border-color: #a5c7c4;
+      border-bottom: 0;
+    }
+    #privacy summary {
+      color: #155753;
+      padding-bottom: 0;
+    }
+    #privacy details p {
+      margin-top: 1rem;
+      padding-bottom: 0;
+    }
+    #cost strong {
+      color: var(--purple);
+    }
+    .estimate {
+      background: #242039;
+      color: #fffeff;
+    }
+    .estimate .question {
+      margin-bottom: 1em;
+    }
+    .estimate .base-cost,
+    .estimate label,
+    .estimate .total {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem 1rem;
+      justify-content: space-between;
+      font-variant-numeric: tabular-nums;
+      margin: 0;
+      border-top: 1px solid #ffffff38;
+      padding: 0.9rem 0;
+    }
+    #cost .estimate strong,
+    .estimate output {
+      color: #79e7d2;
+    }
+    .estimate input {
+      display: block;
+      width: 100%;
+      margin: -0.65rem 0 0.5rem;
+      accent-color: #79e7d2;
+      height: 44px;
+      cursor: pointer;
+    }
+    .estimate input:focus-visible {
+      outline-color: #ffe899;
+    }
+    .estimate output {
+      font-size: 2.15rem;
+      line-height: 1.18;
+      font-weight: 690;
+      letter-spacing: -0.04em;
+    }
+    .estimate small {
+      color: #d0cce3;
+    }
+    #feedback,
+    .try {
+      border-top: var(--rule);
+      padding-top: var(--gap);
+    }
+    #privacy {
+      background: #deefec;
+    }
+    .protections {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      font-size: 1.04rem;
+    }
+    .protections div {
+      border-top: 1px solid #a5c7c4;
+      padding-top: 1.2rem;
+    }
+    .try {
+      text-align: center;
+    }
+    .try h2 {
+      max-width: 23ch;
+      margin-inline: auto;
+    }
+    .try span {
+      display: block;
+      color: var(--muted);
+      margin-top: 1rem;
+      font-size: 0.94rem;
+    }
+    .try a:first-of-type {
+      color: var(--purple);
+      text-decoration-color: currentColor;
+    }
+    footer {
+      border-top: var(--rule);
+      padding-block: 1.5rem;
+      text-align: center;
+    }
+    @media (max-width: 56rem) {
+      .protections {
+        grid-template-columns: 1fr;
+        gap: 1.3rem;
+      }
+      .chapters a::before {
+        margin-right: 0.15rem;
+      }
+    }
+    @media (max-width: 48rem) {
+      .split,
+      .headline {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.7rem;
+      }
+      .headline,
+      .split,
+      #practice,
+      #privacy {
+        max-width: 35rem;
+        margin-inline: auto;
+      }
+      .headline {
+        margin-bottom: 2rem;
+      }
+      .byline {
+        margin-bottom: 1rem;
+      }
+      .deck {
+        font-size: clamp(1.15rem, 5vw, 1.4rem);
+      }
+      h1 {
+        font-size: clamp(3rem, 16vw, 5rem);
+      }
+      .chapters {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        text-align: center;
+      }
+      .chapters a {
+        font-size: clamp(0.77rem, 3.45vw, 0.95rem);
+      }
+      .replay {
+        max-width: 100%;
+        justify-self: center;
+      }
+      #retry,
+      #privacy {
+        padding: clamp(1rem, 4.8vw, 2rem);
+      }
+    }
+    @media (max-width: 42rem) {
+      #practice {
+        max-width: 26rem;
+      }
+      .top nav a {
+        font-size: clamp(0.78rem, 3.7vw, 0.93rem);
+      }
+    }
+    @media (max-width: 24rem) {
+      .transport {
+        gap: 0.55rem;
+      }
+      .chapters a::before {
+        display: none;
+      }
+      #play {
+        width: 42px;
+        height: 42px;
+      }
+      .example {
+        font-size: 0.94rem;
+        padding: 1rem;
+      }
+    }
+  }
+</style>
+<script>
+  import "../../speaking.js";
+</script>

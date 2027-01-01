@@ -1,5 +1,11 @@
 import { everydayAIName } from "./site";
 
+export const speakingPath = "/everyday-ai/meet-speakrally/";
+export const speakingApp = "https://speakrally.weopendoers.org/";
+export const speakingDate = new Date("2027-01-01T20:45:00Z");
+export const speakingSubtitle = "Get ready for your speaking test";
+export const speakingTopic = "Education · Language learning";
+export const nutritionTopic = "Health · Food & Nutrition";
 export const nutritionPath = "/everyday-ai/meet-menumoir/";
 export const menumoirApp = "https://menumoir.weopendoers.org/";
 export const menumoirDemo = menumoirApp + "demo";
@@ -10,8 +16,13 @@ export const nutritionMedia = "/media/menumoir";
 export const featurePages = {
   "/everyday-ai/": {
     title: everydayAIName,
+    summary: "Explore practical ways to use AI in everyday life.",
+    section: everydayAIName,
+  },
+  [speakingPath]: {
+    title: "SpeakRally: " + speakingSubtitle,
     summary:
-      "Start a food journal in Menumoir or read how you can choose what to share with AI.",
+      "Practice for free in your browser. Answer the same question twice and compare recordings. No download or sign-up.",
     section: everydayAIName,
   },
   [nutritionPath]: {

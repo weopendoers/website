@@ -1,19 +1,60 @@
 ---
 import Base from "../../layouts/Base.astro";
 import Example from "../../components/Example.astro";
-import { featurePages } from "../../everyday";
+import SpeakingCover from "../../components/SpeakingCover.astro";
+import { externalLinkAttributes } from "../../links.mjs";
+import {
+  featurePages,
+  speakingPath,
+  speakingApp,
+  speakingTopic,
+  speakingSubtitle,
+} from "../../everyday";
+const title = featurePages[speakingPath].title;
 const page = featurePages["/everyday-ai/"];
 ---
 
 <Base title={page.title} description={page.summary}>
   <header class="wrap intro">
     <h1>{page.title}</h1>
-    <p class="lead">
-      Start with a meal you remember. What can you record yourself, and where
-      could AI help?
-    </p>
+    <p class="lead">{page.summary}</p>
   </header>
-  <Example detailed />
+  <section class="example wrap" id="speakrally" aria-labelledby="rally-title">
+    <div class="split">
+      <div>
+        <p class="eyebrow">EverydayAI · {speakingTopic}</p>
+        <h2 id="rally-title">
+          <a href={speakingPath} aria-label={title}>
+            SpeakRally <span class="lead">{speakingSubtitle}</span>
+          </a>
+        </h2>
+        <p>
+          Practice for free in your browser. Record two answers and compare
+          them. Your recordings stay on your device by default.
+        </p>
+        <div class="actions">
+          <a
+            class="button"
+            href={speakingApp}
+            {...externalLinkAttributes(speakingApp)}
+          >
+            Open SpeakRally <span aria-hidden="true">↗</span>
+          </a>
+          <a
+            class="textlink"
+            href={speakingPath}
+            aria-label={"Read the article · " + title}
+          >
+            Read the article <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+      <a class="cover-link" href={speakingPath} aria-label={"Read " + title}>
+        <SpeakingCover />
+      </a>
+    </div>
+  </section>
+  <Example />
 </Base>
 <style>
   .intro {
@@ -33,6 +74,55 @@ const page = featurePages["/everyday-ai/"];
   @media (max-width: 48rem) {
     .intro {
       grid-template-columns: 1fr;
+    }
+  }
+  #speakrally {
+    scroll-margin-top: 1rem;
+  }
+  #speakrally .eyebrow {
+    text-wrap: balance;
+  }
+  #speakrally .split {
+    border-top: var(--rule);
+    padding-block: clamp(2.2rem, 5vw, 4.6rem);
+    grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+    gap: clamp(2rem, 4vw, 4rem);
+  }
+  #speakrally .cover-link {
+    display: block;
+    border-radius: var(--radius);
+  }
+  #speakrally .cover-link:hover {
+    outline: 2px solid var(--green);
+    outline-offset: 4px;
+  }
+  #rally-title {
+    color: #6335a8;
+    font-weight: 710;
+    letter-spacing: -0.06em;
+    font-size: clamp(2.75rem, 4.6vw, 3.6rem);
+    margin-bottom: 0;
+  }
+  #rally-title a {
+    color: inherit;
+    display: block;
+    text-decoration: none;
+  }
+  #rally-title a:hover {
+    color: #502290;
+  }
+  #rally-title .lead {
+    display: block;
+    margin-top: 0.9em;
+    font-weight: 610;
+    color: var(--ink);
+    letter-spacing: normal;
+    line-height: 1.6;
+    margin-bottom: 0.45rem;
+  }
+  @media (max-width: 48rem) {
+    #speakrally .split {
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 </style>

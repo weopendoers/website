@@ -1,6 +1,6 @@
 import type { APIRoute } from "astro";
 import sharp from "sharp";
-import { nutritionPath } from "../../everyday";
+import { nutritionPath, speakingPath } from "../../everyday";
 import { publicPages } from "../../editorial";
 import { shareImageFor, shareImageSize } from "../../social";
 import { site } from "../../site";
@@ -17,6 +17,15 @@ export const getStaticPaths = async () =>
     }));
 
 export const GET: APIRoute = async ({ props }) => {
+  if (props.url === speakingPath) {
+    const card = await sharp("public/media/speakrally/cover.svg")
+      .resize(shareImageSize)
+      .png()
+      .toBuffer();
+    return new Response(Uint8Array.from(card), {
+      headers: { "content-type": "image/png" },
+    });
+  }
   if (props.url === nutritionPath) {
     const artwork = async (file: string, width: number) =>
       sharp("public/media/menumoir/" + file, { density: 216 })

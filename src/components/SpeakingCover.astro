@@ -1,0 +1,28 @@
+<picture class="rally-art">
+  <source
+    media="(prefers-reduced-motion: reduce)"
+    srcset="/media/speakrally/cover.svg"
+  />
+  <img
+    src="/media/speakrally/motion.svg"
+    alt="SpeakRally by OpenDoers. A purple and teal logo between two sound waves."
+    width="3840"
+    height="2160"
+  />
+</picture>
+<style>
+  .rally-art {
+    display: block;
+    overflow: hidden;
+    border-radius: var(--radius);
+    aspect-ratio: 16/9;
+  }
+  :global(.blog-entry-link) .rally-art {
+    border-radius: 0.5rem;
+  }
+  .rally-art img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+</style>

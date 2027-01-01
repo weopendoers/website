@@ -3,6 +3,8 @@ import { site } from "./site";
 import {
   featurePages,
   nutritionDate,
+  speakingDate,
+  speakingPath,
   nutritionMedia,
   nutritionPath,
 } from "./everyday";
@@ -28,6 +30,13 @@ export async function blogIndex() {
     feedId: "feedId" in data ? data.feedId : undefined,
     cover: "cover" in data ? data.cover : undefined,
   }));
+  articles.push({
+    url: speakingPath,
+    ...featurePages[speakingPath],
+    date: speakingDate,
+    feedId: undefined,
+    cover: undefined,
+  });
   articles.push({
     url: nutritionPath,
     ...featurePages[nutritionPath],
@@ -108,9 +117,11 @@ export async function publicPages() {
       url,
       ...page,
       keywords:
-        url === nutritionPath
-          ? "food log meals diet nutrition calories protein fiber nutrient estimates photos manual journal trends meal timeline demo Yummary reports Chat targets privacy encryption offline Google Drive OpenAI Gemini export"
-          : "",
+        url === speakingPath
+          ? "English test language learning TOEFL CELPIP mock interview audio practice"
+          : url === nutritionPath
+            ? "food log meals diet nutrition calories protein fiber nutrient estimates photos manual journal trends meal timeline demo Yummary reports Chat targets privacy encryption offline Google Drive OpenAI Gemini export"
+            : "",
     })),
   ];
   pagesOnSite.push({

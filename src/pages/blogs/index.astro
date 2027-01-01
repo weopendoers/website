@@ -2,7 +2,13 @@
 import ProductCover from "../../components/ProductCover.astro";
 import Base from "../../layouts/Base.astro";
 import { blogIndex, library } from "../../editorial";
-import { nutritionPath } from "../../everyday";
+import SpeakingCover from "../../components/SpeakingCover.astro";
+import {
+  nutritionPath,
+  nutritionTopic,
+  speakingPath,
+  speakingTopic,
+} from "../../everyday";
 const articles = await blogIndex();
 const copy = library.blogs;
 ---
@@ -21,7 +27,8 @@ const copy = library.blogs;
                   timeZone: "UTC",
                 })}
               </time>
-              {url === nutritionPath && " · EverydayAI"}
+              {url === nutritionPath && " · EverydayAI · " + nutritionTopic}
+              {url === speakingPath && " · EverydayAI · " + speakingTopic}
             </p>
             <a
               class="blog-entry-link"
@@ -31,6 +38,7 @@ const copy = library.blogs;
               <h2 class="entry-title" id={url.split("/").at(-2)}>
                 {title}
               </h2>
+              {url === speakingPath && <SpeakingCover />}
               {cover &&
                 (url === nutritionPath ? (
                   <ProductCover>

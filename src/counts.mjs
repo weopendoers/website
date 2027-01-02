@@ -15,8 +15,6 @@ const pages = new Map([
   ["/blogs/", "blogs"],
   ["/about/", "about"],
   ["/get-involved/", "involved"],
-  ["/starter-kit/", "kit"],
-  ["/discovery/", "discovery"],
   ["/contact/", "contact"],
   ["/privacy/", "privacy"],
   ["/brand-usage/", "brand"],

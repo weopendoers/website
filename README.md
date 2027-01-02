@@ -17,7 +17,7 @@ Use `npm run build` followed by `npm run preview` to review the default static b
 
 ## Maintain the site
 
-- Review the [editorial guide](docs/editorial.md) for Blogs and the Starter Kit. Use the [pilot runbook](docs/pilots.md) to document fieldwork and reproducible results.
+- Review the [editorial guide](docs/editorial.md) for Blogs and sharing cards. Use the [pilot runbook](docs/pilots.md) to document fieldwork and reproducible results.
 - Keep third-party tracking off. Check the two [first-party usage choices](docs/counts.md#data-flow-and-choices) and [exclude internal tests](docs/counts.md#internal-testing).
 - Review the [deployment runbook](docs/deployment.md) for CI, hosting, DNS, and rollback.
 - Review the [SEO audit and Search Console guide](docs/search-console.md) for discovery, indexing, and branded search monitoring.

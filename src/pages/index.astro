@@ -50,11 +50,6 @@ const intro =
         </span>
       </h1>
       <p class="lead">Discover what AI can do for your everyday life.</p>
-      <div class="actions">
-        <a class="button" href="/discovery/">
-          Find a task to try <span aria-hidden="true">→</span>
-        </a>
-      </div>
     </div>
     <figure class="hero-art">
       <Lift />
@@ -276,9 +271,6 @@ const intro =
       order: 1;
       margin: 0;
     }
-    .hero .actions {
-      order: 2;
-    }
   }
 </style>
 <style is:global>
@@ -297,13 +289,6 @@ const intro =
     line-height: 1.5;
     letter-spacing: -0.015em;
     text-wrap: balance;
-  }
-  .home .hero .actions {
-    margin-top: 1.9rem;
-  }
-  .home .hero .button {
-    padding: 0.85rem 1.55rem;
-    gap: 1rem;
   }
   .home .demo-band.wrap {
     display: grid;
@@ -484,12 +469,8 @@ const intro =
     .home .hero-art {
       margin-block: 1rem 1.4rem;
     }
-    .home .hero .lead,
-    .home .hero .actions {
+    .home .hero .lead {
       margin-inline: auto;
-    }
-    .home .hero .actions {
-      margin-top: 1.25rem;
     }
     .home .demo-band.wrap {
       padding-block: 3.5rem;

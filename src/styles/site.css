@@ -192,14 +192,6 @@ p {
 .button:hover {
   background: #104e31;
 }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .hero .button span {
-    transition: transform var(--duration) ease;
-  }
-  .hero .button:is(:hover, :focus-visible) span {
-    transform: translateX(0.18rem);
-  }
-}
 .textlink {
   font-weight: 650;
 }
@@ -508,16 +500,16 @@ p {
   font-weight: 700;
 }
 @media screen {
-  :is(section.inner, .print-document):has(> .prose) {
+  section.inner:has(> .prose) {
     max-width: calc(44rem + 2 * var(--gutter));
   }
-  :is(section.inner, .print-document) > .prose {
+  section.inner > .prose {
     border-top: var(--rule);
     margin-top: 2rem;
     line-height: 1.72;
   }
-  :is(section.inner, .print-document) > .prose :is(p, li),
-  :is(.brief, .hero, .intro, .tools, .print-document, section.inner) .lead {
+  section.inner > .prose :is(p, li),
+  :is(.brief, .hero, .intro, section.inner) .lead {
     color: var(--muted);
     text-wrap: pretty;
   }
@@ -529,46 +521,9 @@ p {
   height: auto;
   border: var(--rule);
 }
-.tool-panel {
-  max-width: 39rem;
-  margin-block: 2rem;
-  padding: clamp(1rem, 3.4vw, 2rem);
-  background: var(--wash);
-  border-radius: var(--radius);
-}
-.tool-panel label {
-  display: block;
-  font-weight: 700;
-}
-.tool-panel input,
-.tool-panel select {
-  display: block;
-  width: 100%;
-  min-height: 2.85rem;
-  margin-block: 0.35rem 1.1rem;
-  padding: 0.55rem;
-  border: 1px solid #798e82;
-  border-radius: 0.6rem;
-  background: #fff;
-  color: var(--ink);
-  font: inherit;
-  font-weight: 450;
-}
-button.button {
-  border: 0;
-  cursor: pointer;
-  font: inherit;
-  font-weight: 660;
-}
 :is(button, input, select, textarea):focus-visible {
   outline: 3px solid #a34b22;
   outline-offset: 4px;
-}
-.tool-panel .quiet {
-  margin: 0.7rem 0 0;
-}
-.inner .discovery-result h2 {
-  font-size: clamp(1.28rem, 1.15rem + 0.65vw, 1.68rem);
 }
 @media print {
   .masthead,
@@ -580,16 +535,5 @@ button.button {
   body {
     background: #fff;
     color: #000;
-  }
-  .print-document {
-    padding: 0;
-  }
-  .print-document h1 {
-    max-width: none;
-    font-size: 27pt;
-  }
-  .print-document h2 {
-    break-after: avoid;
-    font-size: 16pt;
   }
 }

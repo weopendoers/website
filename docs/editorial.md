@@ -11,13 +11,3 @@ Set `draft: false` only after review. Drafts stay out of the generated site, sit
 ## Sharing cards
 
 Use the generated card or provide an approved `shareImage` with descriptive `shareImageAlt`. The [site tests](../tests/site.test.mjs) expect a sharing image for every listed route except [Introducing OpenDoers](../src/content/blogs/introducing-opendoers.md). Keep `shareImage: false` only on that article. Its visible cover remains separate.
-
-## Starter Kit
-
-The [Starter Kit page](../src/pages/starter-kit.astro) imports [its Markdown](../src/content/starter-kit.md) directly. Only Blogs uses the collection schema. Regenerate the Starter Kit PDF and review the export before committing.
-
-```sh
-python3 -m venv /tmp/opendoers-print
-/tmp/opendoers-print/bin/pip install -r scripts/print-requirements.txt
-/tmp/opendoers-print/bin/python scripts/export-print.py
-```

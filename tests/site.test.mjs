@@ -39,8 +39,6 @@ const primaryPages = [
   menumoir,
   speaking,
   lookleaf,
-  "/discovery/",
-  "/starter-kit/",
 ];
 
 const routes = (await readdir(root, { recursive: true }))
@@ -110,12 +108,19 @@ test("header search indexes public content without a search landing page", async
   );
 });
 
-test("archived libraries are absent from the website and its search index", async () => {
-  const archiveRoute = /\/(?:projects|resources)(?:\/|["'#?])/;
+test("retired pages and files are absent from the website and search index", async () => {
+  const archiveRoute =
+    /\/(?:projects|resources|discovery|starter-kit)(?:\/|["'#?])/;
   const archiveAsset =
-    /(?:share\/(?:projects|resources)(?:--[^/]+)?\.png|print\/(?!starter-kit\.pdf$)[^/]+\.pdf)$/;
+    /(?:share\/(?:projects|resources|discovery|starter-kit)(?:--[^/]+)?\.png|print\/[^/]+\.pdf)$/;
 
+  const retiredCopy =
+    /AI Discovery|Starter Kit|Find a task to try|Host a session|Use the printable guide|Where could AI help you/i;
+  const index = await readFile(resolve(root, "search-index.json"), "utf8");
+  assert.doesNotMatch(index, archiveRoute);
+  assert.doesNotMatch(index, retiredCopy);
   for (const [route, html] of pages) {
+    assert.doesNotMatch(html, retiredCopy, route);
     assert.doesNotMatch(route, archiveRoute);
     assert.doesNotMatch(html, archiveRoute, route);
     assert.doesNotMatch(
@@ -352,7 +357,7 @@ test("the OpenDoers introduction keeps its date and redirects and omits its shar
   );
 });
 
-test("generated sharing cards are unique and printable resources link to PDF files", async () => {
+test("generated sharing cards are unique and use the expected PNG dimensions", async () => {
   const cardUrls = new Set();
   for (const [route, html] of pages) {
     const card = html.match(/<meta property="og:image" content="([^"]+)"/)?.[1];
@@ -368,14 +373,6 @@ test("generated sharing cards are unique and printable resources link to PDF fil
       assert.equal(png.readUInt32BE(20), 1260);
       assert.match(html, /<meta property="og:image:width" content="2400"/);
       assert.match(html, /<meta property="og:image:height" content="1260"/);
-    }
-    if (html.includes("Download Playbook PDF") || route === "/starter-kit/") {
-      const pdf = html.match(/href="(\/print\/[^"]+\.pdf)"/)?.[1];
-      assert.ok(pdf, route);
-      assert.match(
-        (await readFile(resolve(root, "." + pdf))).subarray(0, 8).toString(),
-        /^%PDF-/,
-      );
     }
   }
   assert.ok(!cardUrls.has(origin + "/share/2027.png"));

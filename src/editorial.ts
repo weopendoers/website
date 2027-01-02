@@ -73,8 +73,7 @@ export const pages = {
   "get-involved": {
     title: "Get Involved",
     heading: "Get involved",
-    intro:
-      "Share a task, try an example, suggest a fix, or use the Starter Kit.",
+    intro: "Share a task, try an example, or suggest a fix.",
   },
   contact: {
     title: "Contact",

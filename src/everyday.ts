@@ -5,9 +5,10 @@ export const lookleafDate = new Date("2027-01-01T20:45:00Z");
 export const lookleafTopic = "Lifestyle · Fashion";
 export const lookleafSubtitle = "Remember what you wore";
 export const lookleafApp = "https://lookleaf.weopendoers.org/";
+export const lookleafArtwork = "/media/lookleaf/cover.svg";
 export const lookleafCover = {
-  src: "/media/lookleaf/cover.svg",
-  alt: "The Lookleaf logo on a soft green and cream background.",
+  src: lookleafArtwork + "?v=aa86487f",
+  alt: "Lookleaf by OpenDoers. The Lookleaf logo on a soft green and cream background.",
   width: 1600,
   height: 900,
 };

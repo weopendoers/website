@@ -782,3 +782,34 @@ test("Lookleaf and SpeakRally keep their dates and order across articles, Blogs 
   assert.doesNotMatch(pages.get(lookleaf), /Draft|localhost|127\.0\.0\.1/);
   assert.match(pages.get(lookleaf), /Choose what to track/);
 });
+
+test("Lookleaf displays the OpenDoers sprout and wordmark on its cover and sharing card", async () => {
+  const { default: sharp } = await import("sharp");
+  const path = "/media/lookleaf/cover.svg";
+  const svg = await readFile(staticFile(path));
+  const version = createHash("sha256").update(svg).digest("hex").slice(0, 8);
+  for (const route of ["/", "/blogs/", "/everyday-ai/"]) {
+    assert.ok(pages.get(route).includes(path + "?v=" + version), route);
+  }
+  const card = pages
+    .get(lookleaf)
+    .match(/<meta property="og:image" content="([^"]+)"/)[1];
+  for (const image of [svg, staticFile(new URL(card).pathname)]) {
+    const { data, info } = await sharp(image)
+      .resize(800)
+      .greyscale()
+      .raw()
+      .toBuffer({ resolveWithObject: true });
+    // Both halves of the signature must survive the social card's vertical crop.
+    for (const [left, right] of [
+      [52, 85],
+      [90, 188],
+    ]) {
+      let ink = 0;
+      for (let y = 0; y < 50; y++)
+        for (let x = left; x < right; x++)
+          if (data[(y * info.width + x) * info.channels] < 150) ink++;
+      assert.ok(ink > 80, "Missing OpenDoers artwork at x=" + left);
+    }
+  }
+});

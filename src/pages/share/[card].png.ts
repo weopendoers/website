@@ -4,7 +4,7 @@ import {
   nutritionPath,
   speakingPath,
   lookleafPath,
-  lookleafCover,
+  lookleafArtwork,
 } from "../../everyday";
 import { publicPages } from "../../editorial";
 import { shareImageFor, shareImageSize } from "../../social";
@@ -25,7 +25,7 @@ export const GET: APIRoute = async ({ props }) => {
   if (props.url === speakingPath || props.url === lookleafPath) {
     const card = await sharp(
       props.url === lookleafPath
-        ? "public" + lookleafCover.src
+        ? "public" + lookleafArtwork
         : "public/media/speakrally/cover.svg",
     )
       .resize(shareImageSize)

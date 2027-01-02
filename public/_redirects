@@ -11,6 +11,17 @@
 /search /#search 301
 /search/ /#search 301
 
+# Retired files can remain accessible on the custom domain after a Pages upload.
+/discovery / 302
+/discovery/ / 302
+/discovery/index.html / 302
+/starter-kit /get-involved/ 302
+/starter-kit/ /get-involved/ 302
+/starter-kit/index.html /get-involved/ 302
+/print/starter-kit.pdf /get-involved/ 302
+/share/discovery.png /share/home.png 302
+/share/starter-kit.png /share/get-involved.png 302
+
 # Existing sample journal links open the guest session in Menumoir.
 /demos/menumoir/demo https://menumoir.weopendoers.org/demo 301
 /demos/menumoir/demo/ https://menumoir.weopendoers.org/demo 301

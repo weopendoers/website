@@ -141,6 +141,24 @@ test("retired pages and files are absent from the website and search index", asy
   assert.match(pages.get("/everyday-ai/"), /<h1[^>]*>EverydayAI<\/h1>/);
 });
 
+test("old Discovery and Starter Kit links bypass retained Pages assets", async () => {
+  const redirects = (await readFile(resolve(root, "_redirects"), "utf8")).split(
+    "\n",
+  );
+  for (const [path, target, card] of [
+    ["/discovery", "/", "home"],
+    ["/starter-kit", "/get-involved/", "get-involved"],
+  ]) {
+    assert.ok(pages.has(target));
+    for (const suffix of ["", "/", "/index.html"]) {
+      assert.ok(redirects.includes(`${path}${suffix} ${target} 302`));
+    }
+    await access(staticFile(`/share/${card}.png`));
+    assert.ok(redirects.includes(`/share${path}.png /share/${card}.png 302`));
+  }
+  assert.ok(redirects.includes("/print/starter-kit.pdf /get-involved/ 302"));
+});
+
 test("published pages are indexable and have distinct, consistent search and sharing metadata", () => {
   for (const route of primaryPages) assert.ok(pages.has(route), route);
   const titles = new Set();
